@@ -59,6 +59,7 @@ class BoardLook {
     required this.target,
     required this.hint,
     required this.arrow,
+    required this.threat,
   });
 
   /// Below packages/board_3d/assets.
@@ -75,7 +76,7 @@ class BoardLook {
 
   /// From the middle of the board to its edge, and the height of the table; the board's top is 0.
   final double edge, table;
-  final MarkColour from, to, check, selected, target, hint, arrow;
+  final MarkColour from, to, check, selected, target, hint, arrow, threat;
 
   static const window = BoardLook(
     folder: 'window',
@@ -95,6 +96,7 @@ class BoardLook {
     target: (2.6, 1.5, .45, .8),
     hint: (.35, 1.6, .8, .9),
     arrow: (.35, 1.5, .75, .78),
+    threat: (1.05, .012, .006, .9),
   );
 
   // The next two were fitted in Blender (chess-art/scripts/fit_look_grade.py), not yet on a phone.
@@ -116,6 +118,7 @@ class BoardLook {
     target: (.01, .025, .2, .94),
     hint: (.004, .11, .07, .95),
     arrow: (.004, .11, .07, .9),
+    threat: (.42, .012, .01, .9),
   );
 
   static const quarry = BoardLook(
@@ -137,6 +140,7 @@ class BoardLook {
     target: (1.5, 1.25, .8, .85),
     hint: (.008, .09, .34, .94),
     arrow: (.008, .09, .34, .88),
+    threat: (.4, .01, .008, .9),
   );
 }
 
@@ -227,7 +231,10 @@ class Board3DEngine with WidgetsBindingObserver {
   final _marks = <_Mark>[];
   final _materials = <MaterialInstance>[];
   late final _Mark _selected, _from, _to, _check, _hint;
-  late final List<_Mark> _dots, _rings, _shafts, _heads;
+  late final List<_Mark> _dots, _rings;
+
+  /// Shaft and head of each arrow. A threat is red.
+  late final List<(_Mark, _Mark)> _arrows, _threats;
   final _bodies = <Piece, List<ThermionEntity>>{};
   final _blobs = <ThermionEntity>[];
   final _shades = <String, List<ThermionEntity>>{};
@@ -422,7 +429,7 @@ class Board3DEngine with WidgetsBindingObserver {
       return mark;
     }
 
-    final target = await colour(look.target), arrow = await colour(look.arrow);
+    final target = await colour(look.target);
     _from = await make(_square(.4925), await colour(look.from), 3);
     _to = await make(_square(.4925), await colour(look.to), 3);
     _check = await make(_square(.4925), await colour(look.check), 3);
@@ -430,13 +437,13 @@ class Board3DEngine with WidgetsBindingObserver {
     _hint = await make(_disc(.36, .47), await colour(look.hint), 5);
     _dots = [for (var i = 0; i < 28; i++) await make(_disc(0, .13), target, 4)];
     _rings = [for (var i = 0; i < 12; i++) await make(_disc(.4, .475), target, 4)];
-    _shafts = [
-      for (var i = 0; i < 4; i++)
-        await make(_shape([(0, .09), (1, .09), (1, -.09), (0, -.09)], [0, 1, 2, 0, 2, 3]), arrow, 5),
-    ];
-    _heads = [
-      for (var i = 0; i < 4; i++) await make(_shape([(0, .24), (.42, 0), (0, -.24)], [0, 1, 2]), arrow, 5),
-    ];
+    Future<(_Mark, _Mark)> arrow(MaterialInstance m) async => (
+      await make(_shape([(0, .09), (1, .09), (1, -.09), (0, -.09)], [0, 1, 2, 0, 2, 3]), m, 5),
+      await make(_shape([(0, .24), (.42, 0), (0, -.24)], [0, 1, 2]), m, 5),
+    );
+    final best = await colour(look.arrow), threat = await colour(look.threat);
+    _arrows = [for (var i = 0; i < 3; i++) await arrow(best)];
+    _threats = [for (var i = 0; i < 2; i++) await arrow(threat)];
   }
 
   void _put(_Mark m, Square? s) {
@@ -469,20 +476,29 @@ class Board3DEngine with WidgetsBindingObserver {
     for (var i = 0; i < _rings.length; i++) {
       _put(_rings[i], i < takes.length ? takes[i] : null);
     }
-    for (var i = 0; i < _shafts.length; i++) {
-      final a = i < v.arrows.length ? v.arrows[i] : null;
+    bool threat(BoardArrow a) => a.kind == ArrowKind.threat;
+    _point(_arrows, [
+      for (final a in v.arrows)
+        if (!threat(a)) a,
+    ]);
+    _point(_threats, [...v.arrows.where(threat)]);
+  }
+
+  void _point(List<(_Mark, _Mark)> marks, List<BoardArrow> arrows) {
+    for (final (i, (shaft, head)) in marks.indexed) {
+      final a = i < arrows.length ? arrows[i] : null;
       if (a != null) {
         final from = _centre(a.from), to = _centre(a.to), d = to - from, length = d.length;
         final turn = Matrix4.rotationY(math.atan2(-d.z, d.x)), u = d.normalized();
         Matrix4 at(Vector3 p) => Matrix4.translation(p..y = .004) * turn;
         _app.transformManager.setTransform(
-          _shafts[i].quad.entity,
+          shaft.quad.entity,
           at(from + u * .2)..scaleByDouble(math.max(.05, length - .62), 1, 1, 1),
         );
-        _app.transformManager.setTransform(_heads[i].quad.entity, at(from + u * (length - .42)));
+        _app.transformManager.setTransform(head.quad.entity, at(from + u * (length - .42)));
       }
-      _show(_shafts[i].quad.entity, a != null);
-      _show(_heads[i].quad.entity, a != null);
+      _show(shaft.quad.entity, a != null);
+      _show(head.quad.entity, a != null);
     }
   }
 
@@ -1050,21 +1066,23 @@ class Board3DEngine with WidgetsBindingObserver {
     return hit;
   }
 
+  /// The square under [p], whatever stands in front of it.
+  Square? groundAt(Offset p) => _groundAt(p);
+
   Square? squareAt(Offset p) => resolveTap(view: _view!, piece: _pieceAt(p), ground: _groundAt(p));
 
   // ---- dragging a piece ----
 
-  /// The piece to drag from [p], when the player may move it.
-  Square? grab(Offset p) {
+  /// The piece to drag from [p], when the player may move it. With [any] also one of the player's that cannot move now.
+  Square? grab(Offset p, {bool any = false}) {
     final view = _view;
-    if (view == null || _actors.any(_isMoving)) return null;
-    for (final s in [_pieceAt(p), _groundAt(p)]) {
-      if (s != null && (view.legalMoves[s]?.isNotEmpty ?? false)) {
-        _held = _actors.firstWhere((a) => a.square == s);
-        return s;
-      }
-    }
-    return null;
+    if (view == null || view.legalMoves.isEmpty || _actors.any(_isMoving)) return null;
+    final under = [?_pieceAt(p), ?_groundAt(p)];
+    final s =
+        under.where((s) => view.legalMoves[s]?.isNotEmpty ?? false).firstOrNull ??
+        (any ? under.where((s) => view.position.board.sideAt(s) == view.position.turn).firstOrNull : null);
+    if (s != null) _held = _actors.firstWhere((a) => a.square == s);
+    return s;
   }
 
   void dragTo(Offset p) {

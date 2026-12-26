@@ -5,6 +5,10 @@ library;
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/widgets.dart';
 
+import 'words.dart';
+
+export 'words.dart';
+
 /// One picture of the game. Give a board a new one and it animates from the old to the new.
 @immutable
 class BoardView {
@@ -72,7 +76,8 @@ class BoardLanding {
 
 typedef SquareTapped = void Function(Square? square);
 
-/// The player dragged a piece. Only reported for moves in [BoardView.legalMoves].
+/// The player dragged a piece from one square to another. The boards report moves in [BoardView.legalMoves] apart from
+/// all others.
 typedef MoveDragged = void Function(Square from, Square to);
 typedef PieceLanded = void Function(BoardLanding landing);
 
@@ -87,12 +92,9 @@ Square? resolveTap({required BoardView view, required Square? piece, required Sq
   return piece ?? ground;
 }
 
-/// "White knight on f3", for screen readers.
-String describeSquare(Position position, Square square) {
-  final piece = position.board.pieceAt(square);
-  if (piece == null) return '${square.name}, empty';
-  return '${square.name}, ${piece.color == Side.white ? 'white' : 'black'} ${piece.role.name}';
-}
+/// "f3, white knight", for screen readers.
+String describeSquare(Position position, Square square) =>
+    boardWords.squareName(square, position.board.pieceAt(square));
 
 /// The 64 labelled squares that make both boards usable with TalkBack. [rectOf] gives each square's place on screen.
 class BoardSemantics extends StatelessWidget {
@@ -102,14 +104,16 @@ class BoardSemantics extends StatelessWidget {
   final SquareTapped onTap;
 
   String? _hint(Square square) {
-    final words = [
-      if (view.targets.has(square)) 'Move here' else if (view.checkedKing == square) 'In check',
-      if (view.hint == square || view.arrows.any((a) => a.kind == ArrowKind.best && a.from == square))
-        'Suggested piece'
-      else if (view.arrows.any((a) => a.kind == ArrowKind.best && a.to == square))
-        'Suggested square',
-    ];
-    return words.isEmpty ? null : words.join(', ');
+    final best = view.arrows.where((a) => a.kind == ArrowKind.best);
+    return boardWords.squareHint(
+      target: view.targets.has(square),
+      check: view.checkedKing == square,
+      suggested: view.hint == square || best.any((a) => a.from == square)
+          ? Suggested.piece
+          : best.any((a) => a.to == square)
+          ? Suggested.square
+          : null,
+    );
   }
 
   @override

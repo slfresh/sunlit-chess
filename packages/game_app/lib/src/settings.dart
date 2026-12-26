@@ -5,12 +5,16 @@ import 'theme.dart';
 
 enum BoardMode { threeD, twoD }
 
+/// [system] follows the phone. Which ones there are texts for stands in text/languages.dart.
+enum Language { system, en, de, hr, sr }
+
 /// How well this phone draws the 3D board. [auto] until it has been measured.
 enum Detail { auto, high, medium, low }
 
 @immutable
 class Settings {
   const Settings({
+    this.language = Language.system,
     this.look = Look.window,
     this.board = BoardMode.threeD,
     this.detail = Detail.auto,
@@ -23,6 +27,7 @@ class Settings {
     this.seenIntro = false,
   });
 
+  final Language language;
   final Look look;
   final BoardMode board;
   final Detail detail;
@@ -32,6 +37,7 @@ class Settings {
   final bool sound, vibration, coordinates, showTargets, alwaysQueen, seenIntro;
 
   Settings copyWith({
+    Language? language,
     Look? look,
     BoardMode? board,
     Detail? detail,
@@ -43,6 +49,7 @@ class Settings {
     bool? alwaysQueen,
     bool? seenIntro,
   }) => Settings(
+    language: language ?? this.language,
     look: look ?? this.look,
     board: board ?? this.board,
     detail: detail ?? this.detail,
@@ -56,6 +63,7 @@ class Settings {
   );
 
   Map<String, Object?> toJson() => {
+    'language': language.name,
     'look': look.name,
     'board': board.name,
     'detail': detail.name,
@@ -74,6 +82,7 @@ class Settings {
     if (j == null) return d;
     bool flag(String k, bool fallback) => j[k] is bool ? j[k]! as bool : fallback;
     return Settings(
+      language: Language.values.asNameMap()[j['language']] ?? d.language,
       look: Look.values.asNameMap()[j['look']] ?? d.look,
       board: BoardMode.values.asNameMap()[j['board']] ?? d.board,
       detail: Detail.values.asNameMap()[j['detail']] ?? d.detail,

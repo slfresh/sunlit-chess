@@ -8,14 +8,13 @@ import 'package:review_core/review_core.dart';
 import '../game_controller.dart';
 import '../review_controller.dart';
 import '../services.dart';
+import '../text/move_text.dart';
+import '../text/texts.dart';
 import '../theme.dart';
-import '../words.dart';
 import 'widgets.dart';
 
-/// Word, sign and colour of each label. The sign and the word carry the meaning; the colour only helps.
-extension LabelWords on MoveLabel {
-  String get word =>
-      const ['Best move', 'Good move', 'Inaccuracy', 'Mistake', 'Blunder', 'Only move', 'Opening'][index];
+/// Sign and colour of each label. The sign and the word carry the meaning; the colour only helps.
+extension LabelLooks on MoveLabel {
   String get sign => const ['', '', '?!', '?', '??', '', ''][index];
   Color get colour => const [
     Color(0xFF2F7D4F),
@@ -77,7 +76,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     feedback: widget.services.feedback,
     settings: widget.services.settings,
   );
-  String get _name => widget.saved.setup.opponentName;
+  String? get _name => widget.saved.setup.opponentName;
 
   @override
   void dispose() {
@@ -103,7 +102,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       child: Semantics(
                         header: true,
                         child: Text(
-                          'Review against $_name',
+                          texts.reviewAgainst(_name),
                           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -129,12 +128,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 16,
                 children: [
-                  const Text('Going through your game', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  Text(texts.goingThroughGame, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
                   LinearProgressIndicator(
                     value: c.progress,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(3),
-                    semanticsLabel: 'Review progress',
+                    semanticsLabel: texts.reviewProgress,
                   ),
                 ],
               )
@@ -143,7 +142,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 spacing: 16,
                 children: [
                   Text(c.problem!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
-                  PanelButton(label: 'Try again', icon: Icons.refresh, strong: true, onPressed: c.retry),
+                  PanelButton(label: texts.tryAgain, icon: Icons.refresh, strong: true, onPressed: c.retry),
                 ],
               ),
       ),
@@ -196,14 +195,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _words(BuildContext context) {
     final m = c.move, look = LookTheme.of(context);
     const title = TextStyle(fontSize: 19, fontWeight: FontWeight.w700);
-    if (m == null) return const Text('The start of the game', style: title);
+    if (m == null) return Text(texts.startOfGame, style: title);
     if (c.trying) {
       return Semantics(
         liveRegion: true,
-        child: Text(
-          c.checking ? 'Checking your move' : c.verdict ?? 'Find a better move for ${colourName(m.side)}.',
-          style: title,
-        ),
+        child: Text(c.checking ? texts.checkingMove : c.verdict ?? texts.findBetterMove(m.side), style: title),
       );
     }
     final start = widget.saved.game.positionAt(0), i = m.ply - 1 + (start.turn == Side.white ? 0 : 1);
@@ -217,8 +213,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('$number ${widget.saved.game.moves[m.ply - 1].san}  ${m.label.word}', style: title),
-              Text(explainMove(m), style: TextStyle(fontSize: 16, color: look.dim)),
+              Text(
+                '$number ${moveText(widget.saved.game.moves[m.ply - 1].san)}  ${texts.moveLabel(m.label)}',
+                style: title,
+              ),
+              Text(
+                explainMove(m, words: texts, showMove: moveText),
+                style: TextStyle(fontSize: 16, color: look.dim),
+              ),
             ],
           ),
         ),
@@ -230,12 +232,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
     spacing: 10,
     children: [
       Expanded(
-        child: PanelButton(label: c.showingBetter ? 'Hide better move' : 'Show better move', onPressed: c.toggleBetter),
+        child: PanelButton(
+          label: c.showingBetter ? texts.hideBetterMove : texts.showBetterMove,
+          onPressed: c.toggleBetter,
+        ),
       ),
       Expanded(
         child: c.trying
-            ? PanelButton(label: 'Stop trying', onPressed: c.stopTry)
-            : PanelButton(label: 'Try again', onPressed: c.startTry),
+            ? PanelButton(label: texts.stopTrying, onPressed: c.stopTry)
+            : PanelButton(label: texts.tryMoveAgain, onPressed: c.startTry),
       ),
     ],
   );
@@ -243,7 +248,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _summary(BuildContext context, GameReview r) {
     final you = c.you, look = LookTheme.of(context);
     String accuracy(Side s) =>
-        r.movesOf(s).isEmpty ? '-' : '${(s == Side.white ? r.whiteAccuracy : r.blackAccuracy).round()}%';
+        r.movesOf(s).isEmpty ? '-' : texts.percent((s == Side.white ? r.whiteAccuracy : r.blackAccuracy).round());
     int count(Side s, MoveLabel l) => r.movesOf(s).where((m) => m.label == l).length;
     Widget cell(String t, {bool strong = false, bool end = true}) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
@@ -266,18 +271,20 @@ class _ReviewScreenState extends State<ReviewScreen> {
     return Table(
       columnWidths: const {0: FlexColumnWidth(2)},
       children: [
-        TableRow(children: [cell('', end: false), cell('You', strong: true), cell(_name, strong: true)]),
-        row('Accuracy', accuracy(you), accuracy(you.opposite), strong: true),
-        for (final l in const [MoveLabel.inaccuracy, MoveLabel.mistake, MoveLabel.blunder])
-          row(
-            const {
-              MoveLabel.inaccuracy: 'Inaccuracies',
-              MoveLabel.mistake: 'Mistakes',
-              MoveLabel.blunder: 'Blunders',
-            }[l]!,
-            '${count(you, l)}',
-            '${count(you.opposite, l)}',
-          ),
+        TableRow(
+          children: [
+            cell('', end: false),
+            cell(texts.you, strong: true),
+            cell(texts.opponentColumn(_name), strong: true),
+          ],
+        ),
+        row(texts.accuracy, accuracy(you), accuracy(you.opposite), strong: true),
+        for (final (l, title) in [
+          (MoveLabel.inaccuracy, texts.inaccuracies),
+          (MoveLabel.mistake, texts.mistakes),
+          (MoveLabel.blunder, texts.blunders),
+        ])
+          row(title, '${count(you, l)}', '${count(you.opposite, l)}'),
       ],
     );
   }
@@ -289,10 +296,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
         spacing: 10,
         children: [
           for (final (tip, icon, to) in [
-            ('First position', Icons.first_page, 0),
-            ('Previous move', Icons.chevron_left, c.ply - 1),
-            ('Next move', Icons.chevron_right, c.ply + 1),
-            ('Last position', Icons.last_page, c.length),
+            (texts.firstPosition, Icons.first_page, 0),
+            (texts.previousMove, Icons.chevron_left, c.ply - 1),
+            (texts.nextMove, Icons.chevron_right, c.ply + 1),
+            (texts.lastPosition, Icons.last_page, c.length),
           ])
             Expanded(
               child: IconButton.filled(
@@ -331,17 +338,17 @@ class WinGraph extends StatelessWidget {
       spacing: 6,
       children: [
         ExcludeSemantics(
-          child: Text("White's chance of winning: $now%", style: TextStyle(fontSize: 15, color: look.dim)),
+          child: Text(texts.whitesChance(now), style: TextStyle(fontSize: 15, color: look.dim)),
         ),
         LayoutBuilder(
           builder: (context, box) {
             void at(Offset p) => onPly((p.dx / box.maxWidth * last).round().clamp(0, last));
             return Semantics(
               slider: true,
-              label: "White's chance of winning, move by move",
-              value: '$now percent',
-              increasedValue: '${review.graph[min(ply + 1, last)].whiteWin.round()} percent',
-              decreasedValue: '${review.graph[max(ply - 1, 0)].whiteWin.round()} percent',
+              label: texts.whitesChanceByMove,
+              value: texts.spokenPercent(now),
+              increasedValue: texts.spokenPercent(review.graph[min(ply + 1, last)].whiteWin.round()),
+              decreasedValue: texts.spokenPercent(review.graph[max(ply - 1, 0)].whiteWin.round()),
               onIncrease: ply < last ? () => onPly(ply + 1) : null,
               onDecrease: ply > 0 ? () => onPly(ply - 1) : null,
               child: GestureDetector(

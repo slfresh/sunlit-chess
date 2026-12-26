@@ -162,9 +162,9 @@ export const privacyPage = (owner: string, contact: string) =>
      <p>${escaped(owner)}<br><a href="mailto:${escaped(contact)}">${escaped(contact)}</a></p>
 
      <h2>What stays on your phone</h2>
-     <p>Games against the computer, puzzles, reviews and settings are kept only on your phone. We never see them. They stay
-     until you delete them or remove the app. If your phone makes backups, they contain your games, reviews and puzzle
-     progress. The maker of your phone's system handles those backups, not we.</p>
+     <p>Games against the computer, puzzles, lessons, reviews and settings are kept only on your phone. We never see them. They stay
+     until you delete them or remove the app. If your phone makes backups, they contain your games, reviews and your
+     progress in puzzles and lessons. The maker of your phone's system handles those backups, not we.</p>
 
      <h2>What our server keeps when you play a friend</h2>
      <ul>

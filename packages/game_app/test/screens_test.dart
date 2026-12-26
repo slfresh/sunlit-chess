@@ -181,11 +181,12 @@ void main() {
   }
 
   const allButtons = [
-    'New to chess? See how to play',
+    'New to chess? Learn it here',
     'Continue against Theo',
     'Play the computer',
     'Play a friend',
     'Puzzles',
+    'Learn',
     'Past games',
   ];
 
@@ -204,7 +205,7 @@ void main() {
       await show(t, home, size: size, text: text);
       await t.pump(const Duration(milliseconds: 300));
       final page = t.state<ScrollableState>(find.byType(Scrollable)).position;
-      expect(page.maxScrollExtent, size.height == 300 ? greaterThan(0) : 0);
+      expect(page.maxScrollExtent, size.height == 300 || (size.height == 568 && text == 2) ? greaterThan(0) : 0);
       await shot(t, name);
       for (final b in allButtons) {
         final button = find.widgetWithText(PanelButton, b);
@@ -218,7 +219,7 @@ void main() {
       final wide = t.getRect(find.widgetWithText(PanelButton, allButtons.first));
       expect(wide.center.dx, size.width / 2);
       expect(wide.width, size.width < 640 ? size.width - 40 : 600);
-      expect(t.getRect(find.widgetWithText(PanelButton, 'Puzzles')).bottom, size.height - 20);
+      expect(t.getRect(find.widgetWithText(PanelButton, 'Past games')).bottom, size.height - 20);
       await shot(t, '${name}_end');
       await close(t);
     });
@@ -307,7 +308,7 @@ void main() {
     await show(t, HomeScreen(services: services));
     await t.tap(find.textContaining('New to chess?'));
     await t.pumpAndSettle();
-    expect(find.text('How to play'), findsOneWidget);
+    expect(find.text('Chess school'), findsOneWidget);
     await t.tap(find.byType(BackButton));
     await t.pumpAndSettle();
     expect(find.textContaining('New to chess?'), findsNothing);

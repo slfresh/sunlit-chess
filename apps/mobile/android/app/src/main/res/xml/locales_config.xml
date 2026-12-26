@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The languages in packages/game_app/lib/src/text/languages.dart, for the phone's own page "App languages". -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en"/>
+    <locale android:name="de"/>
+    <locale android:name="hr"/>
+    <locale android:name="sr"/>
+</locale-config>

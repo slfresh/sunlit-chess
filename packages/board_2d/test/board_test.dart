@@ -26,6 +26,7 @@ void main() {
       theme: theme,
       onSquareTapped: (square) => log.add('tap ${square?.name}'),
       onMoveDragged: (from, to) => log.add('drag ${from.name}${to.name}'),
+      onMoveRefused: (from, to) => log.add('refused ${from.name}${to.name}'),
       onLanded: landings.add,
     ),
   );
@@ -64,7 +65,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('an illegal drop, or one off the board, reports nothing and the piece goes home', (tester) async {
+    testWidgets('an illegal drop is reported, one off the board is not, and the piece goes home', (tester) async {
       await show(tester, TestGame().view());
       for (final target in [at(tester, 'g5'), at(tester, 'g1') + const Offset(0, 300)]) {
         await tester.dragFrom(at(tester, 'g1'), target - at(tester, 'g1'));
@@ -73,8 +74,25 @@ void main() {
         await tester.pumpAndSettle();
         expect(cellsOf(tester, 'white knight'), unorderedEquals([cell('b1'), cell('g1')]));
       }
-      expect(log, isEmpty);
+      expect(log, ['refused g1g5']);
       expect(landings, isEmpty);
+    });
+
+    testWidgets('one of your pieces that cannot move is lifted, so that somebody can say why', (tester) async {
+      await show(tester, TestGame().view());
+      await tester.dragFrom(at(tester, 'a1'), at(tester, 'a4') - at(tester, 'a1'));
+      expect(log, ['refused a1a4']);
+      await tester.pumpAndSettle();
+      expect(cellsOf(tester, 'white rook'), unorderedEquals([cell('a1'), cell('h1')]));
+    });
+
+    testWidgets('a tap with an unsteady finger is still a tap', (tester) async {
+      await show(tester, TestGame().view());
+      for (final square in ['a1', 'e2']) {
+        await tester.dragFrom(at(tester, square), const Offset(9, 0));
+        await tester.pumpAndSettle();
+      }
+      expect(log, ['tap a1', 'tap e2']);
     });
 
     testWidgets('a piece that may not move is not lifted', (tester) async {

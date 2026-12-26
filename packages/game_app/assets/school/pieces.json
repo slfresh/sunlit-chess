@@ -1,0 +1,1835 @@
+{
+ "id": "pieces",
+ "title": {
+  "en": "The pieces",
+  "de": "Die Figuren",
+  "hr": "Figure",
+  "sr": "Фигуре"
+ },
+ "about": {
+  "en": "The board, the pieces and how they move",
+  "de": "Das Brett, die Figuren und wie sie ziehen",
+  "hr": "Ploča, figure i kako se kreću",
+  "sr": "Табла, фигуре и како се крећу"
+ },
+ "lessons": [
+  {
+   "id": "board",
+   "title": {
+    "en": "The board",
+    "de": "Das Brett",
+    "hr": "Ploča",
+    "sr": "Табла"
+   },
+   "about": {
+    "en": "Sixty-four squares and two armies",
+    "de": "Vierundsechzig Felder und zwei Armeen",
+    "hr": "Šezdeset četiri polja i dvije vojske",
+    "sr": "Шездесет четири поља и две војске"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "Chess is a game for two. White moves first, then the two sides take turns, one move each. The aim is to trap the enemy king so that he cannot escape. That is called checkmate.",
+      "de": "Schach ist ein Spiel für zwei. Weiß beginnt, dann zieht ihr abwechselnd, jeder einen Zug. Das Ziel ist, den gegnerischen König so anzugreifen, dass er nicht mehr entkommt. Das heißt Schachmatt.",
+      "hr": "Šah je igra za dvoje. Počinje bijeli, a onda se strane izmjenjuju, potez po potez. Cilj je uhvatiti protivničkog kralja tako da ne može pobjeći. To se zove šah-mat.",
+      "sr": "Шах играју двоје. Бели почиње, а онда се игра наизменично, потез по потез. Циљ је да нападнеш противничког краља тако да не може да побегне. То се зове шах-мат."
+     }
+    },
+    {
+     "type": "show",
+     "text": {
+      "en": "Every square has a name: a letter and a number. The letters a to h run from left to right, the numbers 1 to 8 from White's side up to Black's. The marked square is e4.",
+      "de": "Jedes Feld hat einen Namen: einen Buchstaben und eine Zahl. Die Buchstaben a bis h gehen von links nach rechts, die Zahlen 1 bis 8 von der weißen Seite hinauf zur schwarzen. Das markierte Feld ist e4.",
+      "hr": "Svako polje ima ime: slovo i broj. Slova od a do h idu slijeva nadesno, a brojevi od 1 do 8 od bijele strane prema crnoj. Označeno je polje e4.",
+      "sr": "Свако поље има име: слово и број. Слова од a до h иду слева надесно, а бројеви од 1 до 8 од беле стране ка црној. Означено поље је e4."
+     },
+     "mark": "e4"
+    },
+    {
+     "type": "ask",
+     "text": {
+      "en": "Your turn. What is the marked square called?",
+      "de": "Jetzt du. Wie heißt das markierte Feld?",
+      "hr": "Sad ti. Kako se zove označeno polje?",
+      "sr": "Ти си на реду. Како се зове означено поље?"
+     },
+     "mark": "c6",
+     "answers": [
+      {
+       "words": {
+        "en": "c6",
+        "de": "c6",
+        "hr": "c6",
+        "sr": "c6"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. Count to the third letter, c, then go up to row 6.",
+        "de": "Ja. Zähle bis zum dritten Buchstaben, c, und geh dann hinauf bis Reihe 6.",
+        "hr": "Točno. Odbroj do trećeg slova, c, pa se popni do šestog reda.",
+        "sr": "Да. Изброј до трећег слова, c, па се попни до шестог реда."
+       }
+      },
+      {
+       "words": {
+        "en": "f6",
+        "de": "f6",
+        "hr": "f6",
+        "sr": "f6"
+       },
+       "text": {
+        "en": "The row is right, but count the letters from the left: a, b, c.",
+        "de": "Die Reihe stimmt, aber zähle die Buchstaben von links: a, b, c.",
+        "hr": "Red je dobar, ali slova broji slijeva: a, b, c.",
+        "sr": "Ред је тачан, али слова броји слева: a, b, c."
+       }
+      },
+      {
+       "words": {
+        "en": "c3",
+        "de": "c3",
+        "hr": "c3",
+        "sr": "c3"
+       },
+       "text": {
+        "en": "The letter is right, but the numbers start at the bottom, on White's side. The mark is in row 6.",
+        "de": "Der Buchstabe stimmt, aber die Zahlen beginnen unten, auf der weißen Seite. Die Markierung ist auf Reihe 6.",
+        "hr": "Slovo je dobro, ali brojevi počinju dolje, na strani bijelog. Oznaka je na šestom redu.",
+        "sr": "Слово је тачно, али бројеви почињу одоздо, од беле стране. Означено поље је у шестом реду."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "text": {
+      "en": "When you put a board on a table, each player must have a light square in the corner at the right hand. Which corner is that for White, who sits at the bottom?",
+      "de": "Wenn du ein Brett auf den Tisch legst, muss jeder Spieler rechts in der Ecke ein helles Feld haben. Welche Ecke ist das für Weiß, der unten sitzt?",
+      "hr": "Kad staviš ploču na stol, svakom igraču u desnom kutu mora biti svijetlo polje. Koji je to kut za bijelog, koji sjedi dolje?",
+      "sr": "Кад ставиш таблу на сто, сваком играчу у десном углу мора бити светло поље. Који је то угао за белог, који седи доле?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "h1",
+        "de": "h1",
+        "hr": "h1",
+        "sr": "h1"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes, h1 is light and lies at White's right hand. For Black, on the other side, it is a8.",
+        "de": "Ja, h1 ist hell und liegt rechts von Weiß. Für Schwarz auf der anderen Seite ist es a8.",
+        "hr": "Točno, h1 je svijetlo i bijelom je s desne strane. Crnom je to, na drugoj strani, polje a8.",
+        "sr": "Да, h1 је светло и белом је с десне стране. Црном, преко пута, то је a8."
+       }
+      },
+      {
+       "words": {
+        "en": "a1",
+        "de": "a1",
+        "hr": "a1",
+        "sr": "a1"
+       },
+       "text": {
+        "en": "a1 is at White's left hand, and it is dark.",
+        "de": "a1 liegt links von Weiß und ist dunkel.",
+        "hr": "Polje a1 bijelom je s lijeve strane, a i tamno je.",
+        "sr": "Поље a1 је белом с леве стране, а уз то је тамно."
+       }
+      },
+      {
+       "words": {
+        "en": "h8",
+        "de": "h8",
+        "hr": "h8",
+        "sr": "h8"
+       },
+       "text": {
+        "en": "h8 is on the right too, but far away on Black's side, and it is dark.",
+        "de": "h8 liegt zwar auch rechts, aber weit weg auf der schwarzen Seite, und es ist dunkel.",
+        "hr": "I h8 je desno, ali daleko, na strani crnog, a i tamno je.",
+        "sr": "И h8 је десно, али далеко, на страни црног, а уз то је тамно."
+       }
+      }
+     ]
+    },
+    {
+     "type": "show",
+     "text": {
+      "en": "Each side has 16 pieces. In the first row, from the corner inwards: rook, knight, bishop, and the same from the other corner. The queen and the king stand in the middle, eight pawns in front.",
+      "de": "Jede Seite hat 16 Figuren. Auf der ersten Reihe stehen von der Ecke nach innen: Turm, Springer, Läufer, und von der anderen Ecke genauso. In der Mitte stehen Dame und König, davor acht Bauern.",
+      "hr": "Svaka strana ima 16 figura. U prvom redu, od kuta prema sredini: top, skakač, lovac, i isto tako od drugog kuta. U sredini stoje dama i kralj, a ispred njih osam pješaka.",
+      "sr": "Свака страна има 16 фигура. У првом реду, од угла ка средини, стоје топ, скакач и ловац, и исто тако из другог угла. У средини су дама и краљ, а испред свих осам пешака."
+     }
+    },
+    {
+     "type": "show",
+     "text": {
+      "en": "Which of the two middle squares is for the queen? The one of her own colour. The white queen starts on a light square, d1, the black queen on a dark square, d8. They stand opposite each other on the d column.",
+      "de": "Auf welches der zwei mittleren Felder gehört die Dame? Auf das in ihrer Farbe. Die weiße Dame beginnt auf dem hellen Feld d1, die schwarze auf dem dunklen Feld d8. Sie stehen sich auf der d-Linie gegenüber.",
+      "hr": "Na kojem od dva srednja polja stoji dama? Na polju svoje boje. Bijela dama počinje na svijetlom polju d1, crna na tamnom polju d8. Stoje jedna nasuprot drugoj u istom stupcu, na d-liniji.",
+      "sr": "Које од два средња поља припада дами? Оно њене боје. Бела дама почиње на светлом пољу d1, црна на тамном пољу d8. Стоје једна наспрам друге на линији d."
+     },
+     "arrows": [
+      "d1d8"
+     ],
+     "mark": "d1"
+    },
+    {
+     "type": "ask",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR w - - 0 1",
+     "text": {
+      "en": "Something is wrong in this starting position. What is it?",
+      "de": "In dieser Anfangsstellung stimmt etwas nicht. Was ist es?",
+      "hr": "U ovoj početnoj poziciji nešto nije u redu. Što?",
+      "sr": "У овом почетном положају нешто није у реду. Шта?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "White's king and queen are swapped",
+        "de": "Dame und König sind bei Weiß vertauscht",
+        "hr": "Zamijenjeni su bijeli kralj i dama",
+        "sr": "Бели краљ и дама су заменили места"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. The white queen belongs on the light square d1, and the king on e1.",
+        "de": "Ja. Die weiße Dame gehört auf das helle Feld d1 und der König auf e1.",
+        "hr": "Točno. Bijela dama ide na svijetlo polje d1, a kralj na e1.",
+        "sr": "Да. Бела дама треба да стоји на светлом пољу d1, а краљ на e1."
+       }
+      },
+      {
+       "words": {
+        "en": "The knights and bishops are swapped",
+        "de": "Springer und Läufer sind vertauscht",
+        "hr": "Zamijenjeni su skakači i lovci",
+        "sr": "Скакачи и ловци су заменили места"
+       },
+       "text": {
+        "en": "They are fine. From the corner inwards it goes rook, knight, bishop, for both sides.",
+        "de": "Die stehen richtig. Von der Ecke nach innen kommen Turm, Springer, Läufer, auf beiden Seiten.",
+        "hr": "Oni su na svom mjestu. Od kuta prema sredini idu top, skakač, lovac, na obje strane.",
+        "sr": "Они су на свом месту. Од угла ка средини иду топ, скакач, ловац, код обе стране."
+       }
+      },
+      {
+       "words": {
+        "en": "The pawns are in the wrong row",
+        "de": "Die Bauern stehen auf der falschen Reihe",
+        "hr": "Pješaci su na krivom redu",
+        "sr": "Пешаци су у погрешном реду"
+       },
+       "text": {
+        "en": "The pawns are fine: the white ones start in row 2, the black ones in row 7.",
+        "de": "Die Bauern stehen richtig: Die weißen beginnen auf Reihe 2, die schwarzen auf Reihe 7.",
+        "hr": "Pješaci stoje dobro: bijeli počinju na drugom redu, crni na sedmom.",
+        "sr": "Пешаци су на свом месту: бели почињу у другом реду, црни у седмом."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "rbnqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+     "text": {
+      "en": "And here? Look at Black's side.",
+      "de": "Und hier? Schau auf die schwarze Seite.",
+      "hr": "A ovdje? Pogledaj stranu crnog.",
+      "sr": "А овде? Погледај црне фигуре."
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "A knight and a bishop are swapped",
+        "de": "Ein Springer und ein Läufer sind vertauscht",
+        "hr": "Zamijenjeni su skakač i lovac",
+        "sr": "Скакач и ловац су заменили места"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes, on the left. The knight belongs on b8, next to the rook, and the bishop on c8.",
+        "de": "Ja, links. Der Springer gehört auf b8, neben den Turm, und der Läufer auf c8.",
+        "hr": "Točno, na lijevoj strani. Skakač ide na b8, uz topa, a lovac na c8.",
+        "sr": "Да, лево. Скакач треба да стоји на b8, поред топа, а ловац на c8."
+       }
+      },
+      {
+       "words": {
+        "en": "The queen and the king are swapped",
+        "de": "Dame und König sind vertauscht",
+        "hr": "Zamijenjeni su dama i kralj",
+        "sr": "Дама и краљ су заменили места"
+       },
+       "text": {
+        "en": "They are right: the black queen stands on d8, a dark square, her own colour.",
+        "de": "Die stehen richtig: Die schwarze Dame steht auf d8, einem dunklen Feld, also in ihrer Farbe.",
+        "hr": "Oni stoje dobro: crna dama je na d8, na tamnom polju, na svojoj boji.",
+        "sr": "Они су на свом месту: црна дама стоји на d8, тамном пољу, дакле пољу своје боје."
+       }
+      },
+      {
+       "words": {
+        "en": "A rook is in the wrong place",
+        "de": "Ein Turm steht falsch",
+        "hr": "Jedan je top na krivom mjestu",
+        "sr": "Један топ је на погрешном месту"
+       },
+       "text": {
+        "en": "The rooks are right. They start in the corners, a8 and h8.",
+        "de": "Die Türme stehen richtig. Sie beginnen in den Ecken, auf a8 und h8.",
+        "hr": "Topovi stoje dobro. Počinju u kutovima, na a8 i h8.",
+        "sr": "Топови су на свом месту. Почињу у угловима, на a8 и h8."
+       }
+      }
+     ]
+    },
+    {
+     "type": "play",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "Moves are written down. For a pawn you write only the square it goes to: {e4}, {e5}. Every other piece has a sign of its own in front: {Nf3} means that a knight goes to f3.",
+      "de": "Züge schreibt man auf. Beim Bauern schreibt man nur das Feld, auf das er zieht: {e4}, {e5}. Jede andere Figur hat vorne ihren eigenen Buchstaben: {Nf3} heißt, dass ein Springer nach f3 zieht.",
+      "hr": "Potezi se zapisuju. Za pješaka pišeš samo polje na koje ide: {e4}, {e5}. Svaka druga figura ispred toga ima svoje slovo: {Nf3} znači da skakač ide na f3.",
+      "sr": "Потези се записују. Код пешака пишеш само поље на које иде: {e4}, {e5}. Свака друга фигура има свој знак, који стоји испред: {Nf3} значи да скакач иде на f3."
+     },
+     "moves": [
+      "e4",
+      "e5",
+      "Nf3"
+     ]
+    },
+    {
+     "type": "play",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "A piece captures by moving to a square where an enemy piece stands. That piece leaves the board. Here a white pawn took a black one: {exd5}. The x means takes. You never take your own pieces.",
+      "de": "Eine Figur schlägt, indem sie auf ein Feld zieht, auf dem eine gegnerische Figur steht. Die kommt vom Brett. Hier hat ein weißer Bauer einen schwarzen geschlagen: {exd5}. Das x bedeutet „schlägt“. Eigene Figuren schlägt man nie.",
+      "hr": "Figura uzima tako da stane na polje na kojem stoji protivnička figura. Ta figura odlazi s ploče. Ovdje je bijeli pješak uzeo crnog: {exd5}. Znak x znači da se uzima. Svoje figure nikad ne uzimaš.",
+      "sr": "Фигура узима тако што стане на поље противничке фигуре. Та фигура онда одлази са табле. Овде је бели пешак узео црног: {exd5}. Знак х значи „узима“. Своје фигуре никад не узимаш."
+     },
+     "moves": [
+      "e4",
+      "d5",
+      "exd5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rook",
+   "title": {
+    "en": "The rook",
+    "de": "Der Turm",
+    "hr": "Top",
+    "sr": "Топ"
+   },
+   "about": {
+    "en": "Straight ahead, as far as it likes",
+    "de": "Immer geradeaus, so weit er will",
+    "hr": "Ravno, koliko god daleko želi",
+    "sr": "Право, колико год хоће"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "7k/8/8/8/3R4/8/8/K7 w - - 0 1",
+     "text": {
+      "en": "The rook moves in straight lines, forwards, backwards and sideways, as far as it likes. The dots show where it can go. The two kings are only here because no real position is without them.",
+      "de": "Der Turm zieht gerade, vorwärts, rückwärts und seitwärts, so weit er will. Die Punkte zeigen, wohin er kann. Die zwei Könige sind nur da, weil es keine echte Stellung ohne sie gibt.",
+      "hr": "Top ide ravno: naprijed, natrag i u stranu, koliko god daleko želi. Točkice pokazuju kamo može. Kraljevi su ovdje samo zato što bez njih nema prave pozicije.",
+      "sr": "Топ иде право: напред, назад и у страну, колико год хоће. Тачке показују куда може. Два краља су ту само зато што без њих нема праве позиције."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "show",
+     "fen": "7k/8/3P4/8/3R2p1/8/8/K7 w - - 0 1",
+     "text": {
+      "en": "It cannot jump. Your own pawn on d6 stops it: it gets only to d5. The black pawn on g4 it can take, but it cannot go on to h4 behind it.",
+      "de": "Springen kann er nicht. Dein eigener Bauer auf d6 hält ihn auf: Er kommt nur bis d5. Den schwarzen Bauern auf g4 kann er schlagen, aber nicht über ihn hinweg nach h4 ziehen.",
+      "hr": "Ne može preskakati. Zaustavlja ga tvoj pješak na d6: može samo do d5. Crnog pješaka na g4 može uzeti, ali ne može dalje iza njega, na h4.",
+      "sr": "Не може да прескаче. Твој пешак на d6 га зауставља, па стиже само до d5. Црног пешака на g4 може да узме, али не може даље, на h4 иза њега."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/8/3R3p/8/2p4p/8 w - - 0 1",
+     "text": {
+      "en": "Now you. Take all three pawns with the rook. Black stands still in this exercise. The fewest moves are three.",
+      "de": "Jetzt du. Schlage alle drei Bauern mit dem Turm. Schwarz zieht in dieser Übung nicht. Drei Züge reichen.",
+      "hr": "Sad ti. Topom uzmi sva tri pješaka. Crni u ovoj vježbi miruje. Najmanje su potrebna tri poteza.",
+      "sr": "Сада ти. Узми топом сва три пешака. Црни у овој вежби мирује. Довољна су три потеза."
+     },
+     "piece": "d4",
+     "moves": 3,
+     "right": {
+      "en": "Done. The shortest way: across to h4, down to h2, then along the row to c2. Every move ends on a pawn.",
+      "de": "Geschafft. Der kürzeste Weg: hinüber nach h4, hinunter nach h2, dann die Reihe entlang nach c2. Jeder Zug endet auf einem Bauern.",
+      "hr": "Gotovo. Najkraći put: u stranu na h4, dolje na h2, pa po redu do c2. Svaki potez završava na pješaku.",
+      "sr": "Готово. Најкраћи пут: у страну до h4, доле до h2, па дуж реда до c2. Сваким потезом узимаш једног пешака."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/5n2/6Rp/5p2/8/8 w - - 0 1",
+     "text": {
+      "en": "The knight on f5 guards the pawn on h4: if you take that pawn now, the knight takes your rook. Never stop where you can be taken. Take the knight before that pawn.",
+      "de": "Der Springer auf f5 deckt den Bauern auf h4: Wenn du den jetzt schlägst, schlägt der Springer deinen Turm. Bleib nie dort stehen, wo du geschlagen werden kannst. Hol dir zuerst den Springer, dann den Bauern.",
+      "hr": "Skakač na f5 brani pješaka na h4: ako tog pješaka uzmeš sada, skakač uzima tvog topa. Nikad ne staj tamo gdje te mogu uzeti. Uzmi skakača prije tog pješaka.",
+      "sr": "Скакач на f5 чува пешака на h4: ако сада узмеш тог пешака, скакач узима твог топа. Никад не стај тамо где те могу узети. Узми скакача пре тог пешака."
+     },
+     "piece": "g4",
+     "moves": 5,
+     "right": {
+      "en": "Good. When something is guarded, first take the piece that guards it.",
+      "de": "Gut. Wenn etwas gedeckt ist, schlage zuerst die Figur, die es deckt.",
+      "hr": "Dobro. Kad je nešto branjeno, prvo uzmi figuru koja ga brani.",
+      "sr": "Добро. Кад је нешто брањено, прво узми фигуру која га брани."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/b2Rp3/2n1p3/8/8/8/8 w - - 0 1",
+     "text": {
+      "en": "Four pieces, and one of them guards two others. The knight on c5 looks at a6 and at e6. Which piece should go first?",
+      "de": "Vier Figuren, und eine davon deckt zwei andere. Der Springer auf c5 schaut nach a6 und nach e6. Welche Figur muss zuerst weg?",
+      "hr": "Četiri figure, a jedna od njih brani dvije druge. Skakač na c5 gleda na a6 i na e6. Koju figuru treba uzeti prvu?",
+      "sr": "Четири фигуре, а једна од њих чува две друге. Скакач са c5 гледа на a6 и на e6. Кога треба узети првог?"
+     },
+     "piece": "d6",
+     "moves": 5,
+     "right": {
+      "en": "Good. Without the knight nothing guarded the bishop or the pawn on e6.",
+      "de": "Gut. Ohne den Springer waren der Läufer und der Bauer auf e6 nicht mehr gedeckt.",
+      "hr": "Dobro. Bez skakača više nitko nije branio ni lovca ni pješaka na e6.",
+      "sr": "Добро. Кад скакача више нема, нико не чува ни ловца ни пешака на e6."
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "8/8/2k5/8/8/3K4/8/R7 w - - 0 1",
+     "text": {
+      "en": "How many moves does the rook on a1 need to get to the marked square g7, when nothing is in the way?",
+      "de": "Wie viele Züge braucht der Turm von a1 zum markierten Feld g7, wenn nichts im Weg steht?",
+      "hr": "Koliko poteza treba topu s a1 do označenog polja g7 kad mu ništa nije na putu?",
+      "sr": "За колико потеза топ са a1 стиже на означено поље g7, ако му ништа није на путу?"
+     },
+     "mark": "g7",
+     "answers": [
+      {
+       "words": {
+        "en": "One",
+        "de": "Einen",
+        "hr": "Jedan",
+        "sr": "За један"
+       },
+       "text": {
+        "en": "g7 lies neither in the same row nor in the same column as a1, so one move is not enough.",
+        "de": "g7 liegt weder auf derselben Reihe noch auf derselben Linie wie a1. Ein Zug reicht also nicht.",
+        "hr": "Polje g7 nije ni na istom redu ni na istoj liniji kao a1, pa jedan potez nije dovoljan.",
+        "sr": "Поље g7 није ни у истом реду ни на истој линији као a1, па један потез није довољан."
+       }
+      },
+      {
+       "words": {
+        "en": "Two",
+        "de": "Zwei",
+        "hr": "Dva",
+        "sr": "За два"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. For example up to a7, then across to g7. On an empty board a rook gets to any square in two moves at most.",
+        "de": "Ja. Zum Beispiel hinauf nach a7 und dann hinüber nach g7. Auf einem leeren Brett erreicht ein Turm jedes Feld in höchstens zwei Zügen.",
+        "hr": "Točno. Na primjer gore na a7, pa u stranu na g7. Na praznoj ploči top na svako polje stiže u najviše dva poteza.",
+        "sr": "Да. На пример горе до a7, па у страну до g7. На празној табли топ стиже на било које поље за највише два потеза."
+       }
+      },
+      {
+       "words": {
+        "en": "Three",
+        "de": "Drei",
+        "hr": "Tri",
+        "sr": "За три"
+       },
+       "text": {
+        "en": "It is quicker: up to a7, then across to g7.",
+        "de": "Es geht schneller: hinauf nach a7, dann hinüber nach g7.",
+        "hr": "Može i brže: gore na a7, pa u stranu na g7.",
+        "sr": "Може и брже: горе до a7, па у страну до g7."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/1p3ppp/2p5/8/2R4n/8/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Now a position as in a real game. Your rook can take two things. One is guarded, the other is free. Take the free one.",
+      "de": "Jetzt eine Stellung wie aus einer echten Partie. Dein Turm kann zwei Figuren schlagen. Eine ist gedeckt, die andere nicht. Schlage die ungedeckte.",
+      "hr": "Sad pozicija kao iz prave partije. Tvoj top može uzeti dvije figure. Jedna je branjena, a drugu nitko ne brani. Uzmi tu drugu.",
+      "sr": "Сада позиција као у правој партији. Твој топ може да узме две фигуре. Једна је брањена, друга није. Узми ону небрањену."
+     },
+     "answer": [
+      "Rxh4"
+     ],
+     "hint": {
+      "en": "Look at both. Which one could a black pawn take back?",
+      "de": "Schau dir beide an. Wo könnte ein schwarzer Bauer zurückschlagen?",
+      "hr": "Pogledaj obje. Na kojem bi polju crni pješak mogao uzeti tvog topa?",
+      "sr": "Погледај обе. Код које би црни пешак могао да узме твог топа?"
+     },
+     "right": {
+      "en": "The knight on h4 had no protection. You took it for nothing.",
+      "de": "Der Springer auf h4 war ungedeckt. Du hast ihn umsonst bekommen.",
+      "hr": "Skakača na h4 nitko nije branio. Dobivaš ga besplatno.",
+      "sr": "Скакача на h4 нико није бранио. Добијаш га бесплатно."
+     },
+     "wrong": {
+      "Rxc6": {
+       "en": "The pawn on b7 guards c6 and takes your rook. You would lose a rook for one pawn.",
+       "de": "Der Bauer auf b7 deckt c6 und schlägt deinen Turm. Du würdest einen Turm für einen Bauern verlieren.",
+       "hr": "Pješak na b7 brani c6 i uzima tvog topa. Gubiš topa za jednog pješaka.",
+       "sr": "Пешак са b7 чува c6 и узима твог топа. Тако губиш топа за једног пешака."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bishop",
+   "title": {
+    "en": "The bishop",
+    "de": "Der Läufer",
+    "hr": "Lovac",
+    "sr": "Ловац"
+   },
+   "about": {
+    "en": "Slanting lines, one colour for life",
+    "de": "Schräge Wege, ein Leben lang eine Farbe",
+    "hr": "Dijagonale i jedna boja za cijeli život",
+    "sr": "Укосо, и увек на истој боји"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "k7/8/8/8/3B4/8/8/7K w - - 0 1",
+     "text": {
+      "en": "The bishop moves along slanting lines, as far as it likes. Such a line is called a diagonal. Like the rook, it cannot jump over anything.",
+      "de": "Der Läufer zieht schräg, so weit er will. So eine schräge Linie heißt Diagonale. Wie der Turm kann er über nichts springen.",
+      "hr": "Lovac ide ukoso, koliko god daleko želi. Takav kosi niz polja zove se dijagonala. Kao ni top, ne može ništa preskočiti.",
+      "sr": "Ловац иде укосо, колико год хоће. Таква коса линија зове се дијагонала. Као ни топ, ни ловац не може да прескаче."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "ask",
+     "fen": "k7/8/4p3/8/3B4/8/8/7K w - - 0 1",
+     "text": {
+      "en": "This bishop stands on a dark square. Can it ever take the pawn on the marked square e6?",
+      "de": "Dieser Läufer steht auf einem dunklen Feld. Kann er jemals den Bauern auf dem markierten Feld e6 schlagen?",
+      "hr": "Ovaj lovac stoji na tamnom polju. Može li ikad uzeti pješaka na označenom polju e6?",
+      "sr": "Овај ловац стоји на тамном пољу. Може ли икада да узме пешака на означеном пољу e6?"
+     },
+     "mark": "e6",
+     "answers": [
+      {
+       "words": {
+        "en": "No, never",
+        "de": "Nein, nie",
+        "hr": "Ne, nikad",
+        "sr": "Не, никад"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. A diagonal has only one colour, so the bishop stays on dark squares for the whole game. e6 is light.",
+        "de": "Richtig. Eine Diagonale hat nur eine Farbe, also bleibt der Läufer die ganze Partie auf dunklen Feldern. e6 ist hell.",
+        "hr": "Točno. Dijagonala je samo jedne boje, pa lovac cijelu partiju ostaje na tamnim poljima. Polje e6 je svijetlo.",
+        "sr": "Тачно. Сва поља једне дијагонале су исте боје, па ловац целу партију остаје на тамним пољима. А e6 је светло."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, in two moves",
+        "de": "Ja, in zwei Zügen",
+        "hr": "Da, u dva poteza",
+        "sr": "Да, за два потеза"
+       },
+       "text": {
+        "en": "Try it: from every square it can go only to dark squares. e6 is light, so it never gets there.",
+        "de": "Probier es aus: Von jedem Feld kommt er nur auf dunkle Felder. e6 ist hell, also kommt er nie dorthin.",
+        "hr": "Isprobaj: sa svakog polja može samo na tamna polja. Polje e6 je svijetlo, pa onamo nikad ne stiže.",
+        "sr": "Пробај: са сваког поља може само на тамна поља. Поље e6 је светло, па тамо никад не стиже."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, but it takes long",
+        "de": "Ja, aber es dauert lange",
+        "hr": "Da, ali to dugo traje",
+        "sr": "Да, али то дуго траје"
+       },
+       "text": {
+        "en": "No number of moves helps. It never leaves the dark squares, and e6 is light.",
+        "de": "Da helfen auch viele Züge nicht. Er verlässt die dunklen Felder nie, und e6 ist hell.",
+        "hr": "Ne pomaže ni sto poteza. Nikad ne napušta tamna polja, a e6 je svijetlo.",
+        "sr": "Не помаже ни сто потеза. Ловац никад не напушта тамна поља, а e6 је светло."
+       }
+      }
+     ]
+    },
+    {
+     "type": "show",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "That is why you start with two bishops: the one on c1 for the dark squares, the one on f1 for the light ones. Together they can reach the whole board.",
+      "de": "Deshalb hast du am Anfang zwei Läufer: den auf c1 für die dunklen Felder und den auf f1 für die hellen. Zusammen erreichen sie das ganze Brett.",
+      "hr": "Zato na početku imaš dva lovca: onaj na c1 za tamna polja, onaj na f1 za svijetla. Zajedno mogu doći do svakog polja.",
+      "sr": "Зато на почетку имаш два ловца: онај на c1 је за тамна поља, а онај на f1 за светла. Заједно могу да стигну на свако поље."
+     },
+     "arrows": [
+      "c1h6",
+      "f1a6"
+     ]
+    },
+    {
+     "type": "collect",
+     "fen": "4B3/5p2/8/3p4/8/5p2/8/8 w - - 0 1",
+     "text": {
+      "en": "Take the three pawns with the bishop. Three moves are enough.",
+      "de": "Schlage die drei Bauern mit dem Läufer. Drei Züge reichen.",
+      "hr": "Lovcem uzmi tri pješaka. Dovoljna su tri poteza.",
+      "sr": "Узми ловцем сва три пешака. Довољна су три потеза."
+     },
+     "piece": "e8",
+     "moves": 3,
+     "right": {
+      "en": "Right. Every pawn stood on a light square, the colour of your bishop.",
+      "de": "Richtig. Alle Bauern standen auf hellen Feldern, der Farbe deines Läufers.",
+      "hr": "Točno. Svi su pješaci stajali na svijetlim poljima, na boji tvog lovca.",
+      "sr": "Тачно. Сви пешаци су стајали на светлим пољима, а то је боја твог ловца."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "n7/8/8/1B6/4p3/3p4/8/8 w - - 0 1",
+     "text": {
+      "en": "A black pawn guards the two squares slanting in front of it, towards White's side. So the pawn on e4 guards d3. Stop only where nobody can take you.",
+      "de": "Ein schwarzer Bauer bewacht die zwei Felder schräg vor sich, zur weißen Seite hin. Der Bauer auf e4 deckt also d3. Halte nur dort an, wo dich niemand schlagen kann.",
+      "hr": "Crni pješak čuva dva polja ukoso ispred sebe, prema strani bijelog. Zato pješak na e4 brani d3. Staj samo tamo gdje te nitko ne može uzeti.",
+      "sr": "Црни пешак чува два поља укосо испред себе, ка белој страни. Зато пешак на e4 чува d3. Стани само тамо где те нико не може узети."
+     },
+     "piece": "b5",
+     "moves": 4,
+     "right": {
+      "en": "Good. With the pawn on e4 gone, nothing guarded d3 any more.",
+      "de": "Gut. Als der Bauer auf e4 weg war, war d3 nicht mehr gedeckt.",
+      "hr": "Dobro. Kad više nema pješaka na e4, d3 nitko ne brani.",
+      "sr": "Добро. Кад нема пешака на e4, више нико не чува d3."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/5p2/6p1/8/4B3/8/r5n1 w - - 0 1",
+     "text": {
+      "en": "Now a rook joins in: it guards g1 all along the first row. And the pawn on f6 guards g5. Find the right order.",
+      "de": "Jetzt ist auch ein Turm dabei: Er deckt g1 über die ganze erste Reihe. Und der Bauer auf f6 deckt g5. Finde die richtige Reihenfolge.",
+      "hr": "Sad se uključuje i top: duž prvog reda brani g1. A pješak na f6 brani g5. Nađi pravi redoslijed.",
+      "sr": "Сада је ту и топ: дуж целог првог реда чува g1. А пешак на f6 чува g5. Нађи прави редослед."
+     },
+     "piece": "e3",
+     "moves": 6,
+     "right": {
+      "en": "Well planned. The rook had to go before the knight, and f6 before g5.",
+      "de": "Gut geplant. Der Turm musste vor dem Springer weg und f6 vor g5.",
+      "hr": "Dobro isplanirano. Top je morao otići prije skakača, a f6 prije g5.",
+      "sr": "Добар план. Топа је требало узети пре скакача, а пешака на f6 пре оног на g5."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "r5k1/p4p1p/6p1/7n/8/5BP1/PP3P1P/6K1 w - - 0 1",
+     "text": {
+      "en": "Bishops see far. Yours can take two pieces here, and one of them is not guarded by anybody. Take it.",
+      "de": "Läufer sehen weit. Deiner kann hier zwei Figuren schlagen, und eine davon ist von niemandem gedeckt. Schlage sie.",
+      "hr": "Lovci vide daleko. Tvoj ovdje može uzeti dvije figure, a jednu od njih nitko ne brani. Uzmi nju.",
+      "sr": "Ловци виде далеко. Твој овде може да узме две фигуре, а једну од њих нико не брани. Узми њу."
+     },
+     "answer": [
+      "Bxa8"
+     ],
+     "hint": {
+      "en": "Follow both diagonals of your bishop to the very end.",
+      "de": "Geh beide Diagonalen deines Läufers bis ganz ans Ende.",
+      "hr": "Prati obje dijagonale svog lovca do samog kraja.",
+      "sr": "Прати обе дијагонале свог ловца до самог краја."
+     },
+     "right": {
+      "en": "From f3 all the way to a8. Look to the end of every diagonal, for your own bishops and for the enemy's.",
+      "de": "Von f3 den ganzen Weg bis a8. Schau auf jeder Diagonale bis ans Ende, bei deinen Läufern und bei denen des Gegners.",
+      "hr": "S f3 sve do a8. Svaku dijagonalu pogledaj do kraja, i za svoje lovce i za protivničke.",
+      "sr": "Од f3 чак до a8. Погледај сваку дијагоналу до краја, и за своје и за противничке ловце."
+     },
+     "wrong": {
+      "Bxh5": {
+       "en": "The pawn on g6 guards the knight and takes your bishop. Look the other way: something bigger stands there free.",
+       "de": "Der Bauer auf g6 deckt den Springer und schlägt deinen Läufer. Schau in die andere Richtung: Dort steht etwas Größeres ungedeckt.",
+       "hr": "Pješak na g6 brani skakača i uzima tvog lovca. Pogledaj na drugu stranu: tamo stoji nešto vrednije, i to bez obrane.",
+       "sr": "Пешак са g6 чува скакача и узима твог ловца. Погледај на другу страну: тамо нешто веће стоји без одбране."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "queen",
+   "title": {
+    "en": "The queen",
+    "de": "Die Dame",
+    "hr": "Dama",
+    "sr": "Дама"
+   },
+   "about": {
+    "en": "The strongest piece",
+    "de": "Die stärkste Figur",
+    "hr": "Najjača figura",
+    "sr": "Најјача фигура"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "6k1/8/8/8/3Q4/8/8/7K w - - 0 1",
+     "text": {
+      "en": "The queen moves like a rook and like a bishop: straight or slanting, as far as she likes. No other piece reaches so many squares.",
+      "de": "Die Dame zieht wie ein Turm und wie ein Läufer: gerade oder schräg, so weit sie will. Keine andere Figur erreicht so viele Felder.",
+      "hr": "Dama ide kao top i kao lovac: ravno ili dijagonalno, koliko god daleko želi. Nijedna druga figura ne doseže toliko polja.",
+      "sr": "Дама иде и као топ и као ловац: право или укосо, колико год хоће. Ниједна друга фигура не стиже на толико поља."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "ask",
+     "text": {
+      "en": "Can this queen go to the marked square e6 in one move?",
+      "de": "Kann diese Dame in einem Zug auf das markierte Feld e6 ziehen?",
+      "hr": "Može li ova dama jednim potezom na označeno polje e6?",
+      "sr": "Може ли ова дама једним потезом на означено поље e6?"
+     },
+     "mark": "e6",
+     "answers": [
+      {
+       "words": {
+        "en": "No",
+        "de": "Nein",
+        "hr": "Ne",
+        "sr": "Не"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. From d4 to e6 is two up and one to the side: neither straight nor slanting. Only a knight moves like that.",
+        "de": "Richtig. Von d4 nach e6 sind es zwei nach oben und eins zur Seite: weder gerade noch schräg. So zieht nur ein Springer.",
+        "hr": "Točno. Od d4 do e6 su dva polja gore i jedno u stranu: ni ravno ni dijagonalno. Tako ide samo skakač.",
+        "sr": "Тачно. Од d4 до e6 су два поља горе и једно у страну: то није ни право ни укосо. Тако иде само скакач."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "e6 is on none of her lines. She goes straight, as to d6, or slanting, as to f6, but not to a square in between.",
+        "de": "e6 liegt auf keinem ihrer Wege. Sie zieht gerade, etwa nach d6, oder schräg, etwa nach f6, aber nicht auf ein Feld dazwischen.",
+        "hr": "Polje e6 nije na njezinu putu. Ona ide ravno, na primjer na d6, ili dijagonalno, na primjer na f6, ali ne na polje između.",
+        "sr": "Поље e6 није ни на једној њеној линији. Она иде право, на пример на d6, или укосо, на пример на f6, али не на поље између њих."
+       }
+      }
+     ]
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/2p4p/8/4pp2/8/7Q/8 w - - 0 1",
+     "text": {
+      "en": "Take the four pawns with the queen in four moves. Look for straight lines and slanting ones.",
+      "de": "Schlage die vier Bauern mit der Dame in vier Zügen. Achte auf gerade und auf schräge Wege.",
+      "hr": "Damom uzmi četiri pješaka u četiri poteza. Gledaj i ravno i dijagonalno.",
+      "sr": "Узми дамом четири пешака за четири потеза. Тражи и праве и косе линије."
+     },
+     "piece": "h2",
+     "moves": 4,
+     "right": {
+      "en": "All four. The queen does the work of a rook and of a bishop.",
+      "de": "Alle vier. Die Dame schafft die Arbeit von Turm und Läufer.",
+      "hr": "Sva četiri. Dama radi posao i topa i lovca.",
+      "sr": "Сва четири. Дама ради посао и топа и ловца."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/4n3/4Qp2/3pp3/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The knight on e6 guards d4, and the pawn on f5 guards e4. Four moves are enough if you first take what guards the others.",
+      "de": "Der Springer auf e6 deckt d4, und der Bauer auf f5 deckt e4. Vier Züge reichen, wenn du zuerst schlägst, was die anderen deckt.",
+      "hr": "Skakač na e6 brani d4, a pješak na f5 brani e4. Dovoljna su četiri poteza ako prvo uzmeš one koji brane druge.",
+      "sr": "Скакач са e6 чува d4, а пешак са f5 чува e4. Довољна су четири потеза, ако прво узмеш оне који чувају друге."
+     },
+     "piece": "e5",
+     "moves": 4,
+     "right": {
+      "en": "Right. The knight had to go before d4, and the pawn on f5 before e4.",
+      "de": "Richtig. Der Springer musste vor d4 weg und der Bauer auf f5 vor e4.",
+      "hr": "Točno. Skakač je morao otići prije d4, a pješak na f5 prije e4.",
+      "sr": "Тачно. Скакача је требало узети пре d4, а пешака на f5 пре e4."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/2p5/1p1p4/8/1Q6/8/8/3n4 w - - 0 1",
+     "text": {
+      "en": "The pawn on c7 guards both b6 and d6. You cannot take it at once. Find a square from which you can.",
+      "de": "Der Bauer auf c7 deckt b6 und d6. Sofort schlagen kannst du ihn nicht. Suche ein Feld, von dem aus es geht.",
+      "hr": "Pješak na c7 brani i b6 i d6. Njega ne možeš uzeti odmah. Nađi polje s kojeg možeš.",
+      "sr": "Пешак са c7 чува и b6 и d6. Не можеш одмах да га узмеш. Нађи поље са ког можеш."
+     },
+     "piece": "b4",
+     "moves": 5,
+     "right": {
+      "en": "Good. From c4 the queen reaches c7. A move that takes nothing can be the best one.",
+      "de": "Gut. Von c4 aus erreicht die Dame c7. Auch ein Zug, der nichts schlägt, kann der beste sein.",
+      "hr": "Dobro. S polja c4 dama stiže do c7. I potez koji ništa ne uzima može biti najbolji.",
+      "sr": "Добро. Са c4 дама стиже на c7. И потез који ништа не узима може бити најбољи."
+     }
+    },
+    {
+     "type": "choose",
+     "fen": "3r2k1/3n1ppp/8/7n/8/8/5PPP/3Q2K1 w - - 0 1",
+     "text": {
+      "en": "The queen is worth more than any other piece, so she must not get lost. What should she do here?",
+      "de": "Die Dame ist mehr wert als jede andere Figur, sie darf also nicht verloren gehen. Was soll sie hier tun?",
+      "hr": "Dama vrijedi više od svake druge figure, zato je ne smiješ izgubiti. Što ovdje treba odigrati?",
+      "sr": "Дама вреди више од сваке друге фигуре, па не сме да се изгуби. Шта овде треба да уради?"
+     },
+     "options": [
+      {
+       "move": "Qxh5",
+       "good": true,
+       "text": {
+        "en": "Nobody guards the knight on h5. You win it for nothing.",
+        "de": "Niemand deckt den Springer auf h5. Du gewinnst ihn umsonst.",
+        "hr": "Skakača na h5 nitko ne brani. Dobivaš ga besplatno.",
+        "sr": "Скакача на h5 нико не брани. Добијаш га бесплатно."
+       }
+      },
+      {
+       "move": "Qxd7",
+       "text": {
+        "en": "The rook on d8 guards this knight. You take a knight and lose the queen.",
+        "de": "Der Turm auf d8 deckt diesen Springer. Du schlägst einen Springer und verlierst die Dame.",
+        "hr": "Ovog skakača brani top na d8. Uzimaš skakača, a gubiš damu.",
+        "sr": "Топ са d8 брани овог скакача. Узимаш скакача, а губиш даму."
+       },
+       "reply": [
+        "Rxd7"
+       ]
+      },
+      {
+       "move": "Qe2",
+       "text": {
+        "en": "Safe, but the knight on h5 was free. Always look first at what can be taken.",
+        "de": "Sicher, aber den Springer auf h5 gab es umsonst. Schau immer zuerst, was du schlagen kannst.",
+        "hr": "Sigurno, ali skakača na h5 nitko ne brani. Uvijek prvo pogledaj što se može uzeti.",
+        "sr": "Сигуран потез, али скакач на h5 је био без одбране. Увек прво погледај шта можеш да узмеш."
+       },
+       "reply": [
+        "Nhf6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "title": {
+    "en": "The knight",
+    "de": "Der Springer",
+    "hr": "Skakač",
+    "sr": "Скакач"
+   },
+   "about": {
+    "en": "The only piece that jumps",
+    "de": "Nur er kann springen",
+    "hr": "Jedina figura koja preskače",
+    "sr": "Једина фигура која прескаче"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "6k1/8/8/8/3N4/8/8/6K1 w - - 0 1",
+     "text": {
+      "en": "The knight goes two squares straight and then one to the side, like a capital L. From the middle of the board it has eight squares to choose from.",
+      "de": "Der Springer geht zwei Felder geradeaus und dann eins zur Seite, wie ein großes L. In der Mitte des Bretts hat er acht Felder zur Auswahl.",
+      "hr": "Skakač ide dva polja ravno i onda jedno u stranu, kao veliko slovo L. Iz sredine ploče može birati između osam polja.",
+      "sr": "Скакач иде два поља право, па једно у страну, као велико слово Г. Са средине табле може да бира између осам поља."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "show",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "It is the only piece that jumps. In the starting position rooks, bishops and queen are shut in, but this knight hops over the pawns to f3 or h3.",
+      "de": "Nur er kann springen. In der Anfangsstellung sind Türme, Läufer und Dame eingesperrt, aber dieser Springer hüpft über die Bauern nach f3 oder h3.",
+      "hr": "To je jedina figura koja preskače druge. U početnoj poziciji topovi, lovci i dama su zatvoreni, a ovaj skakač preko pješaka skače na f3 ili h3.",
+      "sr": "То је једина фигура која прескаче друге. У почетном положају топови, ловци и дама су затворени, а овај скакач преко пешака скаче на f3 или h3."
+     },
+     "piece": "g1"
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/8/8/8/3N4/8/8/6K1 w - - 0 1",
+     "text": {
+      "en": "The knight stands on d4, a dark square. What colour will it stand on after its next move?",
+      "de": "Der Springer steht auf d4, einem dunklen Feld. Welche Farbe hat sein Feld nach dem nächsten Zug?",
+      "hr": "Skakač stoji na d4, na tamnom polju. Koje će boje biti polje na koje stane u sljedećem potezu?",
+      "sr": "Скакач стоји на d4, тамном пољу. Које боје ће бити поље на које стане следећим потезом?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Light",
+        "de": "Hell",
+        "hr": "Svijetlo",
+        "sr": "Светло"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes, always. With every move a knight changes the colour of its square. That helps when you plan its way.",
+        "de": "Ja, immer. Mit jedem Zug wechselt der Springer die Farbe seines Feldes. Das hilft dir, wenn du seinen Weg planst.",
+        "hr": "Da, uvijek. Svakim potezom skakač mijenja boju polja. To pomaže kad mu planiraš put.",
+        "sr": "Да, увек. Са сваким потезом скакач мења боју поља. То помаже кад планираш његов пут."
+       }
+      },
+      {
+       "words": {
+        "en": "Dark",
+        "de": "Dunkel",
+        "hr": "Tamno",
+        "sr": "Тамно"
+       },
+       "text": {
+        "en": "Count it out: two up to d6, one across to e6. That square is light, and so are all the others it can reach.",
+        "de": "Zähle nach: zwei hinauf nach d6, eins hinüber nach e6. Dieses Feld ist hell, und alle anderen, die er erreicht, sind es auch.",
+        "hr": "Izbroji: dva gore do d6, jedno u stranu do e6. To je polje svijetlo, kao i sva druga na koja može.",
+        "sr": "Изброј: два поља горе до d6, једно у страну до e6. То поље је светло, а светла су и сва друга на која може."
+       }
+      },
+      {
+       "words": {
+        "en": "It depends",
+        "de": "Das kommt darauf an",
+        "hr": "Kako kad",
+        "sr": "Зависи"
+       },
+       "text": {
+        "en": "It does not. All eight squares it can reach from d4 are light.",
+        "de": "Nein. Alle acht Felder, die er von d4 erreicht, sind hell.",
+        "hr": "Ne, uvijek je isto. Svih osam polja na koja može s d4 svijetle su boje.",
+        "sr": "Не зависи. Са d4 може на осам поља, и свако од њих је светло."
+       }
+      }
+     ]
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/3p4/8/3p4/1N6/8/8 w - - 0 1",
+     "text": {
+      "en": "Take both pawns with the knight. The second one needs a stop in between.",
+      "de": "Schlage beide Bauern mit dem Springer. Vor dem zweiten brauchst du einen Zwischenstopp.",
+      "hr": "Skakačem uzmi oba pješaka. Na putu do drugog treba jednom stati.",
+      "sr": "Узми скакачем оба пешака. До другог мораш једном да станеш успут."
+     },
+     "piece": "b3",
+     "moves": 3,
+     "right": {
+      "en": "Right. From d4 to d6 a knight goes by way of b5 or f5.",
+      "de": "Richtig. Von d4 nach d6 kommt ein Springer über b5 oder f5.",
+      "hr": "Točno. Od d4 do d6 skakač ide preko b5 ili f5.",
+      "sr": "Тачно. Од d4 до d6 скакач иде преко b5 или f5."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/3ppN2/2p5/4p3/8/8 w - - 0 1",
+     "text": {
+      "en": "The pawn on d5 guards c4 and e4. Five moves for four pawns: choose the order well.",
+      "de": "Der Bauer auf d5 deckt c4 und e4. Fünf Züge für vier Bauern: Wähle die Reihenfolge gut.",
+      "hr": "Pješak na d5 čuva c4 i e4. Pet poteza za četiri pješaka: dobro odaberi redoslijed.",
+      "sr": "Пешак са d5 чува c4 и e4. Пет потеза за четири пешака: добро изабери редослед."
+     },
+     "piece": "f5",
+     "moves": 5,
+     "right": {
+      "en": "Good. Thinking two jumps ahead is the whole art of the knight.",
+      "de": "Gut. Zwei Sprünge vorausdenken, das ist die ganze Kunst beim Springer.",
+      "hr": "Dobro. Misliti dva skoka unaprijed, u tome je sva vještina sa skakačem.",
+      "sr": "Добро. Мислити два скока унапред, у томе је сва вештина са скакачем."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/5bN1/4p3/6p1/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The bishop on f6 guards the pawn on e5. Bring the knight round to the bishop, but do not land where you can be taken.",
+      "de": "Der Läufer auf f6 deckt den Bauern auf e5. Bring den Springer auf einem Umweg zum Läufer, aber lande nie dort, wo du geschlagen werden kannst.",
+      "hr": "Lovac na f6 brani pješaka na e5. Dovedi skakača okolo do lovca, ali ne staj tamo gdje te mogu uzeti.",
+      "sr": "Ловац са f6 чува пешака на e5. Доведи скакача околним путем до ловца, али не стај тамо где те могу узети."
+     },
+     "piece": "g6",
+     "moves": 5,
+     "right": {
+      "en": "Well done. The knight went round the outside, took the bishop, and then the pawn on e5 was free.",
+      "de": "Gut gemacht. Der Springer ging außen herum und schlug den Läufer, und danach war der Bauer auf e5 ungedeckt.",
+      "hr": "Odlično. Skakač je otišao okolo i uzeo lovca, a onda pješaka na e5 više nitko nije branio.",
+      "sr": "Одлично. Скакач је отишао околним путем и узео ловца, па пешака на e5 више нико није чувао."
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/8/8/8/8/8/8/N5K1 w - - 0 1",
+     "text": {
+      "en": "A knight in the corner: how many squares can it go to from a1?",
+      "de": "Ein Springer in der Ecke: Auf wie viele Felder kann er von a1 aus ziehen?",
+      "hr": "Skakač u kutu: na koliko polja može s a1?",
+      "sr": "Скакач у углу: на колико поља може са a1?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Two",
+        "de": "Zwei",
+        "hr": "Na dva",
+        "sr": "На два"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes, only b3 and c2. In the middle it has eight. That is why knights like the middle of the board.",
+        "de": "Ja, nur b3 und c2. In der Mitte sind es acht. Deshalb stehen Springer gern in der Mitte des Bretts.",
+        "hr": "Da, samo na b3 i c2. U sredini ih ima osam. Zato skakači vole sredinu ploče.",
+        "sr": "Да, само на b3 и c2. У средини их има осам. Зато скакачи воле средину табле."
+       }
+      },
+      {
+       "words": {
+        "en": "Four",
+        "de": "Vier",
+        "hr": "Na četiri",
+        "sr": "На четири"
+       },
+       "text": {
+        "en": "Count again: only b3 and c2 are on the board. Every other jump from the corner would lead off it.",
+        "de": "Zähle noch einmal: Nur b3 und c2 liegen auf dem Brett. Jeder andere Sprung aus der Ecke würde hinausführen.",
+        "hr": "Izbroji ponovno: na ploči su samo b3 i c2. Svaki drugi skok iz kuta vodi izvan nje.",
+        "sr": "Преброј поново: на табли су само b3 и c2. Сваки други скок из угла води ван табле."
+       }
+      },
+      {
+       "words": {
+        "en": "Eight",
+        "de": "Acht",
+        "hr": "Na osam",
+        "sr": "На осам"
+       },
+       "text": {
+        "en": "Eight is for a knight in the middle. From the corner most jumps would leave the board.",
+        "de": "Acht hat ein Springer in der Mitte. Aus der Ecke würden die meisten Sprünge vom Brett führen.",
+        "hr": "Osam ih ima skakač u sredini. Iz kuta većina skokova vodi izvan ploče.",
+        "sr": "Осам поља има скакач у средини. Из угла већина скокова води ван табле."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5ppp/p7/1p1r4/8/2NP4/1PP2PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Your knight can take two things here, and one of them is not guarded. Take that one.",
+      "de": "Dein Springer kann hier zwei Figuren schlagen, und eine davon ist nicht gedeckt. Schlage sie.",
+      "hr": "Tvoj skakač ovdje može uzeti dvije figure, a jednu od njih nitko ne brani. Uzmi nju.",
+      "sr": "Твој скакач овде може да узме две фигуре, а једна од њих није брањена. Узми њу."
+     },
+     "answer": [
+      "Nxd5"
+     ],
+     "hint": {
+      "en": "Look at both. Which one does a black pawn guard?",
+      "de": "Schau dir beide an. Welche wird von einem schwarzen Bauern gedeckt?",
+      "hr": "Pogledaj obje. Koju od njih brani crni pješak?",
+      "sr": "Погледај обе. Коју брани црни пешак?"
+     },
+     "right": {
+      "en": "The knight took the rook, and nobody can take back.",
+      "de": "Der Springer hat den Turm geschlagen, und niemand kann zurückschlagen.",
+      "hr": "Skakač je uzeo topa, a njega nitko ne može uzeti.",
+      "sr": "Скакач је узео топа, а њега нико не може да узме."
+     },
+     "wrong": {
+      "Nxb5": {
+       "en": "The pawn on a6 guards b5 and takes your knight. The rook on d5 is free.",
+       "de": "Der Bauer auf a6 deckt b5 und schlägt deinen Springer. Der Turm auf d5 ist ungedeckt.",
+       "hr": "Pješak na a6 brani b5 i uzima tvog skakača. Topa na d5 nitko ne brani.",
+       "sr": "Пешак са a6 чува b5 и узима твог скакача. Топа на d5 не брани нико."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pawn",
+   "title": {
+    "en": "The pawn",
+    "de": "Der Bauer",
+    "hr": "Pješak",
+    "sr": "Пешак"
+   },
+   "about": {
+    "en": "Small steps, big plans",
+    "de": "Kleine Schritte, große Pläne",
+    "hr": "Mali koraci, veliki planovi",
+    "sr": "Мали кораци, велики планови"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+     "text": {
+      "en": "The pawn only goes forward, one square at a time. From its starting square it may also take two steps at once.",
+      "de": "Der Bauer zieht nur vorwärts, immer ein Feld. Von seinem Startfeld aus darf er auch zwei Felder auf einmal gehen.",
+      "hr": "Pješak ide samo naprijed, polje po polje. S početnog polja smije i dva polja odjednom.",
+      "sr": "Пешак иде само напред, по једно поље. Са почетног поља сме и два поља одједном."
+     },
+     "piece": "e2"
+    },
+    {
+     "type": "show",
+     "fen": "4k3/8/8/3ppp2/4P3/8/8/4K3 w - - 0 1",
+     "text": {
+      "en": "It captures differently from how it walks: one square forward, but slanting. This pawn can take on d5 or f5. The pawn right in front of it on e5 it cannot take.",
+      "de": "Er schlägt anders, als er läuft: ein Feld nach vorn, aber schräg. Dieser Bauer kann auf d5 oder f5 schlagen. Den Bauern direkt vor ihm auf e5 kann er nicht schlagen.",
+      "hr": "Uzima drukčije nego što hoda: jedno polje naprijed, ali ukoso. Ovaj pješak može uzeti na d5 ili f5. Pješaka točno ispred sebe, na e5, ne može uzeti.",
+      "sr": "Пешак узима другачије него што иде: једно поље напред, али укосо. Овај пешак може да узме на d5 или f5. Пешака тачно испред себе, на e5, не може да узме."
+     },
+     "piece": "e4"
+    },
+    {
+     "type": "ask",
+     "fen": "4k3/8/8/4p3/4P3/8/8/4K3 w - - 0 1",
+     "text": {
+      "en": "Two pawns face each other. Can the white pawn on e4 move?",
+      "de": "Zwei Bauern stehen sich gegenüber. Kann der weiße Bauer auf e4 ziehen?",
+      "hr": "Dva pješaka stoje licem u lice. Može li se bijeli pješak na e4 pomaknuti?",
+      "sr": "Два пешака стоје један наспрам другог. Може ли бели пешак на e4 да се помери?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, it is stuck",
+        "de": "Nein, er steckt fest",
+        "hr": "Ne, zapeo je",
+        "sr": "Не, не може никуда"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. Straight ahead it cannot capture, and to the side there is nothing to take. It waits until e5 is free or something comes to d5 or f5.",
+        "de": "Richtig. Geradeaus kann er nicht schlagen, und schräg gibt es nichts zu schlagen. Er wartet, bis e5 frei wird oder etwas nach d5 oder f5 kommt.",
+        "hr": "Točno. Ravno ne može uzeti, a ukoso nema što. Čeka da se e5 oslobodi ili da nešto dođe na d5 ili f5.",
+        "sr": "Тачно. Право испред себе не може да узме, а укосо нема шта. Чека да се e5 ослободи или да нешто дође на d5 или f5."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, it takes on e5",
+        "de": "Ja, er schlägt auf e5",
+        "hr": "Da, uzima na e5",
+        "sr": "Да, узима на e5"
+       },
+       "text": {
+        "en": "A pawn never captures straight ahead, only slanting. The square e5 is blocked.",
+        "de": "Ein Bauer schlägt nie geradeaus, nur schräg. Das Feld e5 ist versperrt.",
+        "hr": "Pješak nikad ne uzima ravno, samo ukoso. Polje e5 mu je zatvoreno.",
+        "sr": "Пешак никад не узима право, само укосо. Поље e5 му је затворено."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, it goes back to e3",
+        "de": "Ja, er geht zurück nach e3",
+        "hr": "Da, vraća se na e3",
+        "sr": "Да, враћа се на e3"
+       },
+       "text": {
+        "en": "Pawns never go back. They are the only pieces that cannot, so think before you push one.",
+        "de": "Bauern gehen nie zurück. Alle anderen Figuren dürfen das, also überlege gut, bevor du einen Bauern vorziehst.",
+        "hr": "Pješaci nikad ne idu natrag. Jedino oni to ne mogu, zato dobro razmisli prije nego što ih pomakneš.",
+        "sr": "Пешаци никад не иду назад. Само они то не могу, зато размисли пре него што помериш пешака."
+       }
+      }
+     ]
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/2n5/1n6/2r5/1P6/8 w - - 0 1",
+     "text": {
+      "en": "Three captures, each one slanting forward. Take everything with the pawn.",
+      "de": "Dreimal schlagen, jedes Mal schräg nach vorn. Schlage alles mit dem Bauern.",
+      "hr": "Tri uzimanja, svako ukoso naprijed. Pješakom uzmi sve.",
+      "sr": "Три узимања, свако укосо напред. Узми све овим пешаком."
+     },
+     "piece": "b2",
+     "moves": 3,
+     "right": {
+      "en": "Right. With every capture the pawn changes to the column next door.",
+      "de": "Richtig. Jedes Mal, wenn er schlägt, wechselt der Bauer auf die Linie nebenan.",
+      "hr": "Točno. Svakim uzimanjem pješak prelazi na susjednu liniju.",
+      "sr": "Тачно. Са сваким узимањем пешак прелази на суседну линију."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/4n3/3n4/4r3/8/8/3P4/8 w - - 0 1",
+     "text": {
+      "en": "Here the pawn has to walk before it can take. Remember what it may do from its starting square.",
+      "de": "Hier muss der Bauer erst laufen, bevor er schlagen kann. Denk daran, was er von seinem Startfeld aus darf.",
+      "hr": "Ovdje pješak mora hodati prije nego što može uzimati. Sjeti se što smije s početnog polja.",
+      "sr": "Овде пешак прво мора да иде, па тек онда да узима. Сети се шта сме са почетног поља."
+     },
+     "piece": "d2",
+     "moves": 4,
+     "right": {
+      "en": "Right. The quickest way is two steps at once to d4, and then three captures.",
+      "de": "Richtig. Am schnellsten geht es mit zwei Feldern auf einmal nach d4, und dann wird dreimal geschlagen.",
+      "hr": "Točno. Najbrže je dva polja odjednom, na d4, a zatim tri uzimanja.",
+      "sr": "Тачно. Најбрже је два поља одједном, на d4, па три узимања."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/2r5/3n4/4n3/5r2/8/4P3/8 w - - 0 1",
+     "text": {
+      "en": "Two steps would bring the pawn to e4, but there the rook on f4 can take it. Find the safe way.",
+      "de": "Mit zwei Schritten käme der Bauer nach e4, aber dort kann ihn der Turm auf f4 schlagen. Finde den sicheren Weg.",
+      "hr": "Dva polja odjednom dovela bi pješaka na e4, ali tamo ga može uzeti top na f4. Nađi siguran put.",
+      "sr": "Кад би прешао два поља, пешак би стигао на e4, али тамо може да га узме топ са f4. Нађи сигуран пут."
+     },
+     "piece": "e2",
+     "moves": 5,
+     "right": {
+      "en": "One small step was better than two. You may take two steps, but you never have to.",
+      "de": "Ein kleiner Schritt war besser als zwei. Du darfst zwei Felder gehen, aber du musst es nie.",
+      "hr": "Jedan mali korak bio je bolji od dva. Dva polja smiješ, ali nikad ne moraš.",
+      "sr": "Један мали корак је био бољи од два. Смеш да идеш два поља, али никад не мораш."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5pp1/7p/3np3/4P3/8/5PPP/4R1K1 w - - 0 1",
+     "text": {
+      "en": "Your pawn on e4 cannot go forward. What can it do instead?",
+      "de": "Dein Bauer auf e4 kann nicht vorwärts. Was kann er stattdessen tun?",
+      "hr": "Tvoj pješak na e4 ne može naprijed. Što može umjesto toga?",
+      "sr": "Твој пешак на e4 не може напред. Шта може уместо тога?"
+     },
+     "answer": [
+      "exd5"
+     ],
+     "hint": {
+      "en": "Pawns capture slanting forward.",
+      "de": "Bauern schlagen schräg nach vorn.",
+      "hr": "Pješaci uzimaju ukoso naprijed.",
+      "sr": "Пешаци узимају укосо напред."
+     },
+     "right": {
+      "en": "The pawn took a whole knight. Even the big pieces have to respect a pawn.",
+      "de": "Der Bauer hat einen ganzen Springer geschlagen. Auch große Figuren müssen Bauern ernst nehmen.",
+      "hr": "Pješak je uzeo cijelog skakača. I velike figure moraju poštovati pješaka.",
+      "sr": "Пешак је узео целог скакача. И велике фигуре морају да поштују пешака."
+     }
+    },
+    {
+     "type": "play",
+     "fen": "8/3P2k1/8/8/8/8/6K1/8 w - - 0 1",
+     "text": {
+      "en": "And the big plan: a pawn that reaches the last row turns into another piece, nearly always a queen. The smallest piece can become the strongest.",
+      "de": "Und jetzt der große Plan: Ein Bauer, der die letzte Reihe erreicht, verwandelt sich in eine andere Figur, fast immer in eine Dame. Die kleinste Figur kann zur stärksten werden.",
+      "hr": "A sad veliki plan: pješak koji stigne do zadnjeg reda pretvara se u drugu figuru, gotovo uvijek u damu. Najmanja figura može postati najjača.",
+      "sr": "А ево и великог плана: пешак који стигне до последњег реда претвара се у другу фигуру, скоро увек у даму. Најмања фигура може да постане најјача."
+     },
+     "moves": [
+      "d8=Q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "king",
+   "title": {
+    "en": "The king",
+    "de": "Der König",
+    "hr": "Kralj",
+    "sr": "Краљ"
+   },
+   "about": {
+    "en": "Slow, but everything depends on him",
+    "de": "Langsam, aber von ihm hängt alles ab",
+    "hr": "Spor, ali sve ovisi o njemu",
+    "sr": "Спор је, али све зависи од њега"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "7k/8/8/8/3K4/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The king goes one square in any direction. He is slow, but he is the piece the whole game is about: if your king is trapped, you have lost.",
+      "de": "Der König geht ein Feld weit in jede Richtung. Er ist langsam, aber um ihn dreht sich das ganze Spiel: Wenn dein König nicht mehr entkommen kann, hast du verloren.",
+      "hr": "Kralj ide jedno polje u bilo kojem smjeru. Spor je, ali oko njega se vrti cijela partija: ako tvoj kralj bude uhvaćen, partija je izgubljena.",
+      "sr": "Краљ иде једно поље у било ком правцу. Спор је, али цела партија се врти око њега: кад је нападнут и нема куда, партија је изгубљена."
+     },
+     "piece": "d4"
+    },
+    {
+     "type": "show",
+     "fen": "4r2k/8/8/8/3K4/8/8/8 w - - 0 1",
+     "text": {
+      "en": "He may never step onto a square where an enemy could take him. The rook on e8 looks down the whole e column, so e3, e4 and e5 are closed to him.",
+      "de": "Er darf nie auf ein Feld gehen, auf dem ihn ein Gegner schlagen könnte. Der Turm auf e8 blickt die ganze e-Linie hinunter, also sind e3, e4 und e5 für ihn verboten.",
+      "hr": "Nikad ne smije na polje na kojem bi ga protivnik mogao uzeti. Top na e8 gleda duž cijele e-linije, zato kralj ne smije na e3, e4 i e5.",
+      "sr": "Никад не сме на поље на ком би га противник могао узети. Топ са e8 гледа низ целу линију e, па краљ не може на e3, e4 и e5."
+     },
+     "arrows": [
+      "e8e1?"
+     ],
+     "piece": "d4"
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/5pK1/8/4p3/5p2/8 w - - 0 1",
+     "text": {
+      "en": "The king captures too, one square at a time. Take the three pawns. The pawn on e3 guards f2, so e3 must go before f2.",
+      "de": "Auch der König schlägt, immer nur ein Feld weit. Schlage die drei Bauern. Der Bauer auf e3 deckt f2, also muss e3 vor f2 weg.",
+      "hr": "I kralj uzima, polje po polje. Uzmi tri pješaka. Pješak na e3 brani f2, pa e3 mora otići prije f2.",
+      "sr": "И краљ узима, по једно поље. Узми три пешака. Пешак са e3 чува f2, зато e3 мора да падне пре f2."
+     },
+     "piece": "g5",
+     "moves": 4,
+     "right": {
+      "en": "Right. Step by step, and only onto safe squares.",
+      "de": "Richtig. Schritt für Schritt, und nur auf sichere Felder.",
+      "hr": "Točno. Korak po korak, i to samo na sigurna polja.",
+      "sr": "Тачно. Корак по корак, и само на сигурна поља."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/8/8/3n4/1pKp4/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The knight on d5 guards the pawn on b4. The king cannot take that pawn yet. In what order does it work?",
+      "de": "Der Springer auf d5 deckt den Bauern auf b4. Den darf der König noch nicht schlagen. In welcher Reihenfolge geht es?",
+      "hr": "Skakač na d5 brani pješaka na b4. Kralj tog pješaka još ne može uzeti. Kojim redom to ide?",
+      "sr": "Скакач са d5 чува пешака на b4. Краљ још не може да узме тог пешака. Којим редом треба ићи?"
+     },
+     "piece": "c4",
+     "moves": 4,
+     "right": {
+      "en": "Good. With the knight gone, the pawn on b4 had no protector left.",
+      "de": "Gut. Als der Springer weg war, hatte der Bauer auf b4 keinen Beschützer mehr.",
+      "hr": "Dobro. Kad više nema skakača, pješaka na b4 nitko ne brani.",
+      "sr": "Добро. Кад скакача више нема, пешака на b4 нико не чува."
+     }
+    },
+    {
+     "type": "collect",
+     "fen": "8/4n3/6pK/6p1/8/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The knight on e7 guards g6. Go round and fetch it, then come back.",
+      "de": "Der Springer auf e7 deckt g6. Geh außen herum, hol ihn dir und komm dann zurück.",
+      "hr": "Skakač na e7 brani g6. Kreni okolo, uzmi skakača, pa se vrati.",
+      "sr": "Скакач са e7 чува g6. Обиђи, узми га, па се врати."
+     },
+     "piece": "h6",
+     "moves": 5,
+     "right": {
+      "en": "Well done. A king can catch a knight, if it stands still for him.",
+      "de": "Gut gemacht. Ein König kann einen Springer fangen, wenn der stillhält.",
+      "hr": "Odlično. Kralj može uhvatiti skakača koji mirno stoji.",
+      "sr": "Одлично. Краљ може да улови скакача, ако га овај мирно чека."
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "7k/8/8/3p4/3Kr3/8/8/8 w - - 0 1",
+     "text": {
+      "en": "The black rook on e4 stands right beside your king and attacks him. May he take it?",
+      "de": "Der schwarze Turm auf e4 steht direkt neben deinem König und greift ihn an. Darf der König den Turm schlagen?",
+      "hr": "Crni top na e4 stoji odmah do tvog kralja i napada ga. Smije li ga kralj uzeti?",
+      "sr": "Црни топ на e4 стоји одмах до твог краља и напада га. Сме ли краљ да га узме?"
+     },
+     "mark": "e4",
+     "answers": [
+      {
+       "words": {
+        "en": "No, the rook is guarded",
+        "de": "Nein, der Turm ist gedeckt",
+        "hr": "Ne, top je branjen",
+        "sr": "Не, топ је брањен"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The pawn on d5 guards e4, and the king may not step where he could be taken.",
+        "de": "Richtig. Der Bauer auf d5 deckt e4, und der König darf nicht dorthin, wo er geschlagen werden könnte.",
+        "hr": "Točno. Pješak na d5 brani e4, a kralj ne smije stati tamo gdje bi ga mogli uzeti.",
+        "sr": "Тачно. Пешак са d5 чува e4, а краљ не сме тамо где би га могли узети."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "Look at the pawn on d5: it guards e4. The king may never go to a guarded square.",
+        "de": "Schau auf den Bauern auf d5: Er deckt e4. Der König darf nie auf ein bewachtes Feld gehen.",
+        "hr": "Pogledaj pješaka na d5: on brani e4. Kralj nikad ne smije na polje koje netko čuva.",
+        "sr": "Погледај пешака на d5: он чува e4. Краљ никад не сме на поље које противник чува."
+       }
+      },
+      {
+       "words": {
+        "en": "No, kings never capture",
+        "de": "Nein, Könige schlagen nie",
+        "hr": "Ne, kraljevi nikad ne uzimaju",
+        "sr": "Не, краљ никад не узима"
+       },
+       "text": {
+        "en": "Kings do capture. But here the pawn on d5 guards the rook, and that is what stops him.",
+        "de": "Doch, Könige schlagen. Aber hier deckt der Bauer auf d5 den Turm, und das hält ihn auf.",
+        "hr": "I kraljevi uzimaju. Ali ovdje pješak na d5 brani topa, i to kralja sprečava.",
+        "sr": "И краљ узима. Али овде пешак са d5 чува топа, и само зато не сме."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5ppp/8/8/8/8/4qPPP/1R3K2 w - - 0 1",
+     "text": {
+      "en": "The black queen has come very close and attacks your king. Look whether anybody guards her.",
+      "de": "Die schwarze Dame ist ganz nah gekommen und greift deinen König an. Schau, ob jemand sie deckt.",
+      "hr": "Crna dama došla je sasvim blizu i napada tvog kralja. Pogledaj brani li je itko.",
+      "sr": "Црна дама је дошла сасвим близу и напада твог краља. Погледај да ли је неко чува."
+     },
+     "answer": [
+      "Kxe2"
+     ],
+     "hint": {
+      "en": "No black piece looks at e2. The king may capture as well.",
+      "de": "Keine schwarze Figur schaut nach e2. Auch der König darf schlagen.",
+      "hr": "Nijedna crna figura ne gleda na e2. I kralj smije uzimati.",
+      "sr": "Ниједна црна фигура не гледа на e2. И краљ сме да узима."
+     },
+     "right": {
+      "en": "Nobody guarded the queen, so the king simply took her. Coming close is dangerous without a helper.",
+      "de": "Niemand hat die Dame gedeckt, also hat der König sie einfach geschlagen. So nah heranzukommen ist ohne Helfer gefährlich.",
+      "hr": "Damu nitko nije branio, pa ju je kralj jednostavno uzeo. Opasno je prići blizu bez pomoćnika.",
+      "sr": "Даму нико није чувао, па ју је краљ једноставно узео. Прићи близу без помоћника је опасно."
+     },
+     "wrong": {
+      "Kg1": {
+       "en": "Safe for the moment, but the queen stays on the board. She was free: nobody guards e2.",
+       "de": "Für den Moment sicher, aber die Dame bleibt auf dem Brett. Du konntest sie umsonst haben: Niemand deckt e2.",
+       "hr": "Zasad sigurno, ali dama ostaje na ploči. A kralj ju je mogao uzeti: e2 nitko ne brani.",
+       "sr": "За сада сигурно, али дама остаје на табли. А могла је да се узме: e2 нико не чува."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "title": {
+    "en": "What the pieces are worth",
+    "de": "Was die Figuren wert sind",
+    "hr": "Koliko vrijede figure",
+    "sr": "Колико вреде фигуре"
+   },
+   "about": {
+    "en": "Which trade is good, and which is not",
+    "de": "Welcher Tausch ist gut und welcher nicht?",
+    "hr": "Koja je izmjena dobra, a koja nije",
+    "sr": "Која размена је добра, а која није"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "text": {
+      "en": "A way to compare: a pawn is worth 1, a knight 3, a bishop 3, a rook 5, the queen 9. You do not collect points in chess, but the numbers tell you whether a trade is good.",
+      "de": "So kannst du vergleichen: Ein Bauer ist 1 wert, ein Springer 3, ein Läufer 3, ein Turm 5, die Dame 9. Punkte sammelt man im Schach nicht, aber die Zahlen zeigen dir, ob ein Tausch gut ist.",
+      "hr": "Za usporedbu: pješak vrijedi 1, skakač 3, lovac 3, top 5, a dama 9. U šahu se ne skupljaju bodovi, ali ti brojevi govore je li neka izmjena dobra.",
+      "sr": "Овако се фигуре упоређују: пешак вреди 1, скакач 3, ловац 3, топ 5, а дама 9. У шаху се не скупљају поени, али бројеви ти кажу да ли је размена добра."
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/5pp1/2n4p/8/8/8/5PPP/R5K1 w - - 0 1",
+     "text": {
+      "en": "White has a rook, Black a knight. The pawns are equal. Who has more, and how much?",
+      "de": "Weiß hat einen Turm, Schwarz einen Springer. Bauern haben beide gleich viele. Wer hat mehr, und wie viel?",
+      "hr": "Bijeli ima topa, crni skakača. Pješaka imaju jednako. Tko ima više i koliko?",
+      "sr": "Бели има топа, црни скакача. Пешака имају једнако. Ко има више, и за колико?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "White, by 2",
+        "de": "Weiß, um 2",
+        "hr": "Bijeli, za 2",
+        "sr": "Бели, за 2"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes: 5 for the rook, 3 for the knight. The pawns cancel out.",
+        "de": "Ja: 5 für den Turm, 3 für den Springer. Die Bauern gleichen sich aus.",
+        "hr": "Da: 5 za topa, 3 za skakača. Pješaci se poništavaju.",
+        "sr": "Да: топ је 5, скакач 3. Пешаци се поништавају."
+       }
+      },
+      {
+       "words": {
+        "en": "White, by 5",
+        "de": "Weiß, um 5",
+        "hr": "Bijeli, za 5",
+        "sr": "Бели, за 5"
+       },
+       "text": {
+        "en": "The rook is worth 5, but Black has a knight for it. That is worth 3.",
+        "de": "Der Turm ist 5 wert, aber Schwarz hat dafür einen Springer. Der ist 3 wert.",
+        "hr": "Top vrijedi 5, ali crni umjesto njega ima skakača. A on vrijedi 3.",
+        "sr": "Топ вреди 5, али црни према њему има скакача, а он вреди 3."
+       }
+      },
+      {
+       "words": {
+        "en": "Black, by 2",
+        "de": "Schwarz, um 2",
+        "hr": "Crni, za 2",
+        "sr": "Црни, за 2"
+       },
+       "text": {
+        "en": "It is the other way round: a rook, 5, is worth more than a knight, 3.",
+        "de": "Es ist umgekehrt: Ein Turm, 5, ist mehr wert als ein Springer, 3.",
+        "hr": "Obrnuto je: top, 5, vrijedi više od skakača, 3.",
+        "sr": "Обрнуто је: топ, 5, вреди више од скакача, 3."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "r4rk1/5ppp/8/8/8/8/3Q1PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "White has the queen, Black has two rooks. The pawns are equal. Who has a little more?",
+      "de": "Weiß hat die Dame, Schwarz zwei Türme. Bauern haben beide gleich viele. Wer hat etwas mehr?",
+      "hr": "Bijeli ima damu, crni dva topa. Pješaka imaju jednako. Tko ima malo više?",
+      "sr": "Бели има даму, црни два топа. Пешака имају једнако. Ко има мало више?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Black, by 1",
+        "de": "Schwarz, um 1",
+        "hr": "Crni, za 1",
+        "sr": "Црни, за 1"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. Two rooks are 10, the queen is 9. It is close, and both sides can play.",
+        "de": "Ja. Zwei Türme sind 10, die Dame ist 9. Es ist knapp, und beide Seiten haben gute Chancen.",
+        "hr": "Da. Dva topa su 10, dama je 9. Razlika je mala i obje strane mogu igrati.",
+        "sr": "Да. Два топа су 10, дама је 9. Разлика је мала, и обе стране имају шта да играју."
+       }
+      },
+      {
+       "words": {
+        "en": "White, by 4",
+        "de": "Weiß, um 4",
+        "hr": "Bijeli, za 4",
+        "sr": "Бели, за 4"
+       },
+       "text": {
+        "en": "That would be right against one rook. But Black has two, and they make 10 together.",
+        "de": "Gegen einen einzigen Turm wäre das richtig. Aber Schwarz hat zwei, und die sind zusammen 10.",
+        "hr": "To bi bilo točno protiv jednog topa. Ali crni ima dva, a oni zajedno vrijede 10.",
+        "sr": "То би било тачно против једног топа. Али црни има два, а они заједно вреде 10."
+       }
+      },
+      {
+       "words": {
+        "en": "Exactly the same",
+        "de": "Genau gleich",
+        "hr": "Potpuno jednako",
+        "sr": "Потпуно исто"
+       },
+       "text": {
+        "en": "Nearly. The queen is 9, but two rooks are 5 and 5.",
+        "de": "Fast. Die Dame ist 9, aber zwei Türme sind 5 und 5.",
+        "hr": "Skoro. Dama je 9, a dva topa su 5 i 5.",
+        "sr": "Скоро. Дама је 9, а два топа су 5 и 5."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5pp1/7p/3n1r2/4P3/8/5PPP/4R1K1 w - - 0 1",
+     "text": {
+      "en": "Your pawn can take on two squares. Take the piece that is worth more.",
+      "de": "Dein Bauer kann auf zwei Feldern schlagen. Schlage die Figur, die mehr wert ist.",
+      "hr": "Tvoj pješak može uzeti na dva polja. Uzmi figuru koja vrijedi više.",
+      "sr": "Твој пешак може да узме на два поља. Узми фигуру која вреди више."
+     },
+     "answer": [
+      "exf5"
+     ],
+     "hint": {
+      "en": "One is worth 3, the other 5.",
+      "de": "Die eine ist 3 wert, die andere 5.",
+      "hr": "Jedna vrijedi 3, druga 5.",
+      "sr": "Једна вреди 3, друга 5."
+     },
+     "right": {
+      "en": "A rook is worth 5, a knight only 3. When you can choose, count.",
+      "de": "Ein Turm ist 5 wert, ein Springer nur 3. Wenn du die Wahl hast, rechne.",
+      "hr": "Top vrijedi 5, skakač samo 3. Kad možeš birati, broji.",
+      "sr": "Топ вреди 5, скакач само 3. Кад можеш да бираш, рачунај."
+     },
+     "wrong": {
+      "exd5": {
+       "en": "That wins a knight, worth 3, but then the rook takes your pawn. The rook itself is worth 5, and you could have taken it.",
+       "de": "Das gewinnt einen Springer, also 3, aber dann schlägt der Turm deinen Bauern. Der Turm selbst ist 5 wert, und du hättest ihn schlagen können.",
+       "hr": "Tako osvajaš skakača, koji vrijedi 3, ali onda top uzima tvog pješaka. A sam top vrijedi 5, i pješak ga je mogao uzeti.",
+       "sr": "Тако добијаш скакача, 3, али онда топ узима твог пешака. А баш тај топ вреди 5 и могао је да се узме."
+      }
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/5ppp/4p3/3b4/8/2N5/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Your knight can take the bishop on d5. Then the pawn on e6 takes your knight. What is that trade worth?",
+      "de": "Dein Springer kann den Läufer auf d5 schlagen. Dann schlägt der Bauer auf e6 deinen Springer. Was ist dieser Tausch wert?",
+      "hr": "Tvoj skakač može uzeti lovca na d5. Onda pješak na e6 uzima tvog skakača. Kakva je to izmjena?",
+      "sr": "Твој скакач може да узме ловца на d5. Онда пешак са e6 узима твог скакача. Каква је то размена?"
+     },
+     "arrows": [
+      "c3d5",
+      "e6d5?"
+     ],
+     "answers": [
+      {
+       "words": {
+        "en": "It is even",
+        "de": "Er ist ausgeglichen",
+        "hr": "Jednaka",
+        "sr": "Једнака"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. You win a bishop, 3, and lose a knight, 3. Such a trade is neither good nor bad by itself.",
+        "de": "Ja. Du gewinnst einen Läufer, 3, und verlierst einen Springer, 3. So ein Tausch ist für sich allein weder gut noch schlecht.",
+        "hr": "Da. Dobivaš lovca, 3, a gubiš skakača, 3. Takva izmjena sama po sebi nije ni dobra ni loša.",
+        "sr": "Да. Добијаш ловца, 3, а губиш скакача, 3. Таква размена сама по себи није ни добра ни лоша."
+       }
+      },
+      {
+       "words": {
+        "en": "Good for White",
+        "de": "Gut für Weiß",
+        "hr": "Dobra za bijelog",
+        "sr": "Добра за белог"
+       },
+       "text": {
+        "en": "You win 3 for the bishop, but then you lose 3 for the knight.",
+        "de": "Du gewinnst 3 für den Läufer, aber danach verlierst du 3 für den Springer.",
+        "hr": "Dobivaš 3 za lovca, ali onda gubiš 3 za skakača.",
+        "sr": "Добијаш ловца, 3, али онда губиш скакача, 3."
+       }
+      },
+      {
+       "words": {
+        "en": "Bad for White",
+        "de": "Schlecht für Weiß",
+        "hr": "Loša za bijelog",
+        "sr": "Лоша за белог"
+       },
+       "text": {
+        "en": "You do lose the knight, 3, but you have taken a bishop for it, also 3.",
+        "de": "Den Springer, 3, verlierst du zwar, aber du hast dafür einen Läufer geschlagen, auch 3.",
+        "hr": "Gubiš skakača, 3, ali za njega dobivaš lovca, također 3.",
+        "sr": "Скакача, 3, заиста губиш, али за њега добијаш ловца, такође 3."
+       }
+      }
+     ]
+    },
+    {
+     "type": "choose",
+     "fen": "2b3k1/1r1p1pp1/7p/2N5/8/8/5PPP/R5K1 w - - 0 1",
+     "text": {
+      "en": "The bishop on c8 guards both the rook on b7 and the pawn on d7. Which move of the knight is good?",
+      "de": "Der Läufer auf c8 deckt den Turm auf b7 und den Bauern auf d7. Welcher Springerzug ist gut?",
+      "hr": "Lovac na c8 brani i topa na b7 i pješaka na d7. Koji je potez skakačem dobar?",
+      "sr": "Ловац са c8 чува и топа на b7 и пешака на d7. Који потез скакачем је добар?"
+     },
+     "options": [
+      {
+       "move": "Nxb7",
+       "good": true,
+       "text": {
+        "en": "Black takes back, but you gave a knight, 3, for a rook, 5. That is a good trade.",
+        "de": "Schwarz schlägt zurück, aber du hast einen Springer, 3, für einen Turm, 5, gegeben. Das ist ein guter Tausch.",
+        "hr": "Crni uzima natrag, ali daješ skakača, 3, za topa, 5. To je dobra izmjena.",
+        "sr": "Црни узима скакача, али за скакача, 3, добијаш топа, 5. То је добра размена."
+       },
+       "reply": [
+        "Bxb7"
+       ]
+      },
+      {
+       "move": "Nxd7",
+       "text": {
+        "en": "The bishop takes back. You have lost a knight, 3, for a pawn, 1.",
+        "de": "Der Läufer schlägt zurück. Du hast einen Springer, 3, für einen Bauern, 1, verloren.",
+        "hr": "Lovac uzima natrag. Gubiš skakača, 3, za pješaka, 1.",
+        "sr": "Ловац узима скакача. Губиш скакача, 3, за пешака, 1."
+       },
+       "reply": [
+        "Bxd7"
+       ]
+      },
+      {
+       "move": "Ne4",
+       "text": {
+        "en": "Nothing is lost, but the rook gets away. You could have won it for the knight.",
+        "de": "Verloren ist nichts, aber der Turm entkommt. Du hättest ihn für den Springer gewinnen können.",
+        "hr": "Ništa nije izgubljeno, ali top bježi. Skakač ga je mogao uzeti.",
+        "sr": "Ништа није изгубљено, али топ бежи. А могао је да се добије за скакача."
+       },
+       "reply": [
+        "Rb5"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5pp1/2p3bp/3q4/5N2/8/5PPP/5RK1 w - - 0 1",
+     "text": {
+      "en": "Both pieces that your knight can take are guarded. One capture is still very good. Which?",
+      "de": "Beide Figuren, die dein Springer schlagen kann, sind gedeckt. Einmal lohnt es sich trotzdem sehr. Wo?",
+      "hr": "Obje figure koje tvoj skakač može uzeti su branjene. Jedno je uzimanje ipak vrlo dobro. Koje?",
+      "sr": "Обе фигуре које твој скакач може да узме су брањене. Једно узимање је ипак врло добро. Које?"
+     },
+     "answer": [
+      "Nxd5"
+     ],
+     "hint": {
+      "en": "Compare what you win with what you lose.",
+      "de": "Vergleiche, was du gewinnst und was du verlierst.",
+      "hr": "Usporedi što dobivaš i što gubiš.",
+      "sr": "Упореди шта добијаш и шта губиш."
+     },
+     "right": {
+      "en": "The pawn takes back, and you have a queen, 9, for a knight, 3. Guarded does not mean safe.",
+      "de": "Der Bauer schlägt zurück, und du hast eine Dame, 9, für einen Springer, 3. Gedeckt heißt noch nicht sicher.",
+      "hr": "Pješak uzima natrag, a ti dobivaš damu, 9, za skakača, 3. Branjeno ne znači sigurno.",
+      "sr": "Пешак узима скакача, а ти имаш даму, 9, за скакача, 3. Брањено не значи сигурно."
+     },
+     "wrong": {
+      "Nxg6": {
+       "en": "The pawn on f7 takes back: a bishop, 3, for a knight, 3. The queen is worth 9.",
+       "de": "Der Bauer auf f7 schlägt zurück: ein Läufer, 3, für einen Springer, 3. Die Dame ist 9 wert.",
+       "hr": "Pješak na f7 uzima natrag: lovac, 3, za skakača, 3. A dama vrijedi 9.",
+       "sr": "Пешак са f7 узима скакача: ловац, 3, за скакача, 3. А дама вреди 9."
+      }
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/5pp1/7p/8/8/8/5PPP/4K3 w - - 0 1",
+     "text": {
+      "en": "Why does the king have no number?",
+      "de": "Warum hat der König keine Zahl?",
+      "hr": "Zašto kralj nema broj?",
+      "sr": "Зашто краљ нема свој број?"
+     },
+     "mark": "e1",
+     "answers": [
+      {
+       "words": {
+        "en": "He can never be given up",
+        "de": "Man kann ihn nie hergeben",
+        "hr": "Kralja nikad ne možeš dati",
+        "sr": "Њега никад не можеш да даш"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. Without him the game is lost, so no trade could ever pay for him. He cannot be exchanged for anything.",
+        "de": "Ja. Ohne ihn ist die Partie verloren, also könnte sich kein Tausch jemals lohnen. Man kann ihn gegen nichts eintauschen.",
+        "hr": "Da. Bez njega je partija izgubljena, pa se nijedna izmjena za njega ne isplati. Ne može se mijenjati ni za što.",
+        "sr": "Да. Без њега је партија изгубљена, па ниједна размена не може да га надокнади. Не може се мењати ни за шта."
+       }
+      },
+      {
+       "words": {
+        "en": "He is too weak to count",
+        "de": "Er ist zu schwach, um zu zählen",
+        "hr": "Preslab je da bi se brojio",
+        "sr": "Преслаб је да би се рачунао"
+       },
+       "text": {
+        "en": "He is slow, but he is not worthless. If your king is trapped, you have lost the game.",
+        "de": "Er ist langsam, aber nicht wertlos. Wenn dein König nicht mehr entkommen kann, hast du die Partie verloren.",
+        "hr": "Spor je, ali nije bezvrijedan. Ako tvoj kralj bude uhvaćen, partija je izgubljena.",
+        "sr": "Спор је, али није безвредан. Кад је нападнут и нема куда, партија је изгубљена."
+       }
+      },
+      {
+       "words": {
+        "en": "He is worth the same as a queen",
+        "de": "Er ist so viel wert wie eine Dame",
+        "hr": "Vrijedi koliko i dama",
+        "sr": "Вреди колико и дама"
+       },
+       "text": {
+        "en": "More than that. You can lose a queen and still win the game. With the king it is over.",
+        "de": "Mehr als das. Du kannst eine Dame verlieren und die Partie trotzdem gewinnen. Ohne König ist es vorbei.",
+        "hr": "Više od toga. Damu možeš izgubiti i ipak pobijediti. Bez kralja je gotovo.",
+        "sr": "Више од тога. Можеш да изгубиш даму и ипак победиш. Без краља је све готово."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

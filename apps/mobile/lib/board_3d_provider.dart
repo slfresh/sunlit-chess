@@ -314,7 +314,13 @@ class PhoneBoard3D with WidgetsBindingObserver implements Board3DProvider {
   }
 
   @override
-  Widget build(BoardView view, {SquareTapped? onSquareTapped, MoveDragged? onMoveDragged, PieceLanded? onLanded}) {
+  Widget build(
+    BoardView view, {
+    SquareTapped? onSquareTapped,
+    MoveDragged? onMoveDragged,
+    MoveDragged? onMoveRefused,
+    PieceLanded? onLanded,
+  }) {
     _opening ??= _open();
     final quiet = view.legalMoves.isNotEmpty;
     if (quiet != _quiet) {
@@ -345,6 +351,7 @@ class PhoneBoard3D with WidgetsBindingObserver implements Board3DProvider {
                   view: view,
                   onSquareTapped: onSquareTapped,
                   onMoveDragged: onMoveDragged,
+                  onMoveRefused: onMoveRefused,
                   onLanded: onLanded,
                 ),
               ),
@@ -367,7 +374,7 @@ class _Waiting extends StatelessWidget {
     child: Center(
       child: SizedBox.square(
         dimension: 32,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: color, semanticsLabel: 'Opening the board'),
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: color, semanticsLabel: texts.openingBoard),
       ),
     ),
   );

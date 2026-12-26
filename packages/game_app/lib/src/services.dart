@@ -7,6 +7,7 @@ import 'feedback.dart';
 import 'game_controller.dart';
 import 'online.dart';
 import 'puzzles.dart';
+import 'school/school_library.dart';
 import 'settings.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -30,7 +31,13 @@ abstract interface class Board3DProvider {
   Future<bool> setFlat(bool flat);
 
   /// Fills the whole screen behind the game. Shows captured pieces on the table.
-  Widget build(BoardView view, {SquareTapped? onSquareTapped, MoveDragged? onMoveDragged, PieceLanded? onLanded});
+  Widget build(
+    BoardView view, {
+    SquareTapped? onSquareTapped,
+    MoveDragged? onMoveDragged,
+    MoveDragged? onMoveRefused,
+    PieceLanded? onLanded,
+  });
 }
 
 /// Small things only a phone can do.
@@ -74,11 +81,14 @@ class AppServices {
     this.feedback = const SilentFeedback(),
     this.board3D,
     this.puzzles,
+    SchoolLibrary? school,
     this.online,
     this.phone = const NoPhone(),
     this.website,
   }) : library = GameLibrary(store),
-       puzzleProgress = PuzzleProgress(store);
+       puzzleProgress = PuzzleProgress(store),
+       school = school ?? SchoolLibrary(),
+       schoolProgress = SchoolProgress(store);
 
   final JsonStore store;
   final GameLibrary library;
@@ -91,6 +101,8 @@ class AppServices {
   /// Null when the app was built without puzzles.
   final PuzzleLibrary? puzzles;
   final PuzzleProgress puzzleProgress;
+  final SchoolLibrary school;
+  final SchoolProgress schoolProgress;
 
   /// Null when the app was built without a game server.
   final OnlineAccount? online;

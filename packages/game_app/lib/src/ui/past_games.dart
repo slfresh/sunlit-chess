@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../game_controller.dart';
 import '../services.dart';
+import '../text/texts.dart';
 import '../theme.dart';
-import '../words.dart';
 import 'review_screen.dart';
 import 'widgets.dart';
 
@@ -40,11 +40,11 @@ class _PastGamesScreenState extends State<PastGamesScreen> {
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete this game?'),
-        content: const Text('It cannot be brought back.'),
+        title: Text(texts.deleteGameQuestion),
+        content: Text(texts.cannotBeBroughtBack),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep it')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(texts.keepIt)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(texts.delete)),
         ],
       ),
     );
@@ -57,12 +57,12 @@ class _PastGamesScreenState extends State<PastGamesScreen> {
   Widget build(BuildContext context) {
     final look = LookTheme.of(context), games = _games;
     return TextPage(
-      title: 'Past games',
+      title: texts.pastGames,
       children: [
         if (games != null && games.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 24),
-            child: Text('Finished games appear here, ready to review.', style: TextStyle(fontSize: 17)),
+          Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: Text(texts.noPastGames, style: const TextStyle(fontSize: 17)),
           ),
         for (final g in games ?? const <SavedGame>[])
           Padding(
@@ -73,18 +73,26 @@ class _PastGamesScreenState extends State<PastGamesScreen> {
               clipBehavior: Clip.antiAlias,
               child: ListTile(
                 contentPadding: const EdgeInsets.only(left: 16, right: 4),
-                title: Text(switch (g.game.result!.winner) {
-                  null => 'Draw with ${g.setup.opponentName}',
-                  final w when w == g.setup.human => 'You beat ${g.setup.opponentName}',
-                  _ => 'You lost to ${g.setup.opponentName}',
-                }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                title: Text(
+                  texts.pastGameTitle(
+                    won: switch (g.game.result!.winner) {
+                      null => null,
+                      final w => w == g.setup.human,
+                    },
+                    opponent: g.setup.opponentName,
+                  ),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
                 subtitle: Text(
-                  '${MaterialLocalizations.of(context).formatMediumDate(g.setup.started)}, '
-                  '${colourName(g.setup.human)}, ${(g.game.moves.length + 1) ~/ 2} moves',
+                  texts.pastGameAbout(
+                    date: MaterialLocalizations.of(context).formatMediumDate(g.setup.started),
+                    you: g.setup.human,
+                    moves: (g.game.moves.length + 1) ~/ 2,
+                  ),
                   style: TextStyle(fontSize: 15, color: look.dim),
                 ),
                 trailing: IconButton(
-                  tooltip: 'Delete this game',
+                  tooltip: texts.deleteGame,
                   icon: const Icon(Icons.delete_outline),
                   onPressed: () => _delete(g),
                 ),
@@ -98,7 +106,7 @@ class _PastGamesScreenState extends State<PastGamesScreen> {
           ),
         if (_older)
           PanelButton(
-            label: 'Show older games',
+            label: texts.showOlderGames,
             onPressed: () {
               _limit += _page;
               _load();

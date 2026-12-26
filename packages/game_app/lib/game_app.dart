@@ -8,5 +8,6 @@ export 'src/puzzles.dart' show PuzzleLibrary;
 export 'src/services.dart';
 export 'src/settings.dart';
 export 'src/store.dart';
+export 'src/text/texts.dart' show Texts, texts;
 export 'src/theme.dart';
 export 'src/ui/app.dart';

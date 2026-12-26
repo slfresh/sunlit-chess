@@ -109,6 +109,43 @@ void main() {
     expect(c.game.moves, isEmpty);
   });
 
+  test('a move that is not possible is explained, on the board and in words', () {
+    opponent = FakeOpponent(['e8d7']);
+    final c = start(fen: '4k3/8/5K2/8/8/8/8/R7 w - - 0 1')..tap(Square.f6);
+    expect(c.notice, isNull);
+    c.tap(Square.f7);
+    expect(c.notice, 'The other king is next to f7. Two kings may never touch.');
+    expect(c.view.arrows, [const BoardArrow(Square.e8, Square.f7, ArrowKind.threat)]);
+    expect(cues.cues.last, Cue.illegal);
+    c.tap(Square.f6);
+    expect(c.notice, isNull);
+    expect(c.view.arrows, isEmpty);
+    c.refuse(Square.f6, Square.f8);
+    expect(c.notice, 'A king moves one square at a time.');
+    c.drag(Square.f6, Square.f5);
+    expect(c.notice, isNull);
+    // Not while it is the other side's turn.
+    c.refuse(Square.f5, Square.f8);
+    expect(c.notice, isNull);
+  });
+
+  test('a king put on its own rook castles', () {
+    opponent = FakeOpponent(['e8e7']);
+    final c = start(fen: '4k3/8/8/8/8/8/8/4K2R w K - 0 1')..refuse(Square.e1, Square.h1);
+    expect(c.game.moves.single.san, 'O-O');
+    expect(c.notice, isNull);
+    expect(cues.cues, isNot(contains(Cue.illegal)));
+  });
+
+  test('a piece that cannot move says why as soon as it is touched', () {
+    final c = start(fen: '4r1k1/8/8/8/8/8/4N3/4K3 w - - 0 1')..tap(Square.e2);
+    expect(c.view.selected, Square.e2);
+    expect(c.notice, 'This piece protects your king from the rook on e8.');
+    expect(c.view.arrows, [const BoardArrow(Square.e8, Square.e1, ArrowKind.threat)]);
+    c.tap(null);
+    expect(c.notice, isNull);
+  });
+
   test('castling is offered as a king move of two squares only', () {
     final p = Chess.fromSetup(Setup.parseFen('4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1'));
     final king = playerMoves(p)[Square.e1]!;

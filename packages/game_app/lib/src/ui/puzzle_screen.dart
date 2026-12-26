@@ -4,13 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../puzzle_controller.dart';
 import '../puzzles.dart';
 import '../services.dart';
+import '../text/texts.dart';
 import '../theme.dart';
-import '../words.dart';
 import 'widgets.dart';
 
 class PuzzleScreen extends StatefulWidget {
-  const PuzzleScreen({super.key, required this.services});
+  const PuzzleScreen({super.key, required this.services, this.theme = PuzzleTheme.any});
   final AppServices services;
+
+  /// The kind to begin with.
+  final PuzzleTheme theme;
   @override
   State<PuzzleScreen> createState() => _PuzzleScreenState();
 }
@@ -21,6 +24,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     progress: widget.services.puzzleProgress,
     feedback: widget.services.feedback,
     settings: widget.services.settings,
+    theme: widget.theme,
   );
 
   @override
@@ -59,6 +63,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                                     coordinates: s.coordinates,
                                     onSquareTapped: c.tap,
                                     onMoveDragged: c.drag,
+                                    onMoveRefused: c.refuse,
                                     onLanded: c.landed,
                                   ),
                           ),
@@ -90,20 +95,22 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       Expanded(
         child: Semantics(
           header: true,
-          child: const Text('Puzzles', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          child: Text(texts.puzzles, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
         ),
       ),
       PopupMenuButton<PuzzleTheme>(
-        tooltip: 'Kind of puzzle',
+        tooltip: texts.kindOfPuzzle,
         initialValue: c.theme,
         onSelected: (t) => c.theme = t,
-        itemBuilder: (_) => [for (final t in PuzzleTheme.values) PopupMenuItem(value: t, child: Text(t.title))],
+        itemBuilder: (_) => [
+          for (final t in PuzzleTheme.values) PopupMenuItem(value: t, child: Text(texts.puzzleTheme(t))),
+        ],
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(c.theme.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              Text(texts.puzzleTheme(c.theme), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               const Icon(Icons.arrow_drop_down),
             ],
           ),
@@ -117,43 +124,45 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final text = switch (c.state) {
       PuzzleState.yourMove when c.hintWords != null => c.hintWords!,
       PuzzleState.loading => '',
-      PuzzleState.opponentMoves when c.showing => 'This is the solution',
-      PuzzleState.opponentMoves => c.started ? 'Good. Keep going' : 'Watch the move',
-      PuzzleState.yourMove => 'Find the best move for ${colourName(c.you)}',
-      PuzzleState.wrong => 'Not that one. Try again',
-      PuzzleState.solved => 'Solved',
-      PuzzleState.shown => 'That was the solution',
-      PuzzleState.empty => 'You have done every puzzle of this kind',
-      PuzzleState.failed => 'The puzzle could not be opened',
+      PuzzleState.opponentMoves when c.showing => texts.thisIsSolution,
+      PuzzleState.opponentMoves => c.started ? texts.goodKeepGoing : texts.watchMove,
+      PuzzleState.yourMove => texts.findBestMove(c.you),
+      PuzzleState.wrong => texts.notThatOne,
+      PuzzleState.solved => texts.solved,
+      PuzzleState.shown => texts.thatWasSolution,
+      PuzzleState.empty => texts.allPuzzlesDone,
+      PuzzleState.failed => texts.puzzleNotOpened,
     };
     // In the second line, so that the board does not move while somebody is about to tap it.
-    final hint = c.state == PuzzleState.wrong ? c.hintWords : null;
-    final said = hint == null ? text : '$text. $hint';
+    final hint = c.refusalWords ?? (c.state == PuzzleState.wrong ? c.hintWords : null);
+    final said = hint == null ? text : '$text. $hint', moved = c.opponentMoved;
     final rating = widget.services.puzzleProgress.rating.round();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Semantics(
           liveRegion: true,
-          label: c.opponentMoved == null ? said : '${colourName(c.you.opposite)}: ${c.opponentMoved}. $said',
+          label: moved == null ? said : '${texts.sideMoved(c.you.opposite, moved)} $said',
           excludeSemantics: true,
           child: Text(text, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
         ),
-        Text(
-          hint ??
-              'Your puzzle rating: $rating${change == null || change == 0 ? '' : ' (${change > 0 ? '+' : ''}$change)'}',
-          style: TextStyle(fontSize: 16, color: look.dim),
+        TwoLines(
+          style: const TextStyle(fontSize: 16),
+          child: Text(
+            hint ?? texts.puzzleRating(rating, change: change),
+            style: TextStyle(fontSize: 16, color: look.dim),
+          ),
         ),
       ],
     );
   }
 
   Widget _buttons() {
-    if (c.over) return PanelButton(label: 'Next puzzle', strong: true, onPressed: c.next);
-    if (c.state == PuzzleState.failed) return PanelButton(label: 'Try again', strong: true, onPressed: c.next);
+    if (c.over) return PanelButton(label: texts.nextPuzzle, strong: true, onPressed: c.next);
+    if (c.state == PuzzleState.failed) return PanelButton(label: texts.tryAgain, strong: true, onPressed: c.next);
     if (c.state == PuzzleState.empty) {
       return PanelButton(
-        label: 'Start over',
+        label: texts.startOver,
         strong: true,
         onPressed: () {
           widget.services.puzzleProgress.forgetSeen();
@@ -167,13 +176,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       children: [
         Expanded(
           child: PanelButton(
-            label: 'Hint',
+            label: texts.hint,
             icon: Icons.lightbulb_outline,
             onPressed: open && c.hintsLeft > 0 ? c.hint : null,
           ),
         ),
         Expanded(
-          child: PanelButton(label: 'Solution', onPressed: open ? c.showSolution : null),
+          child: PanelButton(label: texts.solution, onPressed: open ? c.showSolution : null),
         ),
       ],
     );

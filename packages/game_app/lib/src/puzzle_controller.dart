@@ -8,7 +8,9 @@ import 'feedback.dart';
 import 'moves.dart';
 import 'puzzles.dart';
 import 'settings.dart';
-import 'words.dart';
+import 'text/move_text.dart';
+import 'text/texts.dart';
+import 'why_not.dart';
 
 enum PuzzleState { loading, opponentMoves, yourMove, wrong, solved, shown, empty, failed }
 
@@ -19,6 +21,7 @@ class PuzzleController extends ChangeNotifier {
     this.feedback = const SilentFeedback(),
     this.settings,
     this.pause = const Duration(milliseconds: 650),
+    this._theme = PuzzleTheme.any,
   }) {
     unawaited(next());
   }
@@ -31,7 +34,7 @@ class PuzzleController extends ChangeNotifier {
   final Duration pause;
 
   PuzzleState _state = PuzzleState.loading;
-  PuzzleTheme _theme = PuzzleTheme.any;
+  PuzzleTheme _theme;
   Puzzle? _puzzle;
   Position _position = Chess.initial;
   NormalMove? _last;
@@ -41,6 +44,7 @@ class PuzzleController extends ChangeNotifier {
   String? _san;
   Square? _selected;
   (Square, Square)? _promoting;
+  Refusal? _refusal;
 
   PuzzleState get state => _state;
   PuzzleTheme get theme => _theme;
@@ -67,6 +71,7 @@ class PuzzleController extends ChangeNotifier {
     _state = PuzzleState.loading;
     _selected = null;
     _promoting = null;
+    _refusal = null;
     if (!_closed) notifyListeners();
     final Puzzle? p;
     final Position start;
@@ -111,14 +116,31 @@ class PuzzleController extends ChangeNotifier {
     if (!_canMove) return;
     final from = _selected;
     if (from != null && square != null && (view.legalMoves[from]?.has(square) ?? false)) return drag(from, square);
-    _selected = square != null && square != from && (view.legalMoves[square]?.isNotEmpty ?? false) ? square : null;
+    final own = square != null && _position.board.bySide(you).has(square);
+    if (from != null && square != null && !own) return refuse(from, square);
+    _selected = own && square != from ? square : null;
+    _refusal = _selected == null ? null : whyStuck(_position, _selected!);
     notifyListeners();
   }
+
+  /// A move that is not possible: says why. It does not count as a try.
+  void refuse(Square from, Square to) {
+    if (!_canMove) return;
+    if (castlesOnto(_position, from, to) case final target?) return drag(from, target);
+    _selected = null;
+    _refusal = whyNot(_position, from, to);
+    feedback.play(Cue.illegal);
+    notifyListeners();
+  }
+
+  /// Why the last move was not possible, in words.
+  String? get refusalWords => _refusal == null || !_canMove ? null : texts.refusal(_refusal!);
 
   bool get _canMove => (_state == PuzzleState.yourMove || _state == PuzzleState.wrong) && _promoting == null;
 
   void drag(Square from, Square to) {
     if (!_canMove) return;
+    _refusal = null;
     if (isPromotion(_position, from, to)) {
       _promoting = (from, to);
       return notifyListeners();
@@ -166,6 +188,7 @@ class PuzzleController extends ChangeNotifier {
   void hint() {
     if (!_canMove || _hints >= 2) return;
     _count(right: false);
+    _refusal = null;
     _hints++;
     notifyListeners();
   }
@@ -175,20 +198,19 @@ class PuzzleController extends ChangeNotifier {
   /// The help so far, in words.
   String? get hintWords {
     if (_hints == 0 || !_canMove) return null;
-    final m = _puzzle!.moves[_done], piece = _position.board.roleAt(m.from)!.name;
-    return _hints == 1
-        ? 'Hint: look at your $piece on ${m.from.name}'
-        : 'Hint: $piece from ${m.from.name} to ${playerTarget(_position, m).name}';
+    final m = _puzzle!.moves[_done], piece = _position.board.roleAt(m.from)!;
+    return _hints == 1 ? texts.hintFrom(piece, m.from) : texts.hintTo(piece, m.from, playerTarget(_position, m));
   }
 
   /// The opponent's last move, for screen readers.
-  String? get opponentMoved => _san == null || _state != PuzzleState.yourMove ? null : spokenMove(_san!);
+  MoveParts? get opponentMoved => _san == null || _state != PuzzleState.yourMove ? null : MoveParts.of(_san!);
 
   Future<void> showSolution() async {
     if (!_canMove) return;
     _count(right: false);
     final id = ++_id;
     _selected = null;
+    _refusal = null;
     _hints = 0;
     _showing = true;
     _to(PuzzleState.opponentMoves);
@@ -220,7 +242,7 @@ class PuzzleController extends ChangeNotifier {
       lastMove: _last,
       selected: _selected,
       hint: _hints == 1 ? next?.from : null,
-      arrows: [if (_hints == 2 && next != null) BoardArrow(next.from, playerTarget(_position, next))],
+      arrows: [if (_hints == 2 && next != null) BoardArrow(next.from, playerTarget(_position, next)), ?_refusal?.arrow],
       showTargets: settings?.value.showTargets ?? true,
       animate: _last != null, // A new puzzle is simply there.
     );

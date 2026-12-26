@@ -8,13 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import '../game_controller.dart';
 import '../opponents.dart';
 import '../services.dart';
+import '../text/texts.dart';
 import '../theme.dart';
 import '../words.dart';
 import 'friend_screens.dart';
 import 'game_screen.dart';
-import 'learn_screen.dart';
 import 'past_games.dart';
 import 'puzzle_screen.dart';
+import 'school_screen.dart';
 import 'settings_screen.dart';
 import 'widgets.dart';
 
@@ -77,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             IconButton(
-                              tooltip: 'Settings',
+                              tooltip: texts.settings,
                               icon: const Icon(Icons.settings_outlined),
                               onPressed: () => _open(SettingsScreen(services: widget.services)),
                             ),
@@ -92,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             if (!widget.services.settings.value.seenIntro) _newHere(look),
                             if (current != null)
                               PanelButton(
-                                label: 'Continue against ${current.setup.level.playerName}',
+                                label: texts.continueAgainst(current.setup.level.playerName),
                                 strong: true,
                                 onPressed: () => _open(
                                   GameScreen(services: widget.services, saved: current, onNewGame: _newInPlace),
@@ -100,24 +101,28 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ..._pairs([
                               PanelButton(
-                                label: 'Play the computer',
+                                label: texts.playComputer,
                                 strong: current == null,
                                 onPressed: () => _open(NewGameScreen(services: widget.services, unfinished: current)),
                               ),
                               if (widget.services.online != null)
                                 PanelButton(
-                                  label: 'Play a friend',
+                                  label: texts.playFriend,
                                   onPressed: () => _open(FriendScreen(services: widget.services)),
                                 ),
                               if (widget.services.puzzles != null)
                                 PanelButton(
-                                  label: 'Puzzles',
+                                  label: texts.puzzles,
                                   onPressed: () => _open(PuzzleScreen(services: widget.services)),
                                 ),
+                              PanelButton(
+                                label: texts.learn,
+                                onPressed: () => _open(SchoolScreen(services: widget.services)),
+                              ),
                               // With nothing to see there it would only hide the board.
                               if (widget.services.library.anyFinished.value)
                                 PanelButton(
-                                  label: 'Past games',
+                                  label: texts.pastGames,
                                   onPressed: () => _open(PastGamesScreen(services: widget.services)),
                                 ),
                             ], firstWide: current == null),
@@ -141,17 +146,24 @@ class _HomeScreenState extends State<HomeScreen> {
     return [
       if (wide) rest.removeAt(0),
       for (var i = 0; i < rest.length; i += 2)
-        Row(spacing: 10, children: [for (final b in rest.skip(i).take(2)) Expanded(child: b)]),
+        // Equally high, also where large text makes one of them smaller.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 10,
+            children: [for (final b in rest.skip(i).take(2)) Expanded(child: b)],
+          ),
+        ),
     ];
   }
 
   /// One quiet line on the first start. No tour, nothing to click away before playing.
   Widget _newHere(Look look) => PanelButton(
-    label: 'New to chess? See how to play',
+    label: texts.newToChess,
     icon: Icons.school_outlined,
     onPressed: () {
       widget.services.settings.change((s) => s.copyWith(seenIntro: true));
-      _open(LearnScreen(services: widget.services));
+      _open(SchoolScreen(services: widget.services));
     },
   );
 
@@ -190,11 +202,11 @@ class _NewGameScreenState extends State<NewGameScreen> {
       final yes = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Start a new game?'),
-          content: Text('Your unfinished game against ${old.setup.level.playerName} will be deleted.'),
+          title: Text(texts.startNewGameQuestion),
+          content: Text(texts.unfinishedWillBeDeleted(old.setup.level.playerName)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep it')),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Start new')),
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(texts.keepIt)),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(texts.startNew)),
           ],
         ),
       );
@@ -225,28 +237,32 @@ class _NewGameScreenState extends State<NewGameScreen> {
 
   @override
   Widget build(BuildContext context) => TextPage(
-    title: 'New game',
-    bottom: PanelButton(label: 'Play ${_level.playerName}', strong: true, onPressed: _start),
+    title: texts.newGame,
+    bottom: PanelButton(label: texts.playAgainst(_level.playerName), strong: true, onPressed: _start),
     children: [
-      const SectionTitle('Opponent'),
+      SectionTitle(texts.opponentTitle),
       Choices(
         values: OpponentLevel.values,
         selected: _level,
-        label: (l) => l.title,
+        label: texts.levelName,
         onChanged: (l) => setState(() => _level = l),
       ),
       Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: Text('${_level.playerName}. ${_level.about}', style: const TextStyle(fontSize: 16)),
+        child: Text('${_level.playerName}. ${texts.levelAbout(_level)}', style: const TextStyle(fontSize: 16)),
       ),
-      const SectionTitle('You play'),
+      SectionTitle(texts.youPlayTitle),
       Choices(
         values: _Colour.values,
         selected: _colour,
-        label: (v) => const ['White', 'Random', 'Black'][v.index],
+        label: (v) => switch (v) {
+          _Colour.white => texts.sideName(Side.white),
+          _Colour.either => texts.randomSide,
+          _Colour.black => texts.sideName(Side.black),
+        },
         onChanged: (v) => setState(() => _colour = v),
       ),
-      const SectionTitle('Clock'),
+      SectionTitle(texts.clockTitle),
       Choices(values: _times, selected: _time, label: timeWords, onChanged: (v) => setState(() => _time = v)),
     ],
   );

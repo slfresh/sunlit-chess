@@ -19,6 +19,7 @@ class Board2D extends StatefulWidget {
     required this.theme,
     this.onSquareTapped,
     this.onMoveDragged,
+    this.onMoveRefused,
     this.onLanded,
     this.coordinates = true,
   });
@@ -27,6 +28,9 @@ class Board2D extends StatefulWidget {
   final BoardTheme2D theme;
   final SquareTapped? onSquareTapped;
   final MoveDragged? onMoveDragged;
+
+  /// A piece was dropped on a square where it cannot go. Not called for its own square or beside the board.
+  final MoveDragged? onMoveRefused;
 
   /// Called once for a move that was played, when its piece touches the board. Going back in a game does not
   /// land, and a jump forward over many moves lands once.
@@ -110,7 +114,7 @@ class _Board2DState extends State<Board2D> with SingleTickerProviderStateMixin {
     final landing = view.animate && forward && last != null
         ? BoardLanding(
             move: last,
-            capture: view.position.board.bySide(view.position.turn).size < before.board.bySide(view.position.turn).size,
+            capture: view.position.board.occupied.size < before.board.occupied.size,
             check: view.position.isCheck,
           )
         : null;
@@ -151,8 +155,13 @@ class _Board2DState extends State<Board2D> with SingleTickerProviderStateMixin {
     if (mounted) widget.onLanded?.call(landing);
   });
 
-  bool _canDrag(Square? square) =>
-      widget.onMoveDragged != null && square != null && (widget.view.legalMoves[square]?.isNotEmpty ?? false);
+  /// A piece that cannot move can be lifted as well, when somebody wants to say why it cannot.
+  bool _canDrag(Square? square) {
+    final BoardView(:legalMoves, :position) = widget.view;
+    if (widget.onMoveDragged == null || square == null || legalMoves.isEmpty) return false;
+    return (legalMoves[square]?.isNotEmpty ?? false) ||
+        (widget.onMoveRefused != null && position.board.sideAt(square) == position.turn);
+  }
 
   void _startDrag(Offset down, Offset position, PointerDeviceKind kind) {
     final from = _geometry.squareAt(down), piece = from == null ? null : widget.view.position.board.pieceAt(from);
@@ -201,7 +210,11 @@ class _Board2DState extends State<Board2D> with SingleTickerProviderStateMixin {
       ];
       _run(target != null ? _settle : _travel);
     });
-    if (target != null) widget.onMoveDragged?.call(drag.from, target);
+    if (target != null) return widget.onMoveDragged?.call(drag.from, target);
+    final under = position == null ? null : _geometry.squareAt(position);
+    // Put back where it was: that was a tap with an unsteady finger.
+    if (under == drag.from) return widget.onSquareTapped?.call(under);
+    if (under != null) widget.onMoveRefused?.call(drag.from, under);
   }
 
   @override

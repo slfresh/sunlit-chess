@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:board_api/board_api.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -83,6 +84,6 @@ class PieceImage extends StatelessWidget {
     pieceLoader(Piece(color: piece.color, role: piece.role), theme),
     width: size,
     height: size,
-    semanticsLabel: '${piece.color == Side.white ? 'White' : 'Black'} ${piece.role.name}',
+    semanticsLabel: boardWords.pieceName(piece),
   );
 }

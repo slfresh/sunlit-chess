@@ -5,6 +5,8 @@ A free chess app for Android with a real 3D board and a flat 2D board.
 - Play against the computer, from beginner to very strong. Works without internet.
 - Play a friend over the internet, with an invite link that opens the app.
 - Solve puzzles, and look at your games again with a review.
+- Learn chess in 63 short lessons. When a move is not allowed, the app says why.
+- In English, German, Croatian and Serbian.
 - No ads, no tracking, nothing to buy.
 
 The app is written in Flutter. The server for friend games is written in TypeScript.

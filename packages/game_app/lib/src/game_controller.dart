@@ -11,6 +11,8 @@ import 'moves.dart';
 import 'opponents.dart';
 import 'settings.dart';
 import 'store.dart';
+import 'text/texts.dart';
+import 'why_not.dart';
 
 /// Who plays whom. Does not change during a game.
 @immutable
@@ -32,11 +34,16 @@ class GameSetup {
   final String id;
   final OpponentLevel level;
 
-  /// The other player's name in an online game. [level] means nothing then.
+  /// The other player's name in an online game, or nothing when it is not known. [level] means nothing then.
   final String? friend;
   final Side human;
 
-  String get opponentName => friend ?? level.playerName;
+  /// Null for a friend without a name.
+  String? get opponentName => switch (friend) {
+    null => level.playerName,
+    '' => null,
+    final name => name,
+  };
   final TimeControl? time;
 
   DateTime get started => DateTime.fromMillisecondsSinceEpoch(int.parse(id));
@@ -181,10 +188,14 @@ class GameController extends ChangeNotifier {
   BoardArrow? _hintArrow;
   bool _hinting = false;
 
+  /// Why the last try was not possible.
+  Refusal? _refusal;
+
   /// The end is heard once, not each time the last move is shown again.
   bool _endSaid;
-  String? _problem;
-  String? _notice;
+
+  /// Asked for the words each time, so that they follow the language.
+  String Function()? _problem, _notice;
   Timer? _clockTimer;
   late BoardView _view;
 
@@ -194,17 +205,17 @@ class GameController extends ChangeNotifier {
   bool get hinting => _hinting;
 
   /// The computer could not move. [retry] tries again.
-  String? get problem => _problem;
+  String? get problem => _problem?.call();
 
   /// A short message for the player, such as a declined draw.
-  String? get notice => _notice ?? _hintWords;
+  String? get notice => (_refusal == null ? null : texts.refusal(_refusal!)) ?? _notice?.call() ?? _hintWords;
 
   /// What the hint on the board shows, in words.
   String? get _hintWords {
     if (_ply != null) return null;
-    String piece(Square s) => _game.position.board.roleAt(s)!.name;
-    if (_shownArrow case final a?) return 'Hint: ${piece(a.from)} from ${a.from.name} to ${a.to.name}';
-    if (_hint case final s?) return 'Hint: look at your ${piece(s)} on ${s.name}';
+    Role piece(Square s) => _game.position.board.roleAt(s)!;
+    if (_shownArrow case final a?) return texts.hintTo(piece(a.from), a.from, a.to);
+    if (_hint case final s?) return texts.hintFrom(piece(s), s);
     return null;
   }
 
@@ -230,12 +241,19 @@ class GameController extends ChangeNotifier {
     final from = _selected;
     if (from != null && square != null && (_view.legalMoves[from]?.has(square) ?? false)) return _try(from, square);
     final own = square != null && _game.position.board.bySide(setup.human).has(square);
-    if (own && square != from) {
-      _selected = square;
-    } else {
-      if (from != null && square != null && !own) feedback.play(Cue.illegal);
-      _selected = null;
-    }
+    if (from != null && square != null && !own) return refuse(from, square);
+    _selected = own && square != from ? square : null;
+    _refusal = _selected == null ? null : whyStuck(_game.position, _selected!);
+    _refresh();
+  }
+
+  /// A move that is not possible: says why.
+  void refuse(Square from, Square to) {
+    if (!yourTurn || _ply != null || _promoting != null) return;
+    if (castlesOnto(_game.position, from, to) case final target?) return drag(from, target);
+    _selected = null;
+    _refusal = whyNot(_game.position, from, to);
+    feedback.play(Cue.illegal);
     _refresh();
   }
 
@@ -245,6 +263,7 @@ class GameController extends ChangeNotifier {
   }
 
   void _try(Square from, Square to) {
+    _refusal = null;
     if (!isPromotion(_game.position, from, to)) return _play(NormalMove(from: from, to: to));
     if (settings.value.alwaysQueen) return _play(NormalMove(from: from, to: to, promotion: Role.queen));
     _promoting = (from, to);
@@ -273,6 +292,7 @@ class GameController extends ChangeNotifier {
     _ply = p == _game.moves.length ? null : p;
     _selected = null;
     _notice = null;
+    _refusal = null;
     _refresh();
   }
 
@@ -309,23 +329,24 @@ class GameController extends ChangeNotifier {
   Future<void> offerDraw() async {
     if (!yourTurn || _hinting) return;
     final asked = _game;
-    if (_game.moves.length < 30) return _say('${_name()} wants to play on.');
+    if (_game.moves.length < 30) return _say(() => texts.wantsToPlayOn(_name));
     final eval = (await _analyse())?.eval;
     if (_closed || !identical(asked, _game)) return;
     final forWhite = eval?.mateIn != null ? eval!.mateIn!.sign * 10000 : eval?.centipawns;
-    if (forWhite == null) return _say('${_name()} wants to play on.');
+    if (forWhite == null) return _say(() => texts.wantsToPlayOn(_name));
     final forComputer = setup.human == Side.black ? forWhite : -forWhite;
-    if (forComputer > 30) return _say('${_name()} wants to play on.');
+    if (forComputer > 30) return _say(() => texts.wantsToPlayOn(_name));
     _cancelTurn();
     _clearHelp();
     _change(_game.agreeDraw(now: now()));
   }
 
-  String _name() => setup.level.playerName;
+  String get _name => setup.level.playerName;
 
   /// First which piece to move; asked again, where to.
   Future<void> hint() async {
     if (!yourTurn || _ply != null || _hinting) return;
+    _refusal = null;
     if (_hintArrow case final arrow? when _hint != null) {
       _hint = null;
       _shownArrow = arrow;
@@ -337,7 +358,8 @@ class GameController extends ChangeNotifier {
     final id = _hintId + 1, best = (await _analyse())?.pv.firstOrNull;
     // Something else happened meanwhile, so nobody waits for this hint any more.
     if (_closed || !yourTurn || id != _hintId) return;
-    if (best is! NormalMove) return _ply == null ? _say('No hint right now.') : null;
+    if (best is! NormalMove) return _ply == null ? _say(() => texts.noHint) : null;
+    _refusal = null; // The help is what was asked for last.
     _hint = best.from;
     final to = playerMoves(_game.position)[best.from]?.has(best.to) ?? false
         ? best.to
@@ -374,11 +396,13 @@ class GameController extends ChangeNotifier {
     _hint = null;
     _hintArrow = _shownArrow = null;
     _notice = null;
+    _refusal = null;
   }
 
-  void _say(String text) {
-    _notice = text;
-    notifyListeners();
+  void _say(String Function() words) {
+    _notice = words;
+    _refusal = null;
+    _refresh();
   }
 
   // ---- the computer ----
@@ -398,9 +422,9 @@ class GameController extends ChangeNotifier {
       );
     } on EngineStopped {
       // Either this turn is over, or something else stopped it; then the player can ask again.
-      if (id == _turnId) _problem = '${_name()} stopped thinking.';
+      if (id == _turnId) _problem = () => texts.stoppedThinking(_name);
     } on Exception {
-      if (id == _turnId) _problem = '${_name()} could not find a move.';
+      if (id == _turnId) _problem = () => texts.foundNoMove(_name);
     }
     final wait = thinkingTime - watch.elapsed;
     if (move != null && wait > Duration.zero) await Future<void>.delayed(wait);
@@ -410,7 +434,7 @@ class GameController extends ChangeNotifier {
     try {
       _change(_game.play(move, now: now()));
     } on IllegalMove {
-      _problem = '${_name()} could not find a move.';
+      _problem = () => texts.foundNoMove(_name);
       _refresh();
     }
   }
@@ -435,6 +459,7 @@ class GameController extends ChangeNotifier {
     _game = next;
     _selected = null;
     _promoting = null;
+    _refusal = null;
     _ply = null;
     library.save(SavedGame(setup, _game)).ignore();
     _refresh();
@@ -524,7 +549,9 @@ class GameController extends ChangeNotifier {
       selected: _selected,
       // Help is for the position in play, not for the ones before it.
       hint: _ply == null ? _hint : null,
-      arrows: [if (_ply == null) ?_shownArrow],
+      arrows: [
+        if (_ply == null) ...[?_shownArrow, ?_refusal?.arrow],
+      ],
       animate: !_jump,
       showTargets: settings.value.showTargets,
       start: _game.positionAt(0).board,

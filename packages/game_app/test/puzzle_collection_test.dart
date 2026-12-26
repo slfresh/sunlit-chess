@@ -37,7 +37,7 @@ void main() {
     }
     expect(lines, greaterThan(90000));
     for (final t in PuzzleTheme.values) {
-      expect(themes[t], greaterThan(1000), reason: t.title);
+      expect(themes[t], greaterThan(1000), reason: t.name);
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 }

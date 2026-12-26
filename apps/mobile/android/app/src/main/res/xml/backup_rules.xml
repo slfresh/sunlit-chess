@@ -5,4 +5,5 @@
     <include domain="file" path="chess/reviews/" />
     <include domain="file" path="chess/current.json" />
     <include domain="file" path="chess/puzzles.json" />
+    <include domain="file" path="chess/school.json" />
 </full-backup-content>

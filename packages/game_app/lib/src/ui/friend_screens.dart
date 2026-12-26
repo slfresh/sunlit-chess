@@ -10,6 +10,7 @@ import 'package:online_client/online_client.dart';
 
 import '../online.dart';
 import '../services.dart';
+import '../text/texts.dart';
 import '../theme.dart';
 import '../words.dart';
 import 'game_page.dart';
@@ -32,7 +33,9 @@ class Avatar extends StatelessWidget {
 /// Runs something with the server and shows a sentence when it does not work.
 mixin AsksServer<T extends StatefulWidget> on State<T> {
   bool busy = false;
-  String? problem;
+
+  /// What did not work, asked for each time so that it follows the language.
+  String Function()? problem;
 
   /// What [problem] is about, when it came from the server or the connection.
   OnlineError? error;
@@ -44,16 +47,16 @@ mixin AsksServer<T extends StatefulWidget> on State<T> {
       problem = null;
       error = null;
     });
-    String? wrong;
+    String Function()? wrong;
     OnlineError? kind;
     try {
       await work();
     } on OnlineException catch (e) {
       kind = e.error;
-      wrong = e.error.message;
+      wrong = () => texts.onlineError(e.error);
     } on Object catch (e) {
       debugPrint('ONLINE ${e.runtimeType}');
-      wrong = 'Something went wrong on this phone. Please try again.';
+      wrong = () => texts.wentWrongHere;
     }
     if (!mounted) return false;
     setState(() {
@@ -70,7 +73,7 @@ mixin AsksServer<T extends StatefulWidget> on State<T> {
           padding: const EdgeInsets.only(top: 14),
           child: Semantics(
             liveRegion: true,
-            child: Text(problem!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            child: Text(problem!(), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           ),
         );
 }
@@ -88,24 +91,16 @@ class _UnreadablePlayerState extends State<_UnreadablePlayer> with AsksServer {
 
   @override
   Widget build(BuildContext context) => TextPage(
-    title: 'Play a friend',
-    bottom: PanelButton(label: 'Try again', strong: true, onPressed: account.load),
+    title: texts.playFriend,
+    bottom: PanelButton(label: texts.tryAgain, strong: true, onPressed: account.load),
     children: [
-      const Text(
-        'This phone could not open your saved player. '
-        'If this keeps happening, start with a new one. Games on this phone stay.',
-        style: TextStyle(fontSize: 18),
-      ),
+      Text(texts.playerNotOpened, style: const TextStyle(fontSize: 18)),
       if (widget.services.website case final site?) ...[
         const SizedBox(height: 14),
-        Text(
-          'The old player on the server is deleted by itself after 12 months without friend games. '
-          'With its deletion code you can delete it now on the web page ${site.host}/delete.',
-          style: const TextStyle(fontSize: 18),
-        ),
+        Text(texts.oldPlayerDeleted('${site.host}/delete'), style: const TextStyle(fontSize: 18)),
       ],
       const SizedBox(height: 20),
-      PanelButton(label: 'Start with a new player', busy: busy, onPressed: () => ask(account.forgetMe)),
+      PanelButton(label: texts.startWithNewPlayer, busy: busy, onPressed: () => ask(account.forgetMe)),
       problemText,
     ],
   );
@@ -116,9 +111,9 @@ Widget? playerFirst(AppServices services, {bool invited = false}) {
   final account = services.online!;
   if (account.unreadable) return _UnreadablePlayer(services: services);
   if (!account.ready) {
-    return const TextPage(
-      title: 'Play a friend',
-      children: [
+    return TextPage(
+      title: texts.playFriend,
+      children: const [
         SizedBox(height: 24),
         Center(child: CircularProgressIndicator()),
       ],
@@ -180,7 +175,7 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
 
   Future<void> _join() async {
     final code = readInviteCode(_code.text);
-    if (code == null) return setState(() => problem = 'An invite code has 8 letters and numbers.');
+    if (code == null) return setState(() => problem = () => texts.codeNotComplete);
     await _start(() => account.join(code));
   }
 
@@ -190,7 +185,7 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
     builder: (context, _) {
       if (playerFirst(widget.services) case final page?) return page;
       return TextPage(
-        title: 'Play a friend',
+        title: texts.playFriend,
         children: [
           Row(
             spacing: 12,
@@ -203,16 +198,16 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => ProfileScreen(services: widget.services, editing: true)),
                 ),
-                child: const Text('Change'),
+                child: Text(texts.change),
               ),
             ],
           ),
           problemText,
           if (account.open != null) ...[
-            const SectionTitle('Your open game'),
-            PanelButton(label: 'Continue', strong: true, onPressed: _play),
+            SectionTitle(texts.openGameTitle),
+            PanelButton(label: texts.continueGame, strong: true, onPressed: _play),
           ] else ...[
-            const SectionTitle('Invite a friend'),
+            SectionTitle(texts.inviteFriendTitle),
             Choices(
               values: _times,
               selected: _time,
@@ -223,28 +218,25 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
             Choices<Side?>(
               values: const [Side.white, null, Side.black],
               selected: _side,
-              label: (s) => s == null ? 'Random' : colourName(s),
+              label: (s) => s == null ? texts.randomSide : texts.sideName(s),
               onChanged: (s) => setState(() => _side = s),
             ),
             const SizedBox(height: 14),
             PanelButton(
-              label: 'Send an invite link',
+              label: texts.sendInviteLink,
               icon: Icons.ios_share,
               strong: true,
               busy: busy,
               onPressed: () => _start(() => account.invite(_time, _side), send: true),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Choose WhatsApp or any other app, then come back here. The game starts when you are both in the app.',
-              style: TextStyle(fontSize: 16),
-            ),
-            const SectionTitle('Did a friend invite you?'),
-            const Text('Tap the link in your friend\'s message.', style: TextStyle(fontSize: 16)),
+            Text(texts.howInvitesWork, style: const TextStyle(fontSize: 16)),
+            SectionTitle(texts.invitedTitle),
+            Text(texts.tapLinkInMessage, style: const TextStyle(fontSize: 16)),
             if (!_typing)
               Align(
                 alignment: Alignment.centerLeft,
-                child: TextButton(onPressed: () => setState(() => _typing = true), child: const Text('I have a code')),
+                child: TextButton(onPressed: () => setState(() => _typing = true), child: Text(texts.haveCode)),
               )
             else ...[
               const SizedBox(height: 14),
@@ -255,11 +247,11 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
                 enableSuggestions: false,
                 textCapitalization: TextCapitalization.characters,
                 style: const TextStyle(fontSize: 22, letterSpacing: 3),
-                decoration: const InputDecoration(labelText: 'Invite code', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: texts.inviteCode, border: const OutlineInputBorder()),
                 onSubmitted: (_) => _join(),
               ),
               const SizedBox(height: 12),
-              PanelButton(label: 'Join', busy: busy, onPressed: _join),
+              PanelButton(label: texts.join, busy: busy, onPressed: _join),
             ],
           ],
         ],
@@ -268,10 +260,7 @@ class _FriendScreenState extends State<FriendScreen> with AsksServer {
   );
 }
 
-String onlineTimeWords(OnlineTime t) {
-  final m = t.initial.inMinutes, s = t.increment.inSeconds;
-  return s == 0 ? '$m min' : '$m min + $s sec';
-}
+String onlineTimeWords(OnlineTime t) => texts.clock(minutes: t.initial.inMinutes, seconds: t.increment.inSeconds);
 
 /// Picks a name and a picture. There is no sign-up and nothing to type.
 class ProfileScreen extends StatefulWidget {
@@ -312,17 +301,11 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Delete your online data?'),
-        content: Text(
-          'Your online player is erased from the server, and your name and picture are taken out of your friend games '
-          'there. Your friend can still see the moves for up to 30 days and keeps finished games on their own phone. '
-          'Games on this phone stay. '
-          '${account.open == null ? '' : 'A friend game that is still running is lost. Open your last game first if you want to keep it. '}'
-          'This cannot be undone.',
-        ),
+        title: Text(texts.deleteOnlineDataQuestion),
+        content: Text(texts.deleteOnlineDataAbout(openGame: account.open != null)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep it')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(texts.keepIt)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(texts.delete)),
         ],
       ),
     );
@@ -337,11 +320,7 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
   Widget _note(Uri? site) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text(
-        'Your player and your friend games are kept on our server in Germany. Your friend also sees whether you are '
-        'connected. A player that is not used for 12 months is deleted.',
-        style: TextStyle(fontSize: 15),
-      ),
+      Text(texts.serverKeeps, style: const TextStyle(fontSize: 15)),
       if (_address case final a?)
         Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: SelectableText('$a'))
       else if (site != null)
@@ -350,20 +329,20 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
             final page = site.resolve('/privacy');
             if (!await widget.services.phone.open(page) && mounted) setState(() => _address = page);
           },
-          child: const Text('Privacy policy'),
+          child: Text(texts.privacyPolicy),
         ),
     ],
   );
 
   @override
   Widget build(BuildContext context) {
-    final look = LookTheme.of(context), save = widget.editing ? 'Save' : 'Continue';
+    final look = LookTheme.of(context), save = widget.editing ? texts.save : texts.next;
     final button = PanelButton(label: save, strong: true, busy: busy, onPressed: _save);
     final note = widget.editing ? null : _note(widget.services.website);
     // On a small screen or with large text it would leave no room for the names and pictures.
     final fixed = MediaQuery.sizeOf(context).height > 240 + 360 * MediaQuery.textScalerOf(context).scale(16) / 16;
     return TextPage(
-      title: widget.editing ? 'Your player' : 'Choose your player',
+      title: widget.editing ? texts.yourPlayer : texts.chooseYourPlayer,
       bottom: note == null || !fixed
           ? button
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [note, button]),
@@ -373,30 +352,25 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
             padding: const EdgeInsets.only(bottom: 14),
             child: Semantics(
               liveRegion: true,
-              child: const Text(
-                'Your online player no longer exists. Continue to make a new one.',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
+              child: Text(texts.playerGone, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),
           ),
         Text(
-          widget.invited
-              ? 'A friend invites you to a game. First choose how your friend sees you. No sign-up needed.'
-              : 'This is how your friend sees you. No sign-up needed.',
+          widget.invited ? texts.howFriendSeesYouInvited : texts.howFriendSeesYou,
           style: const TextStyle(fontSize: 16),
         ),
         problemText,
-        const SectionTitle('Name'),
+        SectionTitle(texts.nameTitle),
         Choices(values: _names, selected: _name, label: (n) => n, onChanged: (n) => setState(() => _name = n)),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             onPressed: () => setState(() => _names = _pick()),
             icon: const Icon(Icons.refresh),
-            label: const Text('Other names'),
+            label: Text(texts.otherNames),
           ),
         ),
-        const SectionTitle('Picture'),
+        SectionTitle(texts.pictureTitle),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -405,7 +379,7 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
               Semantics(
                 button: true,
                 selected: a == _avatar,
-                label: a,
+                label: texts.avatar(a),
                 child: InkWell(
                   customBorder: const CircleBorder(),
                   onTap: () => setState(() => _avatar = a),
@@ -423,19 +397,15 @@ class _ProfileScreenState extends State<ProfileScreen> with AsksServer {
         ),
         if (note != null && !fixed) Padding(padding: const EdgeInsets.only(top: 22), child: note),
         if (widget.editing) ...[
-          const SectionTitle('Your data'),
-          const Text(
-            'With this code you can delete your online data from the web, even without this phone. '
-            'Keep it somewhere safe and do not share it.',
-            style: TextStyle(fontSize: 16),
-          ),
+          SectionTitle(texts.yourDataTitle),
+          Text(texts.deletionCodeAbout, style: const TextStyle(fontSize: 16)),
           const SizedBox(height: 8),
           SelectableText(
             account.me?.deletionCode ?? '',
             style: const TextStyle(fontSize: 19, letterSpacing: 1.5, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 14),
-          PanelButton(label: 'Delete my online data', icon: Icons.delete_outline, onPressed: busy ? null : _delete),
+          PanelButton(label: texts.deleteOnlineData, icon: Icons.delete_outline, onPressed: busy ? null : _delete),
         ],
       ],
     );
@@ -516,9 +486,7 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
   late bool _send = widget.send;
 
   /// The invite in a message. The link alone is enough; a server without one still has the code.
-  String get _invite => _entry.link == null
-      ? 'Play chess with me. Type this code in $appName: ${_entry.gameId}'
-      : 'Play chess with me in $appName. Tap the link to start:\n${_entry.link}';
+  String get _invite => _entry.link == null ? texts.inviteByCode(_entry.gameId) : texts.inviteByLink(_entry.link!);
 
   void _share() => unawaited(widget.services.phone.share(_invite));
 
@@ -564,7 +532,8 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
     _tell();
     _sendNew();
     if (c.state.connection == OnlineConnection.online &&
-        (problem == OnlineError.offline.message || problem == OnlineError.unavailable.message)) {
+        problem != null &&
+        (error == OnlineError.offline || error == OnlineError.unavailable)) {
       setState(() => problem = null);
     }
     final next = c.snapshot?.rematchGameId;
@@ -631,7 +600,7 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
       builder: (context) => AlertDialog(
         title: Text(title),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('No')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(texts.no)),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(yes)),
         ],
       ),
@@ -649,18 +618,12 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
         return _lost(p);
       }
       if (g == null) {
-        return _message('Connecting', [
+        return _message(texts.connecting, [
           const Center(child: CircularProgressIndicator()),
           if (_slow)
             Padding(
               padding: const EdgeInsets.only(top: 24),
-              child: Semantics(
-                liveRegion: true,
-                child: const Text(
-                  'There is no answer yet. Please check your connection.',
-                  style: TextStyle(fontSize: 18),
-                ),
-              ),
+              child: Semantics(liveRegion: true, child: Text(texts.noAnswerYet, style: const TextStyle(fontSize: 18))),
             ),
         ]);
       }
@@ -676,10 +639,10 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
       TextPage(title: title, bottom: bottom, children: [const SizedBox(height: 24), ...children]);
 
   Widget _lost(OnlineError e) => _message(
-    'Play a friend',
-    [Text(e.message, style: const TextStyle(fontSize: 18)), problemText],
+    texts.playFriend,
+    [Text(texts.onlineError(e), style: const TextStyle(fontSize: 18)), problemText],
     bottom: PanelButton(
-      label: e == OnlineError.replaced ? 'Play here instead' : 'Back',
+      label: e == OnlineError.replaced ? texts.playHere : texts.back,
       strong: true,
       onPressed: () async {
         if (e == OnlineError.replaced) return _again(_entry);
@@ -689,36 +652,31 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
     ),
   );
 
-  Widget _waiting(GameSnapshot g) => _message('Waiting for your friend', [
-    const Text(
-      'Send the link to one friend and come back here. The game starts as soon as your friend has tapped it and you are '
-      'both in the app. The link works for 24 hours.',
-      style: TextStyle(fontSize: 18),
-    ),
+  Widget _waiting(GameSnapshot g) => _message(texts.waitingForFriend, [
+    Text(texts.howToSendLink, style: const TextStyle(fontSize: 18)),
     const SizedBox(height: 24),
-    PanelButton(label: 'Send the link', icon: Icons.ios_share, strong: true, onPressed: _share),
+    PanelButton(label: texts.sendLink, icon: Icons.ios_share, strong: true, onPressed: _share),
     const SizedBox(height: 10),
     PanelButton(
-      label: 'Copy the link',
+      label: texts.copyLink,
       icon: Icons.copy,
       onPressed: () async {
         await Clipboard.setData(ClipboardData(text: _invite));
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied')));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(texts.copied)));
       },
     ),
     const SizedBox(height: 24),
     Semantics(
-      label: 'If the link does not open the app, your friend can type the code ${g.gameId.split('').join(' ')}',
+      label: texts.linkFailsSpoken(g.gameId.split('').join(' ')),
       excludeSemantics: true,
       child: Text(
-        'If the link does not open the app, your friend can type this code: '
-        '${g.gameId.substring(0, 4)}\u00a0${g.gameId.substring(4)}',
+        texts.linkFails('${g.gameId.substring(0, 4)}\u00a0${g.gameId.substring(4)}'),
         style: const TextStyle(fontSize: 16),
       ),
     ),
     _connectionText,
     problemText,
-  ], bottom: PanelButton(label: 'Cancel the invite', busy: busy, onPressed: _cancel));
+  ], bottom: PanelButton(label: texts.cancelInvite, busy: busy, onPressed: _cancel));
 
   Future<void> _cancel() => _go(account.cancelInvite);
 
@@ -738,35 +696,26 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
           padding: const EdgeInsets.only(top: 14),
           child: Semantics(
             liveRegion: true,
-            child: const Text('No connection right now. Trying again.', style: TextStyle(fontSize: 16)),
+            child: Text(texts.noConnectionTrying, style: const TextStyle(fontSize: 16)),
           ),
         );
 
-  Widget _starting(GameSnapshot g) => _message('Almost ready', [
+  Widget _starting(GameSnapshot g) => _message(texts.almostReady, [
     Row(
       spacing: 14,
       children: [
         Avatar(g.opponent?.avatar, size: 60),
-        Expanded(
-          child: Text(
-            '${g.opponent?.name ?? 'Your friend'} is not in the app right now. The game starts as soon as you are both here.',
-            style: const TextStyle(fontSize: 18),
-          ),
-        ),
+        Expanded(child: Text(texts.friendNotHere(g.opponent?.name), style: const TextStyle(fontSize: 18))),
       ],
     ),
     const SizedBox(height: 18),
-    const Text(
-      'The app sends no messages. Write to your friend: "I am ready, open Sunlit Chess." '
-      'You can leave this page and come back.',
-      style: TextStyle(fontSize: 18),
-    ),
+    Text(texts.writeToFriend, style: const TextStyle(fontSize: 18)),
     _connectionText,
     problemText,
-  ], bottom: PanelButton(label: 'Leave this game', busy: busy, onPressed: _cancel));
+  ], bottom: PanelButton(label: texts.leaveGame, busy: busy, onPressed: _cancel));
 
   Widget _board(GameSnapshot g) {
-    final over = g.status == OnlineStatus.finished, friend = g.opponent?.name ?? 'Your friend';
+    final over = g.status == OnlineStatus.finished, friend = g.opponent?.name;
     return GamePage(
       services: widget.services,
       title: onlineTimeWords(g.time),
@@ -774,15 +723,10 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
       you: g.you,
       opponent: Seat(
         name: friend,
-        about: over || g.opponentAwaySince == null ? colourName(g.you.opposite) : 'Not connected right now',
+        about: over || g.opponentAwaySince == null ? texts.sideName(g.you.opposite) : texts.notConnected,
         picture: Avatar(g.opponent?.avatar),
       ),
-      player: Seat(
-        name: 'You',
-        about: _status(g, friend),
-        spoken: _spoken(g, friend),
-        picture: Avatar(g.player(g.you)?.avatar),
-      ),
+      player: Seat(about: _status(g, friend), spoken: _spoken(g, friend), picture: Avatar(g.player(g.you)?.avatar)),
       start: g.positions.first,
       moves: c.moves,
       ply: c.ply,
@@ -792,6 +736,7 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
       running: over ? null : g.running,
       onSquareTapped: c.tap,
       onMoveDragged: c.drag,
+      onMoveRefused: c.refuse,
       onLanded: c.landed,
       promoting: c.promoting != null,
       onPromote: c.promote,
@@ -800,15 +745,14 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
           PopupMenuItem(
             value: () => c.run(c.game.offerDraw),
             enabled: g.drawOffer == null,
-            child: const Text('Offer a draw'),
+            child: Text(texts.offerDraw),
           ),
-        if (!over && g.canClaimDraw)
-          PopupMenuItem(value: () => c.run(c.game.claimDraw), child: const Text('Claim a draw')),
+        if (!over && g.canClaimDraw) PopupMenuItem(value: () => c.run(c.game.claimDraw), child: Text(texts.claimDraw)),
         PopupMenuItem(
           value: () =>
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => SettingsScreen(services: widget.services))),
-          child: const Text('Settings'),
+          child: Text(texts.settings),
         ),
       ],
       actions: _actions(g),
@@ -825,7 +769,7 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
       return [
         if (saved != null)
           button(
-            'Review',
+            texts.review,
             () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => ReviewScreen(services: widget.services, saved: saved),
@@ -833,54 +777,54 @@ class _FriendGameScreenState extends State<FriendGameScreen> with WidgetsBinding
             ),
           ),
         if (g.rematchOffer == g.you)
-          button('Asked', null)
+          button(texts.rematchAsked, null)
         else if (g.rematchOffer == null)
-          button('Rematch', _rematch, strong: true)
+          button(texts.rematch, _rematch, strong: true)
         else
-          button('Accept', _rematch, strong: true, spoken: 'Accept the rematch'),
+          button(texts.accept, _rematch, strong: true, spoken: texts.acceptRematch),
       ];
     }
     if (g.drawOffer == g.you.opposite) {
       return [
-        button('Decline', () => c.run(c.game.declineDraw), spoken: 'Decline the draw'),
-        button('Accept', () => c.run(c.game.acceptDraw), strong: true, spoken: 'Accept the draw'),
+        button(texts.decline, () => c.run(c.game.declineDraw), spoken: texts.declineDraw),
+        button(texts.accept, () => c.run(c.game.acceptDraw), strong: true, spoken: texts.acceptDraw),
       ];
     }
     return [
       if (c.secondsUntilClaim == 0)
-        button('Claim win', () => c.run(c.game.claimAbandoned), strong: true, spoken: 'Claim the win'),
+        button(texts.claimWin, () => c.run(c.game.claimAbandoned), strong: true, spoken: texts.claimWinSpoken),
       button(
-        'Resign',
-        () => _confirm('Resign this game?', 'Resign', () => c.run(c.game.resign)),
+        texts.resign,
+        () => _confirm(texts.resignQuestion, texts.resign, () => c.run(c.game.resign)),
         icon: Icons.flag_outlined,
       ),
     ];
   }
 
   /// The seconds are for the eyes; read aloud they would drown everything else for a minute.
-  String? _spoken(GameSnapshot g, String friend) =>
+  String? _spoken(GameSnapshot g, String? friend) =>
       g.status == OnlineStatus.playing && c.notice == null && !c.lookingBack && (c.secondsUntilClaim ?? 0) > 0
-      ? '$friend is away. You can claim the win after one minute.'
+      ? texts.friendAwaySpoken(friend)
       : null;
 
-  String _status(GameSnapshot g, String friend) {
+  String _status(GameSnapshot g, String? friend) {
     if (g.result case final r?) {
       final (title, why) = resultWords(
         GameResult(winner: r.winner, end: GameEnd.values.byName(r.end.name)),
         g.you,
         friend,
       );
-      if (g.rematchOffer == g.you.opposite) return '$title. $friend wants a rematch';
+      if (g.rematchOffer == g.you.opposite) return '$title. ${texts.wantsRematch(friend)}';
       return '$title. ${c.notice ?? why}';
     }
     if (c.notice case final n?) return n;
-    if (c.state.connection != OnlineConnection.online) return 'Reconnecting';
-    if (c.lookingBack) return 'Looking back. Tap the board to return';
-    if (g.drawOffer == g.you.opposite) return '$friend offers a draw';
-    if (g.drawOffer == g.you) return 'Draw offered';
-    if (c.secondsUntilClaim case final s? when s > 0) return '$friend is away. You can claim the win in $s s';
-    if (c.secondsUntilClaim == 0) return '$friend is still away. You can claim the win now';
-    if (!c.yourTurn) return '${colourName(g.you)}, waiting for $friend';
-    return '${colourName(g.you)}${g.position.isCheck ? ', you are in check' : ', your move'}';
+    if (c.state.connection != OnlineConnection.online) return texts.reconnecting;
+    if (c.lookingBack) return texts.lookingBack;
+    if (g.drawOffer == g.you.opposite) return texts.offersDraw(friend);
+    if (g.drawOffer == g.you) return texts.drawOffered;
+    if (c.secondsUntilClaim case final s? when s > 0) return texts.friendAway(friend, seconds: s);
+    if (c.secondsUntilClaim == 0) return texts.friendStillAway(friend);
+    if (!c.yourTurn) return texts.waitingFor(friend, you: g.you);
+    return texts.yourMove(g.you, check: g.position.isCheck);
   }
 }

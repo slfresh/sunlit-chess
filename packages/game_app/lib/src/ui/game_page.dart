@@ -6,14 +6,19 @@ import 'package:material_ui/material_ui.dart';
 import '../material_count.dart';
 import '../services.dart';
 import '../settings.dart';
+import '../text/move_text.dart';
+import '../text/texts.dart';
 import '../theme.dart';
 import '../words.dart';
 import 'widgets.dart';
 
 /// One player as the page shows them.
 class Seat {
-  const Seat({required this.name, required this.about, this.spoken, this.picture});
-  final String name, about;
+  const Seat({this.name, required this.about, this.spoken, this.picture});
+
+  /// Null for the player, and for a friend without a name.
+  final String? name;
+  final String about;
 
   /// For screen readers in place of [about], where that changes too often to be said each time.
   final String? spoken;
@@ -39,6 +44,7 @@ class GamePage extends StatelessWidget {
     required this.actions,
     required this.onSquareTapped,
     required this.onMoveDragged,
+    required this.onMoveRefused,
     required this.onLanded,
     this.timeLeft,
     this.clockTick,
@@ -63,7 +69,7 @@ class GamePage extends StatelessWidget {
   /// The buttons beside the 3D/2D switch.
   final List<Widget> actions;
   final SquareTapped onSquareTapped;
-  final MoveDragged onMoveDragged;
+  final MoveDragged onMoveDragged, onMoveRefused;
   final PieceLanded onLanded;
 
   /// Null without a clock. [clockTick] redraws only the clocks.
@@ -95,6 +101,7 @@ class GamePage extends StatelessWidget {
                       view,
                       onSquareTapped: onSquareTapped,
                       onMoveDragged: onMoveDragged,
+                      onMoveRefused: onMoveRefused,
                       onLanded: onLanded,
                     )
                   else
@@ -119,6 +126,7 @@ class GamePage extends StatelessWidget {
                                     coordinates: s.coordinates,
                                     onSquareTapped: onSquareTapped,
                                     onMoveDragged: onMoveDragged,
+                                    onMoveRefused: onMoveRefused,
                                     onLanded: onLanded,
                                   ),
                                 ),
@@ -207,7 +215,7 @@ class GamePage extends StatelessWidget {
         const SizedBox(width: 48)
       else
         PopupMenuButton<void Function()>(
-          tooltip: 'More',
+          tooltip: texts.more,
           icon: const Icon(Icons.more_horiz),
           onSelected: (run) => run(),
           itemBuilder: (_) => menu,
@@ -218,7 +226,9 @@ class GamePage extends StatelessWidget {
   /// Spoken before the state of the game, because a move is otherwise only seen.
   String get _lastMove {
     if (moves.isEmpty || ply != moves.length) return '';
-    return '${view.position.turn == you ? opponent.name : 'You'}: ${spokenMove(moves.last)}. ';
+    final move = MoveParts.of(moves.last);
+    if (move == null) return '';
+    return '${view.position.turn == you ? texts.opponentMoved(opponent.name, move) : texts.youMoved(move)} ';
   }
 
   Widget _player(BuildContext context, Side side, bool compact, bool in3D) {
@@ -251,7 +261,7 @@ class GamePage extends StatelessWidget {
     final lying = in3D && !compact, showLead = lying && ahead > 0;
     final name = Text.rich(
       TextSpan(
-        text: seat.name,
+        text: own ? texts.you : seat.name ?? texts.yourFriend,
         children: [
           if (showLead)
             TextSpan(
@@ -326,8 +336,14 @@ class GamePage extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
       child: !own
           ? row
-          // The whole width for these words: a second line would make the board smaller for a moment.
-          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [row, about]),
+          // The whole width for these words, and always the same height: the flat board must not move under a finger.
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                row,
+                if (in3D) about else TwoLines(style: const TextStyle(fontSize: 16), child: about),
+              ],
+            ),
     );
   }
 
@@ -335,7 +351,7 @@ class GamePage extends StatelessWidget {
     final left = timeLeft!(side), active = running == side;
     final low = active && left < const Duration(seconds: 15);
     return Semantics(
-      label: '${side == you ? 'Your' : "${opponent.name}'s"} time ${clockText(left)}',
+      label: side == you ? texts.yourTime(clockText(left)) : texts.opponentTime(opponent.name, clockText(left)),
       excludeSemantics: true,
       child: Text(
         clockText(left),
@@ -386,7 +402,7 @@ class _BoardSwitchState extends State<BoardSwitch> {
                 child: Semantics(
                   button: true,
                   selected: m == mode,
-                  label: m == BoardMode.threeD ? '3D board' : '2D board',
+                  label: m == BoardMode.threeD ? texts.board3D : texts.board2D,
                   excludeSemantics: true,
                   onTap: () => _tap(m),
                   child: InkWell(
@@ -475,7 +491,7 @@ class _MoveListState extends State<_MoveList> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    moves[i],
+                    moveText(moves[i]),
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w500,

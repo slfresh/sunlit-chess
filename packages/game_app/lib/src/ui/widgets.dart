@@ -2,6 +2,7 @@ import 'package:board_2d/board_2d.dart';
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:material_ui/material_ui.dart';
 
+import '../text/texts.dart';
 import '../theme.dart';
 
 BoardTheme2D board2DTheme(Look look) => switch (look) {
@@ -17,6 +18,7 @@ class PanelButton extends StatelessWidget {
     required this.label,
     this.spoken,
     this.icon,
+    this.iconOnly = false,
     this.onPressed,
     this.strong = false,
     this.busy = false,
@@ -26,15 +28,20 @@ class PanelButton extends StatelessWidget {
   /// For screen readers, where [label] had to be short to stay large enough to read.
   final String? spoken;
   final IconData? icon;
+
+  /// [label] is then only for screen readers.
+  final bool iconOnly;
   final VoidCallback? onPressed;
   final bool strong, busy;
 
   @override
   Widget build(BuildContext context) {
-    final look = LookTheme.of(context), on = strong ? look.onAccent : look.ink;
+    // A bright button that does nothing would still ask to be pressed.
+    final look = LookTheme.of(context), bright = strong && (onPressed != null || busy);
+    final on = bright ? look.onAccent : look.ink;
     final colour = onPressed == null && !busy ? on.withValues(alpha: .45) : on;
     return Material(
-      color: strong ? look.accent : look.panel,
+      color: bright ? look.accent : look.panel,
       borderRadius: BorderRadius.circular(look.radius),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -61,14 +68,20 @@ class PanelButton extends StatelessWidget {
                       )
                     else if (icon != null)
                       Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: Icon(icon, size: 22, color: colour),
+                        padding: EdgeInsets.only(right: iconOnly ? 0 : 8),
+                        child: Icon(
+                          icon,
+                          size: iconOnly ? 28 : 22,
+                          color: colour,
+                          semanticLabel: iconOnly ? label : null,
+                        ),
                       ),
-                    Text(
-                      label,
-                      semanticsLabel: spoken,
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colour),
-                    ),
+                    if (!iconOnly)
+                      Text(
+                        label,
+                        semanticsLabel: spoken,
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colour),
+                      ),
                   ],
                 ),
               ),
@@ -237,6 +250,22 @@ class TextPage extends StatelessWidget {
   );
 }
 
+/// As high as two lines even when [child] needs only one, so that nothing beside it moves when the words change.
+class TwoLines extends StatelessWidget {
+  const TwoLines({super.key, required this.style, required this.child});
+  final TextStyle style;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      ExcludeSemantics(
+        child: Visibility.maintain(visible: false, child: Text('\n', style: style)),
+      ),
+      child,
+    ],
+  );
+}
+
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key});
   final String text;
@@ -275,7 +304,7 @@ class PromotionPicker extends StatelessWidget {
                 children: [
                   for (final r in const [Role.queen, Role.rook, Role.bishop, Role.knight])
                     IconButton(
-                      tooltip: 'Promote to ${r.name}',
+                      tooltip: texts.promoteTo(r),
                       onPressed: () => onPicked(r),
                       icon: ExcludeSemantics(
                         child: PieceImage(
@@ -303,7 +332,7 @@ class PromotionPicker extends StatelessWidget {
           scopesRoute: true,
           namesRoute: true,
           explicitChildNodes: true,
-          label: 'Choose a piece for your pawn',
+          label: texts.choosePromotion,
           child: picker,
         ),
       ),

@@ -11,6 +11,7 @@ import 'game_controller.dart';
 import 'moves.dart';
 import 'settings.dart';
 import 'store.dart';
+import 'text/texts.dart';
 
 /// What the engine said about one position.
 class _Found {
@@ -38,6 +39,9 @@ class _Found {
   }
 }
 
+/// What came of a try to find a better move.
+enum Verdict { best, good, wrong, unchecked }
+
 /// Goes through a finished game with the engine and lets the player look at every move, or try again.
 class ReviewController extends ChangeNotifier {
   ReviewController({
@@ -60,18 +64,16 @@ class ReviewController extends ChangeNotifier {
 
   GameReview? _review;
   final _found = <_Found>[];
-  String? _problem;
-  bool _closed = false, _better = false, _trying = false, _checking = false;
+  bool _stopped = false, _closed = false, _better = false, _trying = false, _checking = false;
   Square? _selected;
   NormalMove? _tried;
-  String? _verdict;
-  bool? _right;
+  Verdict? _verdict;
   int _ply = 0, _tryId = 0;
 
   Side get you => saved.setup.human;
   int get length => saved.game.moves.length;
   GameReview? get review => _review;
-  String? get problem => _problem;
+  String? get problem => _stopped ? texts.reviewStopped : null;
 
   /// From 0 to 1 while the engine works.
   double get progress => _review != null ? 1 : _found.length / _positions;
@@ -86,8 +88,17 @@ class ReviewController extends ChangeNotifier {
   bool get checking => _checking;
 
   /// What came of the last try, and whether it was right.
-  String? get verdict => _verdict;
-  bool? get right => _right;
+  String? get verdict => switch (_verdict) {
+    null => null,
+    Verdict.best => texts.thatIsBest,
+    Verdict.good => texts.worksAsWell,
+    Verdict.wrong => texts.somethingBetter,
+    Verdict.unchecked => texts.moveNotChecked,
+  };
+  bool? get right => switch (_verdict) {
+    null || Verdict.unchecked => null,
+    final v => v != Verdict.wrong,
+  };
 
   /// A better move is known, so it can be shown or looked for.
   bool get canImprove => switch (move) {
@@ -101,7 +112,7 @@ class ReviewController extends ChangeNotifier {
   String get _file => 'reviews/${saved.setup.id}';
 
   Future<void> _run() async {
-    _problem = null;
+    _stopped = false;
     if (_found.isEmpty) {
       final old = await store.read(_file);
       if (old?['moves'] == _moves && old?['found'] is List) {
@@ -117,7 +128,7 @@ class ReviewController extends ChangeNotifier {
       final f = await _ask(uci.sublist(0, _found.length));
       if (_closed) return;
       if (f == null) {
-        _problem = 'The review stopped. Try again.';
+        _stopped = true;
         return notifyListeners();
       }
       _found.add(f);
@@ -142,7 +153,7 @@ class ReviewController extends ChangeNotifier {
       // Saved answers that do not fit this game. Ask again from the start.
       _found.clear();
       store.delete(_file).ignore();
-      _problem = 'The review stopped. Try again.';
+      _stopped = true;
       return notifyListeners();
     }
     // Begin where the player can learn the most.
@@ -178,7 +189,7 @@ class ReviewController extends ChangeNotifier {
   }
 
   void retry() {
-    if (_problem == null) return;
+    if (!_stopped) return;
     _run();
     notifyListeners();
   }
@@ -219,7 +230,6 @@ class ReviewController extends ChangeNotifier {
     _selected = null;
     _tried = null;
     _verdict = null;
-    _right = null;
   }
 
   void tap(Square? square) {
@@ -237,7 +247,6 @@ class ReviewController extends ChangeNotifier {
   void _clearTried() {
     _tried = null;
     _verdict = null;
-    _right = null;
   }
 
   Future<void> tryMove(Square from, Square to) async {
@@ -248,7 +257,7 @@ class ReviewController extends ChangeNotifier {
     _selected = null;
     final promotion = !isPromotion(m.position, from, to) ? null : best.promotion ?? Role.queen;
     final tried = _tried = NormalMove(from: from, to: to, promotion: promotion);
-    if (sameMove(m.position, tried, best)) return _judge(true, 'Yes, that is the best move.');
+    if (sameMove(m.position, tried, best)) return _judge(Verdict.best);
     _checking = true;
     notifyListeners();
     final after = m.position.play(tried);
@@ -258,7 +267,7 @@ class ReviewController extends ChangeNotifier {
     _checking = false;
     if (found == null && !after.isGameOver) {
       _clearTried();
-      _verdict = 'That move could not be checked. Try again.';
+      _verdict = Verdict.unchecked;
       return notifyListeners();
     }
     final label = reviewGame([
@@ -272,12 +281,12 @@ class ReviewController extends ChangeNotifier {
       ),
     ]).moves.single.label;
     final good = label == MoveLabel.best || label == MoveLabel.good;
-    _judge(good, good ? 'Good move. That works as well.' : 'There is something better. Try another move.');
+    _judge(good ? Verdict.good : Verdict.wrong);
   }
 
-  void _judge(bool right, String words) {
-    _right = right;
-    _verdict = words;
+  void _judge(Verdict verdict) {
+    _verdict = verdict;
+    final right = verdict != Verdict.wrong;
     if (!right) _tried = null; // Back on its square, ready for another try.
     feedback.play(right ? Cue.puzzleRight : Cue.puzzleWrong);
     notifyListeners();
@@ -287,7 +296,7 @@ class ReviewController extends ChangeNotifier {
     final m = move, best = m?.best;
     if (m != null && _trying) {
       final tried = _tried;
-      final open = !_checking && !(_right ?? false);
+      final open = !_checking && !(right ?? false);
       final position = tried == null ? m.position : m.position.play(tried);
       return BoardView(
         position: position,

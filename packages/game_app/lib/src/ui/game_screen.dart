@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../game_controller.dart';
 import '../opponents.dart';
 import '../services.dart';
+import '../text/texts.dart';
 import '../words.dart';
 import 'game_page.dart';
 import 'review_screen.dart';
@@ -80,11 +81,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Resign this game?'),
-        content: Text('$_name will win.'),
+        title: Text(texts.resignQuestion),
+        content: Text(texts.opponentWillWin(_name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep playing')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Resign')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(texts.keepPlaying)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(texts.resign)),
         ],
       ),
     );
@@ -108,8 +109,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     title: timeWords(c.setup.time),
     view: c.view,
     you: _you,
-    opponent: Seat(name: _name, about: 'Computer, ${c.setup.level.title.toLowerCase()} level'),
-    player: Seat(name: 'You', about: _status()),
+    opponent: Seat(name: _name, about: texts.computerAt(c.setup.level)),
+    player: Seat(about: _status()),
     start: c.game.positionAt(0),
     moves: [for (final m in c.game.moves) m.san],
     ply: c.ply,
@@ -119,14 +120,15 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     running: c.game.isOver ? null : c.game.turn,
     onSquareTapped: c.tap,
     onMoveDragged: c.drag,
+    onMoveRefused: c.refuse,
     onLanded: c.landed,
     promoting: c.promoting != null,
     onPromote: c.promote,
     menu: [
-      PopupMenuItem(value: c.undo, enabled: c.canUndo, child: const Text('Take back')),
-      if (!c.game.isOver) PopupMenuItem(value: c.offerDraw, enabled: c.yourTurn, child: const Text('Offer a draw')),
-      if (c.game.canClaimDraw) PopupMenuItem(value: c.claimDraw, child: const Text('Claim a draw')),
-      PopupMenuItem(value: _openSettings, child: const Text('Settings')),
+      PopupMenuItem(value: c.undo, enabled: c.canUndo, child: Text(texts.takeBack)),
+      if (!c.game.isOver) PopupMenuItem(value: c.offerDraw, enabled: c.yourTurn, child: Text(texts.offerDraw)),
+      if (c.game.canClaimDraw) PopupMenuItem(value: c.claimDraw, child: Text(texts.claimDraw)),
+      PopupMenuItem(value: _openSettings, child: Text(texts.settings)),
     ],
     actions: _actions(context),
   );
@@ -137,11 +139,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       final (title, why) = resultWords(r, _you, _name);
       return '$title. $why';
     }
-    if (c.lookingBack) return 'Looking back. Tap the board to return';
+    if (c.lookingBack) return texts.lookingBack;
     if (c.problem case final p?) return p;
-    if (c.thinking) return '$_name is thinking';
-    final check = c.game.position.isCheck ? ', you are in check' : ', your move';
-    return '${colourName(_you)}$check';
+    if (c.thinking) return texts.thinking(_name);
+    return texts.yourMove(_you, check: c.game.position.isCheck);
   }
 
   List<Widget> _actions(BuildContext context) => [
@@ -149,7 +150,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       if (c.game.moves.isNotEmpty)
         Expanded(
           child: PanelButton(
-            label: 'Review',
+            label: texts.review,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => ReviewScreen(services: widget.services, saved: SavedGame(c.setup, c.game)),
@@ -158,24 +159,24 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           ),
         ),
       Expanded(
-        child: PanelButton(label: 'New game', strong: true, onPressed: () => widget.onNewGame(context)),
+        child: PanelButton(label: texts.newGame, strong: true, onPressed: () => widget.onNewGame(context)),
       ),
     ] else if (c.problem != null)
       Expanded(
         flex: 2,
-        child: PanelButton(label: 'Try again', icon: Icons.refresh, strong: true, onPressed: c.retry),
+        child: PanelButton(label: texts.tryAgain, icon: Icons.refresh, strong: true, onPressed: c.retry),
       )
     else ...[
       Expanded(
         child: PanelButton(
-          label: 'Hint',
+          label: texts.hint,
           icon: Icons.lightbulb_outline,
           busy: c.hinting,
           onPressed: c.yourTurn && !c.lookingBack ? c.hint : null,
         ),
       ),
       Expanded(
-        child: PanelButton(label: 'Resign', icon: Icons.flag_outlined, onPressed: _resign),
+        child: PanelButton(label: texts.resign, icon: Icons.flag_outlined, onPressed: _resign),
       ),
     ],
   ];

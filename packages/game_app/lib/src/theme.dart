@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'licences.dart';
+import 'text/texts.dart';
 
 /// The three looks. Colours and fonts come from the approved pictures in docs/art-directions.
 enum Look {
   window(
-    'Window light',
     font: 'Alegreya Sans',
     ink: Color(0xFFFFF3DC),
     accent: Color(0xFFFFC65C),
@@ -18,7 +18,6 @@ enum Look {
     dark: true,
   ),
   porcelain(
-    'Porcelain and ink',
     font: 'Petrona',
     ink: Color(0xFF142C74),
     accent: Color(0xFF142C74),
@@ -29,7 +28,6 @@ enum Look {
     dark: false,
   ),
   quarry(
-    'Quarry',
     font: 'Saira Condensed',
     ink: Color(0xFF20282A),
     accent: Color(0xFFA24A1F),
@@ -40,9 +38,8 @@ enum Look {
     dark: false,
   );
 
-  const Look(
-    this.title, {
-    required this.font,
+  const Look({
+    required this._font,
     required this.ink,
     required this.accent,
     required this.onAccent,
@@ -51,10 +48,13 @@ enum Look {
     required this.radius,
     required this.dark,
   });
-  final String title, font;
+  final String _font;
   final Color ink, accent, onAccent, panel, ground;
   final double radius;
   final bool dark;
+
+  /// Of the three fonts only Alegreya Sans has Cyrillic letters.
+  String get font => texts.languageCode == 'sr' ? window._font : _font;
 
   Color get dim => ink.withValues(alpha: .86);
   Color get line => ink.withValues(alpha: .18);

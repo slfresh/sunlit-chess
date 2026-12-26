@@ -57,6 +57,31 @@ void main() {
       expect(c.view.animate, isTrue);
     });
 
+    test('a move that is not possible is explained and not sent', () {
+      final c = open(snap(''))
+        ..tap(Square.b1)
+        ..tap(Square.b3);
+      expect(c.notice, 'A knight goes two squares straight and one to the side.');
+      c.tap(Square.a1);
+      expect(c.notice, 'This rook cannot move right now.');
+      c.refuse(Square.b1, Square.d2);
+      expect(c.notice, 'Your own piece stands there.');
+      expect(game.sent, isEmpty);
+      c.drag(Square.e2, Square.e4);
+      expect(c.notice, isNull);
+    });
+
+    test('the reason of a refused move does not hide an offer or a lost friend', () {
+      final c = open(snap('e2e4 e7e5'))..refuse(Square.b1, Square.b3);
+      expect(c.notice, isNotNull);
+      game.show(snap('e2e4 e7e5', drawOffer: Side.black));
+      expect(c.notice, isNull);
+      c.refuse(Square.b1, Square.b3);
+      game.show(snap('e2e4 e7e5', drawOffer: Side.black, awaySince: DateTime.now()));
+      expect(c.notice, isNull);
+      expect(c.view.arrows, isEmpty);
+    });
+
     test('a refused move goes back with a reason', () async {
       final c = open(snap(''))..drag(Square.e2, Square.e4);
       game.answer!.completeError(const OnlineException(OnlineError.illegalMove));
@@ -275,7 +300,9 @@ void main() {
       await shot(t, 'online_invite');
       await t.tap(find.text('Send an invite link'));
       await settle(t);
-      expect(phone.shared, ['Play chess with me in Sunlit Chess. Tap the link to start:\nhttps://example.test/i/K7M2QX4P']);
+      expect(phone.shared, [
+        'Play chess with me in Sunlit Chess. Tap the link to start:\nhttps://example.test/i/K7M2QX4P',
+      ]);
       expect(find.textContaining('K7M2\u00a0QX4P'), findsOneWidget);
       await t.tap(find.text('Send the link'));
       expect(phone.shared, hasLength(2));

@@ -12,6 +12,8 @@ import 'game_controller.dart';
 import 'moves.dart';
 import 'settings.dart';
 import 'store.dart';
+import 'text/texts.dart';
+import 'why_not.dart';
 
 /// Keeps secrets where other apps and backups cannot read them.
 abstract interface class SecretStore {
@@ -307,7 +309,8 @@ class FriendGameController extends ChangeNotifier {
   Square? _selected;
   (Square, Square)? _promoting;
   int? _ply;
-  String? _notice;
+  OnlineError? _refused;
+  Refusal? _refusal;
   bool _finished = false, _lowTimeSaid = false, _closed = false, _jump = true;
 
   /// Whether [dispose] also ends the connection.
@@ -318,7 +321,13 @@ class FriendGameController extends ChangeNotifier {
   OnlineGameState get state => _state;
   GameSnapshot? get snapshot => _state.game;
   BoardView get view => _view;
-  String? get notice => _notice;
+
+  /// Why the last move was not possible, or why the last command was refused.
+  String? get notice => _refusal != null
+      ? texts.refusal(_refusal!)
+      : _refused == null
+      ? null
+      : texts.onlineError(_refused!);
   (Square, Square)? get promoting => _promoting;
   Side get you => snapshot?.you ?? Side.white;
   int get _length => (snapshot?.moves.length ?? 0) + (_state.pendingMove == null ? 0 : 1);
@@ -342,8 +351,10 @@ class FriendGameController extends ChangeNotifier {
     final before = _state, first = before.game == null;
     _state = next;
     final g = next.game, old = before.game;
+    if (g?.opponentAwaySince != old?.opponentAwaySince || next.connection != before.connection) _refusal = null;
     if (g?.status != old?.status || g?.moves.length != old?.moves.length || g?.drawOffer != old?.drawOffer) {
-      _notice = null; // It spoke about something that is over.
+      _refused = null; // It spoke about something that is over.
+      _refusal = null;
     }
     if (g != null) {
       // A refused move goes back; everything else only grows.
@@ -355,6 +366,7 @@ class FriendGameController extends ChangeNotifier {
       if (!yourTurn) {
         _selected = null;
         _promoting = null;
+        _refusal = null;
       }
       if (_ply != null && _ply! >= _length) _ply = null;
       // Many moves at once, such as after a break: show the result, not a parade.
@@ -396,13 +408,25 @@ class FriendGameController extends ChangeNotifier {
     final from = _selected;
     if (from != null && square != null && (_view.legalMoves[from]?.has(square) ?? false)) return drag(from, square);
     final own = square != null && snapshot!.position.board.bySide(you).has(square);
-    if (!own && from != null && square != null) feedback.play(Cue.illegal);
+    if (from != null && square != null && !own) return refuse(from, square);
     _selected = own && square != from ? square : null;
+    _refusal = _selected == null ? null : whyStuck(snapshot!.position, _selected!);
+    _refresh();
+  }
+
+  /// A move that is not possible: says why.
+  void refuse(Square from, Square to) {
+    if (!yourTurn || _ply != null || _promoting != null) return;
+    if (castlesOnto(snapshot!.position, from, to) case final target?) return drag(from, target);
+    _selected = null;
+    _refusal = whyNot(snapshot!.position, from, to);
+    feedback.play(Cue.illegal);
     _refresh();
   }
 
   void drag(Square from, Square to) {
     if (!yourTurn || _ply != null || _promoting != null) return;
+    _refusal = null;
     if (!isPromotion(snapshot!.position, from, to)) return _play(NormalMove(from: from, to: to));
     if (settings.value.alwaysQueen) return _play(NormalMove(from: from, to: to, promotion: Role.queen));
     _promoting = (from, to);
@@ -423,7 +447,8 @@ class FriendGameController extends ChangeNotifier {
 
   /// Sends something to the server and shows a sentence when it is refused.
   Future<void> run(Future<void> Function() command) async {
-    _notice = null;
+    _refused = null;
+    _refusal = null;
     final over = snapshot?.status == OnlineStatus.finished;
     try {
       await command();
@@ -434,7 +459,7 @@ class FriendGameController extends ChangeNotifier {
         OnlineError.gameOver => !over,
         _ => false,
       };
-      if (!clear) _notice = e.error.message;
+      if (!clear) _refused = e.error;
     }
     if (!_closed) _refresh();
   }
@@ -444,6 +469,7 @@ class FriendGameController extends ChangeNotifier {
     _jump = (p - this.ply).abs() > 1;
     _ply = p == _length ? null : p;
     _selected = null;
+    _refusal = null;
     _refresh();
   }
 
@@ -478,6 +504,7 @@ class FriendGameController extends ChangeNotifier {
         legalMoves: yourTurn && _ply == null && _promoting == null ? playerMoves(position) : const {},
         lastMove: last is NormalMove ? last : null,
         selected: _selected,
+        arrows: [if (_ply == null) ?_refusal?.arrow],
         animate: !_jump,
         showTargets: settings.value.showTargets,
       );
@@ -510,7 +537,7 @@ SavedGame? savedFriendGame(GameSnapshot g, DateTime started) {
       GameSetup(
         id: started.toUtc().millisecondsSinceEpoch.toString().padLeft(15, '0'),
         human: g.you,
-        friend: g.opponent?.name ?? 'your friend',
+        friend: g.opponent?.name ?? '',
       ),
       game,
     );

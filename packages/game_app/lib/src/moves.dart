@@ -15,6 +15,14 @@ Map<Square, SquareSet> playerMoves(Position position) {
   };
 }
 
+/// Where the king goes when it is put on its own rook to castle, if that is allowed. Some players castle like that.
+Square? castlesOnto(Position position, Square from, Square to) =>
+    position.board.roleAt(from) == Role.king &&
+        position.board.bySide(position.turn).has(to) &&
+        position.legalMovesOf(from).has(to)
+    ? kingCastlesTo(position.turn, to > from ? CastlingSide.king : CastlingSide.queen)
+    : null;
+
 bool isPromotion(Position position, Square from, Square to) =>
     position.board.pawns.has(from) && SquareSet.backranks.has(to);
 

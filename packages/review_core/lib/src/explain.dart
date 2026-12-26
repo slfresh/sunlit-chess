@@ -4,6 +4,7 @@ import 'package:dartchess/dartchess.dart';
 
 import 'material.dart';
 import 'review.dart';
+import 'words.dart';
 
 /// One short sentence about a move, for the player.
 ///
@@ -12,40 +13,40 @@ import 'review.dart';
 /// * a piece, a promotion or material, when the engine's line really gains it, still has it once the captures at the
 ///   end of the line are settled, and the other line (best move against played move) does not gain it as well.
 /// Otherwise the sentence only says how good the move was.
-String explainMove(ReviewedMove m) {
+///
+/// The language is that of [words]; [showMove] turns a move into the piece letters of that language.
+String explainMove(
+  ReviewedMove m, {
+  ReviewWords words = const EnglishReviewWords(),
+  String Function(String san) showMove = _asWritten,
+}) {
   final after = m.position.playUnchecked(m.played);
-  if (after.isCheckmate) return 'That is checkmate.';
-  final best = m.best == null ? null : _san(m.position, m.best!);
+  if (after.isCheckmate) return words.thatIsCheckmate;
+  final best = m.best == null ? null : showMove(_san(m.position, m.best!));
   return switch (m.label) {
-    MoveLabel.forced => 'This was the only legal move.',
-    MoveLabel.book => 'This is a well-known opening move.',
-    MoveLabel.best => m.playedBest ? 'This is the best move here.' : 'This is just about as good as the best move.',
-    MoveLabel.good => best == null ? 'This is a good move.' : 'This is a good move, though $best was slightly better.',
-    MoveLabel.inaccuracy => _reason(m, after, best) ?? _neutral('This is a small slip', best, 'better'),
-    MoveLabel.mistake => _reason(m, after, best) ?? _neutral('This is a mistake', best, 'better'),
-    MoveLabel.blunder => _reason(m, after, best) ?? _neutral('This is a serious mistake', best, 'much better'),
+    MoveLabel.forced => words.onlyLegalMove,
+    MoveLabel.book => words.knownOpeningMove,
+    MoveLabel.best => m.playedBest ? words.bestMoveHere : words.asGoodAsBest,
+    MoveLabel.good => words.goodMove(better: best),
+    MoveLabel.inaccuracy ||
+    MoveLabel.mistake ||
+    MoveLabel.blunder => _reason(m, after, best, words) ?? words.badMove(m.label, better: best),
   };
 }
 
-String _neutral(String verdict, String? best, String better) =>
-    best == null ? '$verdict.' : '$verdict; $best was $better.';
+String _asWritten(String san) => san;
 
-String? _reason(ReviewedMove m, Position after, String? best) {
-  if (after.isStalemate) return 'This is stalemate, so the game ends in a draw.';
-  if (after.isInsufficientMaterial) return 'Now neither side has enough pieces left to win.';
+String? _reason(ReviewedMove m, Position after, String? best, ReviewWords words) {
+  if (after.isStalemate) return words.endsInStalemate;
+  if (after.isInsufficientMaterial) return words.nobodyCanWin;
 
   final mover = m.side, opponent = m.side.opposite;
   final mateAllowed = _mateFor(opponent, m.evalAfter?.mateIn);
-  if (mateAllowed != null) {
-    return mateAllowed == 1
-        ? 'This lets ${_name(opponent)} give checkmate on the next move.'
-        : 'This lets ${_name(opponent)} force checkmate in $mateAllowed moves.';
-  }
+  if (mateAllowed != null) return words.letsMate(opponent, mateAllowed);
   final mateMissed = _mateFor(mover, m.evalBefore.mateIn);
   if (mateMissed != null && _mateFor(mover, m.evalAfter?.mateIn) == null) {
-    if (best != null && m.position.playUnchecked(m.best!).isCheckmate) return '$best was checkmate.';
-    final start = best == null ? '' : ', starting with $best';
-    return '${_name(mover)} could have forced checkmate in $mateMissed ${mateMissed == 1 ? 'move' : 'moves'}$start.';
+    if (best != null && m.position.playUnchecked(m.best!).isCheckmate) return words.wasCheckmate(best);
+    return words.couldHaveMated(mover, mateMissed, first: best);
   }
 
   // Both lines need an answer in them, or they say nothing about what is won or lost.
@@ -54,13 +55,10 @@ String? _reason(ReviewedMove m, Position after, String? best) {
   final bestLine = _Line(m.position, m.bestLine);
 
   final lost = playedLine.prize(opponent, other: bestLine, seenAt: 1);
-  if (lost != null) return 'This lets ${_name(opponent)} ${lost.now}.';
+  if (lost != null) return words.letsWin(opponent, lost);
   final missed = bestLine.prize(mover, other: playedLine, seenAt: 0);
-  if (missed != null) {
-    final how = captureOf(m.position, m.best!) != null ? ' with $best' : ', starting with $best';
-    return '${_name(mover)} could have ${missed.past}$how.';
-  }
-  return null;
+  if (missed == null) return null;
+  return words.couldHaveWon(mover, missed, best: best!, takes: captureOf(m.position, m.best!) != null);
 }
 
 /// The number of moves in which [side] mates, or null when it does not.
@@ -70,11 +68,7 @@ int? _mateFor(Side side, int? mateIn) {
   return own > 0 ? own : null;
 }
 
-String _name(Side side) => side == Side.white ? 'White' : 'Black';
-
 String _san(Position position, Move move) => position.makeSanUnchecked(move).$2.replaceAll(RegExp(r'[+#]'), '');
-
-typedef _Prize = ({String now, String past});
 
 /// The first moves of an engine line, played out. The far end of a line is guesswork, so it is left out.
 class _Line {
@@ -96,13 +90,13 @@ class _Line {
 
   /// What [winner] gains in this line but not in [other]. The player is looking at position number [seenAt], so a
   /// square is named only when the piece already stands there.
-  _Prize? prize(Side winner, {required _Line other, required int seenAt}) {
+  Prize? prize(Side winner, {required _Line other, required int seenAt}) {
     final (gain, _) = _gainFor(winner);
     final (_, otherGain) = other._gainFor(winner);
     final proven = math.min(gain, gain - otherGain);
     if (proven < 1) return null;
 
-    String? what;
+    Prize? what;
     var bestWorth = 0;
     for (var i = 0; i + 1 < moves.length; i++) {
       if (positions[i].turn != winner) continue;
@@ -114,12 +108,11 @@ class _Line {
       final enough = proven >= (worth >= 3 ? worth - 1 : worth);
       if (paid.length > 1 || worth <= bestWorth || !enough) continue;
       bestWorth = worth;
-      what = _piece(taken.role, taken.square, i, seenAt) + (paid.isEmpty ? '' : ' for a ${paid.first.name}');
+      what = PieceWon(taken.role, square: _standsOn(taken.square, i, seenAt), paid: paid.firstOrNull);
     }
-    if (what != null) return (now: 'win $what', past: 'won $what');
+    if (what != null) return what;
     if (proven < 2) return null;
-    if (_promotes(winner)) return (now: 'promote a pawn', past: 'promoted a pawn');
-    return (now: 'win material', past: 'won material');
+    return _promotes(winner) ? const PawnPromoted() : const MaterialWon();
   }
 
   /// What the winner gave on the same square: just before (this capture takes back) and just after (it is taken back).
@@ -132,11 +125,11 @@ class _Line {
     ];
   }
 
-  String _piece(Role role, Square square, int i, int seenAt) {
+  /// [square], if what stands on it in position number [i] was there all the time since [seenAt].
+  Square? _standsOn(Square square, int i, int seenAt) {
     final piece = positions[i].board.pieceAt(square);
     final stoodThere = [for (var k = seenAt; k < i; k++) positions[k]].every((p) => p.board.pieceAt(square) == piece);
-    if (stoodThere) return 'the ${role.name} on ${square.name}';
-    return role == Role.queen ? 'the queen' : 'a ${role.name}';
+    return stoodThere ? square : null;
   }
 
   bool _promotes(Side side) {

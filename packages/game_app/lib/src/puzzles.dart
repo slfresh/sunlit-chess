@@ -7,19 +7,18 @@ import 'package:flutter/foundation.dart';
 
 import 'store.dart';
 
-/// Groups of Lichess themes, in words a beginner understands.
+/// Groups of Lichess themes that a beginner understands.
 enum PuzzleTheme {
-  any('All', {}),
-  mate('Checkmate', {'mate', 'mateIn1', 'mateIn2', 'mateIn3', 'mateIn4', 'mateIn5'}),
-  fork('Fork', {'fork'}),
-  pin('Pin and skewer', {'pin', 'skewer'}),
-  discovered('Discovered attack', {'discoveredAttack', 'discoveredCheck', 'doubleCheck'}),
-  sacrifice('Sacrifice', {'sacrifice'}),
-  defence('Defence', {'defensiveMove'}),
-  endgame('Endgame', {'endgame'});
+  any({}),
+  mate({'mate', 'mateIn1', 'mateIn2', 'mateIn3', 'mateIn4', 'mateIn5'}),
+  fork({'fork'}),
+  pin({'pin', 'skewer'}),
+  discovered({'discoveredAttack', 'discoveredCheck', 'doubleCheck'}),
+  sacrifice({'sacrifice'}),
+  defence({'defensiveMove'}),
+  endgame({'endgame'});
 
-  const PuzzleTheme(this.title, this.tags);
-  final String title;
+  const PuzzleTheme(this.tags);
   final Set<String> tags;
 
   bool fits(Puzzle p) => tags.isEmpty || p.themes.any(tags.contains);

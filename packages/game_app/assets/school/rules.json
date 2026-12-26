@@ -1,0 +1,1911 @@
+{
+ "id": "rules",
+ "title": {
+  "en": "The rules",
+  "de": "Die Regeln",
+  "hr": "Pravila",
+  "sr": "Правила"
+ },
+ "about": {
+  "en": "Check, checkmate, draws and the special moves",
+  "de": "Schach, Matt, Remis und die besonderen Züge",
+  "hr": "Šah, šah-mat, remi i posebni potezi",
+  "sr": "Шах, мат, реми и посебни потези"
+ },
+ "lessons": [
+  {
+   "id": "check",
+   "title": {
+    "en": "Check",
+    "de": "Schach",
+    "hr": "Šah",
+    "sr": "Шах"
+   },
+   "about": {
+    "en": "The king is attacked",
+    "de": "Der König wird angegriffen",
+    "hr": "Kralj je napadnut",
+    "sr": "Краљ је нападнут"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "4r1k1/5ppp/8/1B6/8/8/3P1PPP/3NK3 w - - 0 1",
+     "text": {
+      "en": "A piece that attacks the enemy king gives check. Here the rook on e8 looks down the e column at the white king. A check must be answered at once: nothing else is allowed.",
+      "de": "Eine Figur, die den gegnerischen König angreift, gibt Schach. Hier blickt der Turm auf e8 die e-Linie hinunter auf den weißen König. Auf ein Schach muss man sofort antworten: Etwas anderes ist nicht erlaubt.",
+      "hr": "Figura koja napada protivničkog kralja daje šah. Ovdje top na e8 gleda niz e-liniju na bijelog kralja. Na šah moraš odgovoriti odmah: ništa drugo nije dopušteno.",
+      "sr": "Фигура која напада противничког краља даје шах. Овде топ са e8 гледа низ линију e право у белог краља. На шах мораш одмах да одговориш: ништа друго није дозвољено."
+     },
+     "arrows": [
+      "e8e1?"
+     ],
+     "mark": "e1"
+    },
+    {
+     "type": "show",
+     "text": {
+      "en": "There are three ways out. The king moves away, here to f1. A piece steps in between, here for example the bishop to e2. Or the attacker is taken, here by the bishop on e8.",
+      "de": "Es gibt drei Auswege. Der König geht weg, hier nach f1. Eine Figur zieht dazwischen, hier zum Beispiel der Läufer nach e2. Oder der Angreifer auf e8 wird geschlagen, hier vom Läufer.",
+      "hr": "Postoje tri izlaza. Kralj se makne, ovdje na f1. Neka figura stane između, ovdje na primjer lovac na e2. Ili uzmeš figuru koja daje šah, ovdje lovcem na e8.",
+      "sr": "Постоје три излаза. Краљ се склања, овде на f1. Нека фигура стаје између, овде на пример ловац на e2. Или узимаш нападача, овде ловцем на e8."
+     },
+     "arrows": [
+      "e1f1",
+      "b5e2",
+      "b5e8"
+     ]
+    },
+    {
+     "type": "find",
+     "text": {
+      "en": "Which of the three is best here?",
+      "de": "Welcher der drei ist hier der beste?",
+      "hr": "Što je od toga ovdje najbolje?",
+      "sr": "Који је од та три излаза овде најбољи?"
+     },
+     "answer": [
+      "Bxe8"
+     ],
+     "hint": {
+      "en": "One of them wins something.",
+      "de": "Bei einem davon gewinnst du etwas.",
+      "hr": "Jedan od tih izlaza nešto osvaja.",
+      "sr": "Један од њих ти нешто и доноси."
+     },
+     "right": {
+      "en": "The check is over and you have won a rook. When you are in check, look first whether you can take the attacker.",
+      "de": "Das Schach ist vorbei, und du hast einen Turm gewonnen. Wenn du im Schach stehst, schau zuerst, ob du den Angreifer schlagen kannst.",
+      "hr": "Šaha više nema, a osvojen je i top. Kad ti je kralj u šahu, prvo pogledaj možeš li uzeti napadača.",
+      "sr": "Шаха више нема, а топ је твој. Кад си у шаху, прво погледај можеш ли да узмеш нападача."
+     },
+     "wrong": {
+      "Kf1": {
+       "en": "That is allowed, but the rook on e8 gets away. You could have taken it.",
+       "de": "Das ist erlaubt, aber der Turm auf e8 entkommt. Du hättest ihn schlagen können.",
+       "hr": "To je dopušteno, ali top na e8 bježi. A lovac ga je mogao uzeti.",
+       "sr": "То је дозвољено, али топ са e8 ће побећи. А могао је да се узме."
+      },
+      "Be2": {
+       "en": "That is allowed, but the rook on e8 was free to take.",
+       "de": "Das ist erlaubt, aber den Turm auf e8 konntest du umsonst schlagen.",
+       "hr": "To je dopušteno, ali topa na e8 lovac je mogao uzeti besplatno.",
+       "sr": "То је дозвољено, али топ на e8 је могао да се узме бесплатно."
+      },
+      "Ne3": {
+       "en": "That stops the check, but the rook on e8 gets away. You could have taken it.",
+       "de": "Das wehrt das Schach ab, aber der Turm auf e8 entkommt. Du hättest ihn schlagen können.",
+       "hr": "To zaustavlja šah, ali top na e8 bježi. A lovac ga je mogao uzeti.",
+       "sr": "То зауставља шах, али топ са e8 ће побећи. А могао је да се узме."
+      }
+     }
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5ppp/8/8/2B5/8/5PPP/r5K1 w - - 0 1",
+     "text": {
+      "en": "Check again. The king has no square to go to and nobody can take the rook on a1. What is left?",
+      "de": "Wieder Schach. Der König hat kein Feld, und niemand kann den Turm auf a1 schlagen. Was bleibt?",
+      "hr": "Opet šah. Kralj nema kamo, a topa na a1 nitko ne može uzeti. Što preostaje?",
+      "sr": "Опет шах. Краљ нема куда, а топа на a1 нико не може да узме. Шта остаје?"
+     },
+     "answer": [
+      "Bf1"
+     ],
+     "hint": {
+      "en": "Put something between the rook and the king.",
+      "de": "Stell etwas zwischen den Turm und den König.",
+      "hr": "Stavi nešto između topa i kralja.",
+      "sr": "Стави нешто између топа и краља."
+     },
+     "right": {
+      "en": "The bishop blocks the row, and the king guards it there.",
+      "de": "Der Läufer versperrt die Reihe, und der König deckt ihn dort.",
+      "hr": "Lovac zatvara red, a kralj ga ondje brani.",
+      "sr": "Ловац затвара ред, а краљ га тамо чува."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "6k1/1b3ppp/8/8/8/6P1/4nP1P/3R2K1 w - - 0 1",
+     "text": {
+      "en": "This check comes from the knight on e2. A knight jumps, so nothing can be put in between, and nobody can take it. Where can the king go?",
+      "de": "Dieses Schach kommt vom Springer auf e2. Ein Springer springt, also kann sich nichts dazwischenstellen, und schlagen kann ihn auch niemand. Wohin kann der König?",
+      "hr": "Ovaj šah daje skakač na e2. Skakač preskače, pa se ništa ne može staviti između, a nitko ga ne može ni uzeti. Kamo može kralj?",
+      "sr": "Овај шах даје скакач са e2. Скакач прескаче, па између не можеш ништа да ставиш, а не можеш ни да га узмеш. Куда може краљ?"
+     },
+     "answer": [
+      "Kf1"
+     ],
+     "hint": {
+      "en": "Look which squares beside your king the bishop on b7 can reach.",
+      "de": "Schau, welche Felder neben deinem König der Läufer auf b7 erreicht.",
+      "hr": "Pogledaj koja polja uz tvog kralja doseže lovac na b7.",
+      "sr": "Погледај на која поља око твог краља стиже ловац са b7."
+     },
+     "right": {
+      "en": "The only safe square. The bishop on b7 covers g2 and h1.",
+      "de": "Das einzige sichere Feld. Der Läufer auf b7 bewacht g2 und h1.",
+      "hr": "Jedino sigurno polje. Lovac na b7 čuva g2 i h1.",
+      "sr": "Једино сигурно поље. Ловац са b7 покрива g2 и h1."
+     }
+    },
+    {
+     "type": "show",
+     "fen": "6k1/8/5K2/p7/P7/8/8/8 w - - 0 1",
+     "text": {
+      "en": "Two kings can never stand next to each other. Each king guards all the squares around him. Look at the dots: the white king cannot go to f7 or g7, because the black king on g8 guards them.",
+      "de": "Zwei Könige dürfen nie nebeneinanderstehen. Jeder König bewacht alle Felder um sich herum. Schau auf die Punkte: Der weiße König kann nicht nach f7 oder g7, weil der schwarze König auf g8 diese Felder bewacht.",
+      "hr": "Dva kralja nikad ne mogu stajati jedan do drugog. Svaki kralj čuva sva polja oko sebe. Pogledaj točkice: bijeli kralj ne može na f7 ni na g7 jer ih čuva crni kralj na g8.",
+      "sr": "Два краља никад не смеју да стоје један до другог. Сваки чува сва поља око себе. Погледај тачке: бели краљ не може на f7 ни на g7, јер их чува црни краљ са g8."
+     },
+     "piece": "f6"
+    },
+    {
+     "type": "ask",
+     "text": {
+      "en": "You want to attack the black king with your own king and go to f7. Is that allowed?",
+      "de": "Du willst den schwarzen König mit deinem eigenen König angreifen und nach f7 gehen. Ist das erlaubt?",
+      "hr": "Želiš crnog kralja napasti svojim kraljem i otići na f7. Je li to dopušteno?",
+      "sr": "Хоћеш својим краљем да нападнеш црног краља, па би на f7. Да ли је то дозвољено?"
+     },
+     "mark": "f7",
+     "answers": [
+      {
+       "words": {
+        "en": "No, never",
+        "de": "Nein, nie",
+        "hr": "Ne, nikad",
+        "sr": "Не, никад"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. f7 is next to the black king, so your king would step into check. That is true for both kings: they always keep a square between them.",
+        "de": "Richtig. f7 liegt neben dem schwarzen König, also würde dein König ins Schach gehen. Das gilt für beide Könige: Zwischen ihnen bleibt immer mindestens ein Feld.",
+        "hr": "Točno. Polje f7 je odmah do crnog kralja, pa bi tvoj kralj stao u šah. To vrijedi za oba kralja: između njih uvijek ostaje barem jedno polje.",
+        "sr": "Тачно. Поље f7 је одмах до црног краља, па би твој краљ сам ушао у шах. То важи за оба краља: између њих увек остаје бар једно поље."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, f7 is empty",
+        "de": "Ja, f7 ist leer",
+        "hr": "Da, f7 je prazno",
+        "sr": "Да, f7 је празно"
+       },
+       "text": {
+        "en": "Empty, but guarded: the black king on g8 stands right beside it. A king may never step onto a guarded square.",
+        "de": "Leer, aber bewacht: Der schwarze König auf g8 steht gleich daneben. Ein König darf nie auf ein bewachtes Feld gehen.",
+        "hr": "Prazno je, ali čuva ga crni kralj na g8, koji stoji odmah do njega. Kralj nikad ne smije na polje koje netko čuva.",
+        "sr": "Празно је, али чувано: црни краљ на g8 стоји одмах до њега. Краљ никад не сме на поље које противник чува."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, it gives check",
+        "de": "Ja, das gibt Schach",
+        "hr": "Da, to daje šah",
+        "sr": "Да, то је шах"
+       },
+       "text": {
+        "en": "A king can never give check. To attack the other king he would have to step into check himself.",
+        "de": "Ein König kann nie Schach geben. Um den anderen König anzugreifen, müsste er selbst ins Schach gehen.",
+        "hr": "Kralj nikad ne može dati šah. Da napadne drugog kralja, i sam bi morao stati u šah.",
+        "sr": "Краљ никад не може да даје шах. Да би напао другог краља, морао би и сам да уђе у шах."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "4r1k1/5ppp/8/8/8/8/3PNPPP/4K3 w - - 0 1",
+     "text": {
+      "en": "It is White's move, and there is no check yet. May the knight on e2 move away?",
+      "de": "Weiß ist am Zug, und noch steht niemand im Schach. Darf der Springer auf e2 wegziehen?",
+      "hr": "Na potezu je bijeli i još nema šaha. Smije li skakač otići s e2?",
+      "sr": "Бели је на потезу, а шаха још нема. Сме ли скакач са e2 да се помери?"
+     },
+     "mark": "e2",
+     "answers": [
+      {
+       "words": {
+        "en": "No",
+        "de": "Nein",
+        "hr": "Ne",
+        "sr": "Не"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. It stands between the rook and your king. If it leaves, your king is in check, and you may never do that to yourself.",
+        "de": "Richtig. Er steht zwischen dem Turm und deinem König. Zieht er weg, steht dein König im Schach, und das darfst du dir nie selbst antun.",
+        "hr": "Točno. Stoji između topa i tvog kralja. Ako ode, tvoj je kralj u šahu, a takav potez nikad ne smiješ odigrati.",
+        "sr": "Тачно. Он стоји између топа и твог краља. Ако оде, твој краљ је у шаху, а то себи никад не смеш да урадиш."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, knights can jump",
+        "de": "Ja, Springer können springen",
+        "hr": "Da, skakač preskače",
+        "sr": "Да, скакач прескаче"
+       },
+       "text": {
+        "en": "It can jump, but then the rook on e8 attacks your king. A move that leaves your own king in check is not allowed.",
+        "de": "Springen kann er, aber dann greift der Turm auf e8 deinen König an. Ein Zug, nach dem dein eigener König im Schach steht, ist nicht erlaubt.",
+        "hr": "Preskače, ali tada top na e8 napada tvog kralja. Potez nakon kojeg je tvoj vlastiti kralj u šahu nije dopušten.",
+        "sr": "Прескаче, али онда топ са e8 напада твог краља. Потез после ког је твој краљ у шаху није дозвољен."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, if it takes something",
+        "de": "Ja, wenn er etwas schlägt",
+        "hr": "Da, ako nešto uzima",
+        "sr": "Да, ако нешто узме"
+       },
+       "text": {
+        "en": "That does not help: when the knight leaves the e column, the rook on e8 attacks your king.",
+        "de": "Das hilft nicht: Wenn der Springer die e-Linie verlässt, greift der Turm auf e8 deinen König an.",
+        "hr": "To ne pomaže: kad skakač napusti e-liniju, top na e8 napada tvog kralja.",
+        "sr": "То не помаже: кад скакач оде са линије e, топ са e8 напада твог краља."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checkmate",
+   "title": {
+    "en": "Checkmate",
+    "de": "Schachmatt",
+    "hr": "Šah-mat",
+    "sr": "Мат"
+   },
+   "about": {
+    "en": "The end of the game",
+    "de": "Das Ende der Partie",
+    "hr": "Kraj partije",
+    "sr": "Крај партије"
+   },
+   "puzzles": "mate",
+   "steps": [
+    {
+     "type": "show",
+     "fen": "4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+     "text": {
+      "en": "Black is in check from the rook on e8. The king cannot get away: his own pawns stand in front of him, and the rook covers f8 and h8. Nobody can take it or step in between. That is checkmate.",
+      "de": "Der Turm auf e8 gibt Schwarz Schach. Der König kann nicht weg: Vor ihm stehen seine eigenen Bauern, und der Turm bewacht f8 und h8. Niemand kann den Turm schlagen oder sich dazwischenstellen. Das ist Schachmatt.",
+      "hr": "Crnom kralju šah daje top na e8. Kralj ne može pobjeći: pred njim stoje njegovi pješaci, a top čuva f8 i h8. Nitko ne može uzeti topa ni stati između. To je šah-mat.",
+      "sr": "Топ са e8 даје шах црном краљу. Краљ не може да побегне: испред њега су његови пешаци, а топ покрива f8 и h8. Нико не може да узме топа нити да стане између. То је шах-мат."
+     },
+     "arrows": [
+      "e8g8"
+     ],
+     "mark": "g8"
+    },
+    {
+     "type": "ask",
+     "fen": "4R1k1/5ppp/8/8/1b6/8/5PPP/6K1 b - - 0 1",
+     "text": {
+      "en": "Nearly the same position, but Black has a bishop on b4. Is it checkmate?",
+      "de": "Fast dieselbe Stellung, aber Schwarz hat einen Läufer auf b4. Ist das Schachmatt?",
+      "hr": "Gotovo ista pozicija, ali crni ima lovca na b4. Je li to šah-mat?",
+      "sr": "Скоро иста позиција, али црни има ловца на b4. Да ли је ово мат?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, only check",
+        "de": "Nein, nur Schach",
+        "hr": "Ne, samo šah",
+        "sr": "Не, само шах"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The bishop goes to f8 and stands between the rook and the king. As long as there is one answer, it is not checkmate.",
+        "de": "Richtig. Der Läufer geht nach f8 und steht zwischen Turm und König. Solange es eine Antwort gibt, ist es nicht matt.",
+        "hr": "Točno. Lovac ide na f8 i staje između topa i kralja. Dok postoji barem jedan odgovor, to nije šah-mat.",
+        "sr": "Тачно. Ловац иде на f8 и стаје између топа и краља. Док постоји бар један одговор, није мат."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, checkmate",
+        "de": "Ja, Schachmatt",
+        "hr": "Da, šah-mat",
+        "sr": "Да, мат"
+       },
+       "text": {
+        "en": "Look at the bishop on b4. Its diagonal leads to f8, right between the rook and the king.",
+        "de": "Schau auf den Läufer auf b4. Seine Diagonale führt nach f8, genau zwischen Turm und König.",
+        "hr": "Pogledaj lovca na b4. Njegova dijagonala vodi na f8, točno između topa i kralja.",
+        "sr": "Погледај ловца на b4. Његова дијагонала води на f8, баш између топа и краља."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+     "text": {
+      "en": "White to move. Give checkmate in one move.",
+      "de": "Weiß ist am Zug. Setze in einem Zug matt.",
+      "hr": "Na potezu je bijeli. Daj šah-mat u jednom potezu.",
+      "sr": "Бели је на потезу. Дај мат једним потезом."
+     },
+     "answer": [
+      "Re8#"
+     ],
+     "hint": {
+      "en": "The black king is shut in behind his own pawns. Which row is open?",
+      "de": "Der schwarze König ist hinter seinen eigenen Bauern eingesperrt. Welche Reihe ist offen?",
+      "hr": "Crni kralj zatvoren je iza svojih pješaka. Koji je red otvoren?",
+      "sr": "Црни краљ је затворен иза својих пешака. Који ред је отворен?"
+     },
+     "right": {
+      "en": "Check along the last row, and no way out. Mate is short for checkmate, and this one is called a back-rank mate: the back rank is the last row.",
+      "de": "Schach auf der letzten Reihe, und kein Ausweg. Statt Schachmatt sagt man oft nur Matt. Dieses hier heißt Grundreihenmatt: Die Grundreihe ist die letzte Reihe.",
+      "hr": "Šah po zadnjem redu, a izlaza nema. Šah-mat se kraće zove mat, a ovakav se zove mat na zadnjem redu.",
+      "sr": "Шах дуж последњег реда, и нема излаза. Мат је скраћено од шах-мат, а овај се зове мат на последњем реду."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "r4rk1/p4p1p/5P1Q/8/8/8/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "The queen alone rarely gives checkmate; she needs a helper. Here it is the pawn on f6. Find the mate.",
+      "de": "Die Dame allein setzt selten matt, sie braucht einen Helfer. Hier ist es der Bauer auf f6. Finde das Matt.",
+      "hr": "Dama sama rijetko daje mat, treba joj pomoćnik. Ovdje je to pješak na f6. Nađi mat.",
+      "sr": "Дама сама ретко даје мат, треба јој помоћник. Овде је то пешак на f6. Нађи мат."
+     },
+     "answer": [
+      "Qg7#"
+     ],
+     "hint": {
+      "en": "Put the queen right beside the king, where the pawn guards her.",
+      "de": "Stell die Dame direkt neben den König, dorthin, wo der Bauer sie deckt.",
+      "hr": "Stavi damu odmah do kralja, tamo gdje je pješak brani.",
+      "sr": "Стави даму одмах до краља, тамо где је чува пешак."
+     },
+     "right": {
+      "en": "The king cannot take the queen, because the pawn on f6 guards her, and she covers all his squares.",
+      "de": "Der König kann die Dame nicht schlagen, weil der Bauer auf f6 sie deckt, und sie bewacht alle seine Felder.",
+      "hr": "Kralj ne može uzeti damu jer je brani pješak na f6, a ona čuva sva njegova polja.",
+      "sr": "Краљ не може да узме даму, јер је чува пешак са f6, а она покрива сва његова поља."
+     },
+     "wrong": {
+      "Qxh7+": {
+       "en": "Nobody guards the queen on h7, so the king simply takes her. Go where the pawn helps.",
+       "de": "Auf h7 deckt niemand die Dame, also schlägt der König sie einfach. Geh dorthin, wo der Bauer hilft.",
+       "hr": "Na h7 damu nitko ne brani, pa je kralj jednostavno uzima. Idi tamo gdje pješak pomaže.",
+       "sr": "Даму на h7 нико не чува, па је краљ једноставно узима. Иди тамо где пешак помаже."
+      }
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "r4rk1/p4pQp/8/8/8/8/5PPP/6K1 b - - 0 1",
+     "text": {
+      "en": "Black is in check. Is this checkmate?",
+      "de": "Schwarz steht im Schach. Ist das Schachmatt?",
+      "hr": "Crni je u šahu. Je li to šah-mat?",
+      "sr": "Црни је у шаху. Да ли је ово мат?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, the king takes the queen",
+        "de": "Nein, der König schlägt die Dame",
+        "hr": "Ne, kralj uzima damu",
+        "sr": "Не, краљ узима даму"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. Nobody guards the queen on g7. A queen beside the king needs a helper.",
+        "de": "Richtig. Niemand deckt die Dame auf g7. Eine Dame neben dem König braucht einen Helfer.",
+        "hr": "Točno. Damu na g7 nitko ne brani. Kad dama stane uz kralja, treba joj pomoćnik.",
+        "sr": "Тачно. Даму на g7 нико не чува. Дами поред краља треба помоћник."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, checkmate",
+        "de": "Ja, Schachmatt",
+        "hr": "Da, šah-mat",
+        "sr": "Да, мат"
+       },
+       "text": {
+        "en": "Look for a white piece that guards g7. There is none, so the king may take the queen.",
+        "de": "Suche eine weiße Figur, die g7 deckt. Es gibt keine, also darf der König die Dame schlagen.",
+        "hr": "Potraži bijelu figuru koja brani g7. Nema je, pa kralj smije uzeti damu.",
+        "sr": "Потражи белу фигуру која чува g7. Нема је, па краљ сме да узме даму."
+       }
+      },
+      {
+       "words": {
+        "en": "No, the king goes to h8",
+        "de": "Nein, der König geht nach h8",
+        "hr": "Ne, kralj ide na h8",
+        "sr": "Не, краљ иде на h8"
+       },
+       "text": {
+        "en": "The queen covers h8. But there is something better: nobody guards her.",
+        "de": "Die Dame bewacht h8. Aber es gibt etwas Besseres: Niemand deckt sie.",
+        "hr": "Polje h8 čuva dama. Ali postoji nešto bolje: nju nitko ne brani.",
+        "sr": "Дама покрива h8. Али има нешто боље: њу нико не чува."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/1R6/8/8/8/8/5PPP/R5K1 w - - 0 1",
+     "text": {
+      "en": "Two rooks need no helper. One already closes row 7. What does the other do?",
+      "de": "Zwei Türme brauchen keinen Helfer. Einer versperrt schon Reihe 7. Was macht der andere?",
+      "hr": "Dva topa ne trebaju pomoćnika. Jedan već zatvara sedmi red. Što radi drugi?",
+      "sr": "Двама топовима не треба помоћник. Један већ затвара седми ред. Шта ради други?"
+     },
+     "answer": [
+      "Ra8#"
+     ],
+     "hint": {
+      "en": "The king stands on row 8. Attack him there.",
+      "de": "Der König steht auf Reihe 8. Greif ihn dort an.",
+      "hr": "Kralj stoji na osmom redu. Napadni ga ondje.",
+      "sr": "Краљ стоји на осмом реду. Нападни га тамо."
+     },
+     "right": {
+      "en": "One rook shuts row 7, the other gives check on row 8. The king has nowhere to go.",
+      "de": "Ein Turm versperrt Reihe 7, der andere gibt Schach auf Reihe 8. Der König kann nirgendwohin.",
+      "hr": "Jedan top zatvara sedmi red, drugi daje šah na osmom. Kralj nema kamo.",
+      "sr": "Један топ затвара седми ред, други даје шах на осмом. Краљ нема куда."
+     }
+    },
+    {
+     "type": "choose",
+     "fen": "6k1/5ppp/8/8/4R2q/8/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Your rook can take the queen. Or is there something better?",
+      "de": "Dein Turm kann die Dame schlagen. Oder gibt es etwas Besseres?",
+      "hr": "Tvoj top može uzeti damu. Ili postoji nešto bolje?",
+      "sr": "Твој топ може да узме даму. Или постоји нешто боље?"
+     },
+     "options": [
+      {
+       "move": "Re8#",
+       "good": true,
+       "text": {
+        "en": "Checkmate. The game is over, and nothing is worth more than that.",
+        "de": "Schachmatt. Die Partie ist zu Ende, und nichts ist mehr wert als das.",
+        "hr": "Šah-mat. Partija je gotova, a više od toga ne vrijedi ništa.",
+        "sr": "Мат. Партија је готова, а ништа не вреди више од тога."
+       }
+      },
+      {
+       "move": "Rxh4",
+       "text": {
+        "en": "You win a queen, but the game goes on. With the other move it would have been over at once.",
+        "de": "Du gewinnst eine Dame, aber die Partie geht weiter. Mit dem anderen Zug wäre sie sofort zu Ende gewesen.",
+        "hr": "Osvajaš damu, ali partija se nastavlja. Drugi bi je potez odmah završio.",
+        "sr": "Добијаш даму, али партија иде даље. Оним другим потезом одмах би се завршила."
+       },
+       "reply": [
+        "h6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stalemate",
+   "title": {
+    "en": "Stalemate",
+    "de": "Patt",
+    "hr": "Pat",
+    "sr": "Пат"
+   },
+   "about": {
+    "en": "No move, no check, no winner",
+    "de": "Kein Zug, kein Schach, kein Sieger",
+    "hr": "Nema poteza, nema šaha, nema pobjednika",
+    "sr": "Без потеза, без шаха, без победника"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+     "text": {
+      "en": "Black is to move. The king is not in check, but every square around him is guarded, and Black has no other piece. No move is possible. That is stalemate, and the game is a draw: nobody wins.",
+      "de": "Schwarz ist am Zug. Der König steht nicht im Schach, aber alle Felder um ihn herum sind bewacht, und Schwarz hat keine andere Figur. Kein Zug ist möglich. Das ist Patt, und die Partie endet remis: Niemand gewinnt.",
+      "hr": "Na potezu je crni. Kralj nije u šahu, ali sva su polja oko njega napadnuta, a crni nema drugih figura. Nijedan potez nije moguć. To je pat i partija završava remijem: nitko ne pobjeđuje.",
+      "sr": "Црни је на потезу. Краљ није у шаху, али свако поље око њега је чувано, а црни нема другу фигуру. Ниједан потез није могућ. То је пат, и партија је реми: нико не побеђује."
+     },
+     "mark": "h8"
+    },
+    {
+     "type": "ask",
+     "fen": "7k/p4Q2/6K1/8/8/8/8/8 b - - 0 1",
+     "text": {
+      "en": "The same position with a black pawn on a7. Black is to move. Is it stalemate?",
+      "de": "Dieselbe Stellung mit einem schwarzen Bauern auf a7. Schwarz ist am Zug. Ist das Patt?",
+      "hr": "Ista pozicija, ali s crnim pješakom na a7. Na potezu je crni. Je li to pat?",
+      "sr": "Иста позиција, али с црним пешаком на a7. Црни је на потезу. Да ли је пат?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, the pawn can move",
+        "de": "Nein, der Bauer kann ziehen",
+        "hr": "Ne, pješak se može pomaknuti",
+        "sr": "Не, пешак може да иде"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. It is only stalemate when no piece at all has a move. Here the pawn goes to a6 or a5.",
+        "de": "Richtig. Patt ist es nur, wenn gar keine Figur mehr ziehen kann. Hier geht der Bauer nach a6 oder a5.",
+        "hr": "Točno. Pat je samo kad nijedna figura nema potez. Ovdje pješak može na a6 ili a5.",
+        "sr": "Тачно. Пат је само кад ниједна фигура нема потез. Овде пешак може на a6 или a5."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "The king cannot move, but Black also has the pawn on a7, and that one can go forward.",
+        "de": "Der König kann nicht ziehen, aber Schwarz hat noch den Bauern auf a7, und der kann vorwärts.",
+        "hr": "Kralj se ne može pomaknuti, ali crni ima i pješaka na a7, a on može naprijed.",
+        "sr": "Краљ не може да се помери, али црни има и пешака на a7, а он може напред."
+       }
+      }
+     ]
+    },
+    {
+     "type": "choose",
+     "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+     "text": {
+      "en": "White is far ahead. One of these moves wins at once, the other throws the win away.",
+      "de": "Weiß steht haushoch besser. Einer dieser Züge gewinnt sofort, der andere wirft den Sieg weg.",
+      "hr": "Bijeli ima veliku prednost. Jedan od ovih poteza odmah pobjeđuje, a drugi ispušta pobjedu.",
+      "sr": "Бели је у великој предности. Један од ових потеза одмах побеђује, а други упропашћава победу."
+     },
+     "options": [
+      {
+       "move": "Qf8#",
+       "good": true,
+       "text": {
+        "en": "Check, and the king has no square: g7, g8 and h7 are all guarded. Checkmate.",
+        "de": "Schach, und der König hat kein Feld: g7, g8 und h7 sind alle bewacht. Schachmatt.",
+        "hr": "Šah, a kralj nema kamo: polja g7, g8 i h7 su pokrivena. Šah-mat.",
+        "sr": "Шах, а краљ нема поље: g7, g8 и h7 су чувана. Мат."
+       }
+      },
+      {
+       "move": "Qf7",
+       "text": {
+        "en": "No check, and the black king has no move: stalemate. A sure win has become a draw.",
+        "de": "Kein Schach, und der schwarze König hat keinen Zug: Patt. Aus einem sicheren Sieg ist ein Remis geworden.",
+        "hr": "Nema šaha, a crni kralj nema poteza: pat. Sigurna pobjeda postala je remi.",
+        "sr": "Нема шаха, а црни краљ нема потез: пат. Од сигурне победе постао је реми."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "k7/P7/1K6/8/8/8/8/8 b - - 0 1",
+     "text": {
+      "en": "Black is to move. What is this?",
+      "de": "Schwarz ist am Zug. Was ist das?",
+      "hr": "Na potezu je crni. Što je ovo?",
+      "sr": "Црни је на потезу. Шта је ово?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Only check",
+        "de": "Nur Schach",
+        "hr": "Samo šah",
+        "sr": "Само шах"
+       },
+       "text": {
+        "en": "Nobody attacks the king on a8. The pawn on a7 attacks only b8.",
+        "de": "Niemand greift den König auf a8 an. Der Bauer auf a7 greift nur b8 an.",
+        "hr": "Kralja na a8 nitko ne napada. Pješak na a7 napada samo b8.",
+        "sr": "Краља на a8 нико не напада. Пешак са a7 напада само b8."
+       }
+      },
+      {
+       "words": {
+        "en": "Checkmate",
+        "de": "Schachmatt",
+        "hr": "Šah-mat",
+        "sr": "Мат"
+       },
+       "text": {
+        "en": "For checkmate the king must be attacked, and nobody attacks a8.",
+        "de": "Beim Schachmatt muss der König angegriffen sein, und a8 greift niemand an.",
+        "hr": "Za šah-mat kralj mora biti napadnut, a a8 nitko ne napada.",
+        "sr": "За мат краљ мора да буде нападнут, а a8 нико не напада."
+       }
+      },
+      {
+       "words": {
+        "en": "Stalemate",
+        "de": "Patt",
+        "hr": "Pat",
+        "sr": "Пат"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. No check, but b8, b7 and a7 are all guarded, and Black has nothing else to move. A draw.",
+        "de": "Ja. Kein Schach, aber b8, b7 und a7 sind alle bewacht, und Schwarz kann sonst nichts ziehen. Remis.",
+        "hr": "Da. Nema šaha, ali polja b8, b7 i a7 su pokrivena, a crni nema čime drugim igrati. Remi.",
+        "sr": "Да. Шаха нема, али b8, b7 и a7 су чувана, а црни нема чиме другим да игра. Реми."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "k7/1Q6/1K6/8/8/8/8/8 b - - 0 1",
+     "text": {
+      "en": "And this? Black is to move.",
+      "de": "Und das hier? Schwarz ist am Zug.",
+      "hr": "A ovo? Na potezu je crni.",
+      "sr": "А ово? Црни је на потезу."
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Only check",
+        "de": "Nur Schach",
+        "hr": "Samo šah",
+        "sr": "Само шах"
+       },
+       "text": {
+        "en": "It is check, but look further: the king cannot take the queen, because the white king guards her, and she covers a7 and b8.",
+        "de": "Schach ist es, aber schau weiter: Der König kann die Dame nicht schlagen, weil der weiße König sie deckt, und sie bewacht a7 und b8.",
+        "hr": "Jest šah, ali pogledaj dalje: kralj ne može uzeti damu jer je brani bijeli kralj, a ona čuva a7 i b8.",
+        "sr": "Јесте шах, али погледај даље: краљ не може да узме даму, јер је чува бели краљ, а она покрива a7 и b8."
+       }
+      },
+      {
+       "words": {
+        "en": "Checkmate",
+        "de": "Schachmatt",
+        "hr": "Šah-mat",
+        "sr": "Мат"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. The queen gives check, her own king guards her, and she covers a7 and b8.",
+        "de": "Ja. Die Dame gibt Schach, ihr eigener König deckt sie, und sie bewacht a7 und b8.",
+        "hr": "Da. Dama daje šah, brani je njezin kralj, a ona čuva a7 i b8.",
+        "sr": "Да. Дама даје шах, њен краљ је чува, а она покрива a7 и b8."
+       }
+      },
+      {
+       "words": {
+        "en": "Stalemate",
+        "de": "Patt",
+        "hr": "Pat",
+        "sr": "Пат"
+       },
+       "text": {
+        "en": "In a stalemate the king is not attacked. Here the queen attacks him.",
+        "de": "Beim Patt ist der König nicht angegriffen. Hier greift ihn die Dame an.",
+        "hr": "Kod pata kralj nije napadnut. Ovdje ga napada dama.",
+        "sr": "У пату краљ није нападнут. Овде га напада дама."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "k7/8/1K6/8/8/8/8/R7 b - - 0 1",
+     "text": {
+      "en": "One more. Black is to move.",
+      "de": "Noch eins. Schwarz ist am Zug.",
+      "hr": "Još jedna. Na potezu je crni.",
+      "sr": "Још једна. Црни је на потезу."
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "Only check",
+        "de": "Nur Schach",
+        "hr": "Samo šah",
+        "sr": "Само шах"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. The rook attacks the king, but b8 is free. He goes there.",
+        "de": "Ja. Der Turm greift den König an, aber b8 ist frei. Dorthin geht er.",
+        "hr": "Da. Top napada kralja, ali b8 je slobodno. Kralj ide onamo.",
+        "sr": "Да. Топ напада краља, али b8 је слободно. Краљ иде тамо."
+       }
+      },
+      {
+       "words": {
+        "en": "Checkmate",
+        "de": "Schachmatt",
+        "hr": "Šah-mat",
+        "sr": "Мат"
+       },
+       "text": {
+        "en": "The king still has a square: b8 is not guarded by anyone.",
+        "de": "Der König hat noch ein Feld: b8 wird von niemandem bewacht.",
+        "hr": "Kralj još ima kamo: b8 nitko ne čuva.",
+        "sr": "Краљ још има једно поље: b8 нико не чува."
+       }
+      },
+      {
+       "words": {
+        "en": "Stalemate",
+        "de": "Patt",
+        "hr": "Pat",
+        "sr": "Пат"
+       },
+       "text": {
+        "en": "The king is attacked by the rook on a1, so it cannot be stalemate.",
+        "de": "Der Turm auf a1 greift den König an, also kann es kein Patt sein.",
+        "hr": "Kralja napada top na a1, pa to ne može biti pat.",
+        "sr": "Краља напада топ са a1, па ово не може бити пат."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "8/8/8/1Q6/8/8/2K5/k7 w - - 0 1",
+     "text": {
+      "en": "Give checkmate, but be careful: when the enemy has only his king left, every move of yours must leave him a square to go to, unless it is checkmate.",
+      "de": "Setze matt, aber sei vorsichtig: Wenn der Gegner nur noch den König hat, musst du ihm bei jedem Zug ein Feld lassen, außer es ist Schachmatt.",
+      "hr": "Daj šah-mat, ali pazi: kad protivniku ostane samo kralj, svaki tvoj potez mora mu ostaviti polje na koje može, osim ako je mat.",
+      "sr": "Дај мат, али пажљиво: кад противнику остане само краљ, сваки твој потез мора да му остави неко поље, осим ако је мат."
+     },
+     "answer": [
+      "Qa5#"
+     ],
+     "hint": {
+      "en": "It must be a check. Your king already guards b1 and b2, so only a2 is left to cover.",
+      "de": "Es muss ein Schach sein. Dein König bewacht schon b1 und b2, also fehlt nur noch a2.",
+      "hr": "Mora biti šah. Tvoj kralj već čuva b1 i b2, pa treba pokriti još samo a2.",
+      "sr": "Мора да буде шах. Твој краљ већ чува b1 и b2, па остаје да се покрије само a2."
+     },
+     "right": {
+      "en": "The king on a1 is attacked and has no square. With a check you never give stalemate.",
+      "de": "Der König auf a1 ist angegriffen und hat kein Feld. Wer Schach gibt, setzt nie patt.",
+      "hr": "Kralj na a1 je napadnut i nema kamo. Kad daješ šah, to nikad nije pat.",
+      "sr": "Краљ на a1 је нападнут и нема поље. Кад дајеш шах, никад није пат."
+     },
+     "wrong": {
+      "Qb3": {
+       "en": "No check, and the black king has no square left: stalemate, a draw.",
+       "de": "Kein Schach, und der schwarze König hat kein Feld mehr: Patt, also remis.",
+       "hr": "Nema šaha, a crni kralj više nema kamo: pat, remi.",
+       "sr": "Нема шаха, а црни краљ више нема ниједно поље: пат, дакле реми."
+      }
+     }
+    },
+    {
+     "type": "find",
+     "fen": "7k/7p/8/4p3/8/1q6/4r3/K5Q1 w - - 0 1",
+     "text": {
+      "en": "Stalemate can also save you. Black is far ahead, and your king on a1 has no safe square. How do you get a draw?",
+      "de": "Patt kann dich auch retten. Schwarz steht haushoch besser, und dein König auf a1 hat kein sicheres Feld. Wie erreichst du ein Remis?",
+      "hr": "Pat te može i spasiti. Crni ima veliku prednost, a tvoj kralj na a1 nema sigurnog polja. Kako ćeš doći do remija?",
+      "sr": "Пат може и да те спасе. Црни је у великој предности, а твој краљ на a1 нема сигурно поље. Како до ремија?"
+     },
+     "answer": [
+      "Qg7+"
+     ],
+     "hint": {
+      "en": "If your queen were gone, you would have no move at all.",
+      "de": "Wäre deine Dame weg, hättest du gar keinen Zug mehr.",
+      "hr": "Zamisli da tvoje dame nema. Tada ti ne ostaje nijedan potez.",
+      "sr": "Без даме немаш више ниједан потез."
+     },
+     "right": {
+      "en": "Black's king must take the queen; there is nothing else. Then you have no move and are not in check: stalemate.",
+      "de": "Der schwarze König muss die Dame schlagen, etwas anderes gibt es nicht. Dann hast du keinen Zug und stehst nicht im Schach: Patt.",
+      "hr": "Crni kralj mora uzeti damu, drugog poteza nema. Tada ti nemaš potez, a tvoj kralj nije u šahu: pat.",
+      "sr": "Црни краљ мора да узме даму, ништа друго нема. Тада немаш ниједан потез, а ниси у шаху: пат."
+     },
+     "wrong": {
+      "Qg8+": {
+       "en": "Here the black queen can take yours. She then no longer guards b1, your king can go there, and it is no stalemate.",
+       "de": "Hier kann die schwarze Dame deine schlagen. Dann bewacht sie b1 nicht mehr, dein König kann dorthin, und es ist kein Patt.",
+       "hr": "Ovdje crna dama može uzeti tvoju. Tada više ne čuva b1, tvoj kralj može onamo i nije pat.",
+       "sr": "Овде црна дама може да узме твоју. Тада више не чува b1, твој краљ може тамо, и није пат."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "castling",
+   "title": {
+    "en": "Castling",
+    "de": "Die Rochade",
+    "hr": "Rokada",
+    "sr": "Рокада"
+   },
+   "about": {
+    "en": "The king goes into safety",
+    "de": "Der König geht in Sicherheit",
+    "hr": "Kralj ide na sigurno",
+    "sr": "Краљ иде на сигурно"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+     "text": {
+      "en": "Once in a game each side may move two pieces at once: the king and a rook. That is castling. It brings the king to a safe place and the rook into play. Watch how it goes.",
+      "de": "Einmal in der Partie darf jede Seite zwei Figuren auf einmal ziehen: den König und einen Turm. Das ist die Rochade. Sie bringt den König in Sicherheit und den Turm ins Spiel. Schau, wie es geht.",
+      "hr": "Jednom u partiji svaka strana smije pomaknuti dvije figure odjednom: kralja i topa. To je rokada. Kralj dolazi na sigurno, a top ulazi u igru. Pogledaj kako to ide.",
+      "sr": "Једном у партији свака страна сме да помери две фигуре одједном: краља и топа. То је рокада. Краља води на сигурно место, а топа у игру. Погледај како то иде."
+     }
+    },
+    {
+     "type": "play",
+     "text": {
+      "en": "The king goes two squares towards the rook, and the rook jumps to his other side. This is short castling, written {O-O}. On the board you simply move the king two squares.",
+      "de": "Der König geht zwei Felder auf den Turm zu, und der Turm springt auf seine andere Seite. Das ist die kurze Rochade, geschrieben {O-O}. Auf dem Brett ziehst du einfach den König zwei Felder weit.",
+      "hr": "Kralj ide dva polja prema topu, a top ga preskoči i stane s druge strane. To je mala rokada i piše se {O-O}. Na ploči samo pomakni kralja za dva polja.",
+      "sr": "Краљ иде два поља ка топу, а топ прескаче на његову другу страну. То је мала рокада, пише се {O-O}. На табли само помериш краља за два поља."
+     },
+     "moves": [
+      "O-O"
+     ]
+    },
+    {
+     "type": "play",
+     "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+     "text": {
+      "en": "On the other side it is long castling, written {O-O-O}. The king again goes two squares, to c1, and the rook comes to d1.",
+      "de": "Auf der anderen Seite ist es die lange Rochade, geschrieben {O-O-O}. Der König geht wieder zwei Felder, nach c1, und der Turm kommt nach d1.",
+      "hr": "Na drugoj je strani velika rokada i piše se {O-O-O}. Kralj opet ide dva polja, na c1, a top dolazi na d1.",
+      "sr": "На другој страни је велика рокада, пише се {O-O-O}. Краљ опет иде два поља, на c1, а топ долази на d1."
+     },
+     "moves": [
+      "O-O-O"
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 1",
+     "text": {
+      "en": "The first rule: the squares between king and rook must be empty, and neither of the two may have moved before. May White castle short here?",
+      "de": "Die erste Regel: Die Felder zwischen König und Turm müssen leer sein, und keiner der beiden darf vorher gezogen haben. Darf Weiß hier kurz rochieren?",
+      "hr": "Prvo pravilo: polja između kralja i topa moraju biti prazna, a ni kralj ni top nisu se smjeli micati. Smije li bijeli ovdje napraviti malu rokadu?",
+      "sr": "Прво правило: поља између краља и топа морају бити празна, а ниједан од њих се раније није смео померати. Сме ли бели овде да изведе малу рокаду?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, the knight is in the way",
+        "de": "Nein, der Springer steht im Weg",
+        "hr": "Ne, skakač je na putu",
+        "sr": "Не, скакач је на путу"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The knight on g1 stands between the king and the rook. Move it out first, then castle.",
+        "de": "Richtig. Der Springer auf g1 steht zwischen König und Turm. Zieh ihn erst heraus und rochiere dann.",
+        "hr": "Točno. Skakač na g1 stoji između kralja i topa. Prvo izvedi njega, pa rokiraj.",
+        "sr": "Тачно. Скакач на g1 стоји између краља и топа. Прво изведи њега, па рокирај."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "The knight still stands on g1, between king and rook. The squares between them must be empty.",
+        "de": "Der Springer steht noch auf g1, zwischen König und Turm. Die Felder dazwischen müssen leer sein.",
+        "hr": "Skakač još stoji na g1, između kralja i topa. Polja između njih moraju biti prazna.",
+        "sr": "Скакач још стоји на g1, између краља и топа. Поља између њих морају бити празна."
+       }
+      },
+      {
+       "words": {
+        "en": "No, White has moved a pawn",
+        "de": "Nein, Weiß hat einen Bauern gezogen",
+        "hr": "Ne, bijeli je već igrao pješakom",
+        "sr": "Не, бели је померао пешака"
+       },
+       "text": {
+        "en": "Pawn moves do not matter. Only the king and the rook you castle with must not have moved.",
+        "de": "Bauernzüge spielen keine Rolle. Nur der König und der Turm, mit dem du rochierst, dürfen noch nicht gezogen haben.",
+        "hr": "Potezi pješacima nisu važni. Samo se kralj i top kojim rokiraš nisu smjeli micati.",
+        "sr": "Потези пешака нису важни. Само краљ и топ с којим рокираш нису смели раније да се померају."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/5ppp/8/8/8/8/3PPPPP/4K2R w - - 0 1",
+     "text": {
+      "en": "The king went to e2 and later came back to e1. The rook has never moved. May White castle?",
+      "de": "Der König ging nach e2 und kam später nach e1 zurück. Der Turm hat nie gezogen. Darf Weiß rochieren?",
+      "hr": "Kralj je otišao na e2 i poslije se vratio na e1. Top se još nije micao. Smije li bijeli rokirati?",
+      "sr": "Краљ је ишао на e2 и касније се вратио на e1. Топ се није померао. Сме ли бели да рокира?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No",
+        "de": "Nein",
+        "hr": "Ne",
+        "sr": "Не"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. Once the king has moved, castling is gone for the rest of the game, even if he comes back.",
+        "de": "Richtig. Hat der König einmal gezogen, ist die Rochade für den Rest der Partie vorbei, auch wenn er zurückkommt.",
+        "hr": "Točno. Čim se kralj jednom pomakne, rokade više nema do kraja partije, čak ni ako se vrati.",
+        "sr": "Тачно. Кад се краљ једном помери, рокаде нема до краја партије, чак и ако се врати."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, he is back on e1",
+        "de": "Ja, er steht wieder auf e1",
+        "hr": "Da, kralj je opet na e1",
+        "sr": "Да, краљ је опет на e1"
+       },
+       "text": {
+        "en": "Coming back does not help. The king has moved once, and with that the right to castle is lost.",
+        "de": "Zurückkommen hilft nicht. Der König hat einmal gezogen, und damit ist das Recht auf die Rochade verloren.",
+        "hr": "Povratak ne pomaže. Kralj se jednom pomaknuo i time je pravo na rokadu izgubljeno.",
+        "sr": "Повратак не помаже. Краљ се једном померио, и тиме је право на рокаду изгубљено."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, the rook has not moved",
+        "de": "Ja, der Turm hat nicht gezogen",
+        "hr": "Da, top se nije micao",
+        "sr": "Да, топ се није померао"
+       },
+       "text": {
+        "en": "Both must be unmoved, the king and the rook. The king has already moved.",
+        "de": "Beide dürfen nicht gezogen haben, König und Turm. Der König hat schon gezogen.",
+        "hr": "Ni kralj ni top nisu se smjeli micati. A kralj se već micao.",
+        "sr": "Важи за обојицу: ни краљ ни топ нису смели раније да се померају. Краљ се већ померао."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "4r1k1/5ppp/8/8/8/3B4/3P1PPP/4K2R w K - 0 1",
+     "text": {
+      "en": "The second rule is about check. The rook on e8 attacks your king. May you castle now?",
+      "de": "Bei der zweiten Regel geht es um Schach. Der Turm auf e8 greift deinen König an. Darfst du jetzt rochieren?",
+      "hr": "Drugo pravilo govori o šahu. Top na e8 napada tvog kralja. Smiješ li sada rokirati?",
+      "sr": "Друго правило је о шаху. Топ са e8 напада твог краља. Смеш ли сада да рокираш?"
+     },
+     "arrows": [
+      "e8e1?"
+     ],
+     "answers": [
+      {
+       "words": {
+        "en": "No, not out of check",
+        "de": "Nein, nicht im Schach",
+        "hr": "Ne, iz šaha se ne rokira",
+        "sr": "Не, под шахом нема рокаде"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. You need another answer to the check. If the bishop steps in between with {Be2}, your king has not moved, and you may still castle later.",
+        "de": "Richtig. Du brauchst eine andere Antwort auf das Schach. Stellt sich der Läufer mit {Be2} dazwischen, hat dein König nicht gezogen, und du darfst später noch rochieren.",
+        "hr": "Točno. Na šah moraš odgovoriti drukčije. Ako lovac stane između, {Be2}, tvoj se kralj nije micao i poslije još smiješ rokirati.",
+        "sr": "Тачно. Треба ти други одговор на шах. Ако ловац стане између потезом {Be2}, твој краљ се није померио, па касније још смеш да рокираш."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, that saves the king",
+        "de": "Ja, das rettet den König",
+        "hr": "Da, to spašava kralja",
+        "sr": "Да, то спасава краља"
+       },
+       "text": {
+        "en": "It would be handy, but it is forbidden: nobody may castle while in check.",
+        "de": "Das wäre praktisch, aber es ist verboten: Im Schach darf niemand rochieren.",
+        "hr": "Bilo bi zgodno, ali je zabranjeno: iz šaha nitko ne smije rokirati.",
+        "sr": "Било би згодно, али је забрањено: нико не сме да рокира док је у шаху."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "5rk1/6pp/8/8/8/8/3PP1PP/4K2R w K - 0 1",
+     "text": {
+      "en": "There is no check now, but the rook on f8 looks down to f1, the square the king has to cross. May White castle?",
+      "de": "Jetzt steht niemand im Schach, aber der Turm auf f8 blickt hinunter nach f1, auf das Feld, über das der König muss. Darf Weiß rochieren?",
+      "hr": "Sada nema šaha, ali top na f8 gleda na f1, polje preko kojeg kralj mora prijeći. Smije li bijeli rokirati?",
+      "sr": "Сада нема шаха, али топ са f8 гледа доле на f1, поље преко ког краљ мора да пређе. Сме ли бели да рокира?"
+     },
+     "arrows": [
+      "f8f1?"
+     ],
+     "mark": "f1",
+     "answers": [
+      {
+       "words": {
+        "en": "No",
+        "de": "Nein",
+        "hr": "Ne",
+        "sr": "Не"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The king may not pass over a guarded square, and he may not land on one either.",
+        "de": "Richtig. Der König darf nicht über ein bewachtes Feld gehen, und er darf auch auf keinem landen.",
+        "hr": "Točno. Kralj ne smije prijeći preko polja koje netko čuva, a ni stati na takvo polje.",
+        "sr": "Тачно. Краљ не сме да пређе преко чуваног поља, а не сме ни да стане на њега."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, he does not stop on f1",
+        "de": "Ja, er bleibt nicht auf f1 stehen",
+        "hr": "Da, na f1 se ne zaustavlja",
+        "sr": "Да, краљ не стаје на f1"
+       },
+       "text": {
+        "en": "That does not matter. If an enemy guards the square he crosses, castling is not allowed.",
+        "de": "Das spielt keine Rolle. Wenn ein Gegner das Feld bewacht, über das er geht, ist die Rochade nicht erlaubt.",
+        "hr": "To nije važno. Ako protivnik čuva polje preko kojeg kralj prelazi, rokada nije dopuštena.",
+        "sr": "То није важно. Ако противник чува поље преко ког краљ прелази, рокада није дозвољена."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "6k1/1b3ppp/8/8/8/8/3PPP1P/4K2R w K - 0 1",
+     "text": {
+      "en": "Here the bishop on b7 attacks the rook on h1. The king is not attacked, and f1 and g1 are not guarded. May White castle?",
+      "de": "Hier greift der Läufer auf b7 den Turm auf h1 an. Der König ist nicht angegriffen, und f1 und g1 sind nicht bewacht. Darf Weiß rochieren?",
+      "hr": "Ovdje lovac na b7 napada topa na h1. Kralj nije napadnut, a f1 i g1 nitko ne čuva. Smije li bijeli rokirati?",
+      "sr": "Овде ловац са b7 напада топа на h1. Краљ није нападнут, а f1 и g1 нико не чува. Сме ли бели да рокира?"
+     },
+     "arrows": [
+      "b7h1?"
+     ],
+     "answers": [
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. Only the king must not be attacked on his way. The rook may be, and castling even brings it out of danger.",
+        "de": "Richtig. Nur der König darf auf seinem Weg nicht angegriffen sein. Beim Turm macht es nichts, und die Rochade bringt ihn sogar aus der Gefahr.",
+        "hr": "Točno. Samo kralj ne smije biti napadnut na svom putu. Top smije, a rokada ga još i sklanja iz opasnosti.",
+        "sr": "Тачно. Само краљ не сме бити нападнут на свом путу. Топ сме, а рокада га чак склања из опасности."
+       }
+      },
+      {
+       "words": {
+        "en": "No, the rook is attacked",
+        "de": "Nein, der Turm ist angegriffen",
+        "hr": "Ne, top je napadnut",
+        "sr": "Не, топ је нападнут"
+       },
+       "text": {
+        "en": "The rule is only about the king: his square, the one he crosses and the one he lands on. All three are safe.",
+        "de": "Die Regel gilt nur für den König: für sein Feld, für das, über das er geht, und für das, auf dem er landet. Alle drei sind sicher.",
+        "hr": "Pravilo govori samo o kralju: o polju na kojem stoji, polju preko kojeg prelazi i polju na koje staje. Sva su tri sigurna.",
+        "sr": "Правило важи само за краља: за поље на ком стоји, поље преко ког прелази и поље на које стаје. Сва три су сигурна."
+       }
+      }
+     ]
+    },
+    {
+     "type": "choose",
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1",
+     "text": {
+      "en": "A normal start of a game. Everything is ready on the king's side. What do you do?",
+      "de": "Ein ganz normaler Partieanfang. Auf der Seite des Königs ist alles bereit. Was machst du?",
+      "hr": "Uobičajen početak partije. Na kraljevoj je strani sve spremno. Što igraš?",
+      "sr": "Обичан почетак партије. На краљевој страни је све спремно. Шта играш?"
+     },
+     "options": [
+      {
+       "move": "O-O",
+       "good": true,
+       "text": {
+        "en": "The king stands safely behind his pawns, and the rook comes nearer to the middle. Castle early in most games.",
+        "de": "Der König steht sicher hinter seinen Bauern, und der Turm kommt näher zur Mitte. Rochiere in den meisten Partien früh.",
+        "hr": "Kralj je siguran iza svojih pješaka, a top dolazi bliže sredini. U većini partija rokiraj rano.",
+        "sr": "Краљ је сигуран иза својих пешака, а топ долази ближе средини. У већини партија рокирај рано."
+       }
+      },
+      {
+       "move": "Ke2",
+       "text": {
+        "en": "Now the king stands in the open, blocks his own queen, and may never castle again.",
+        "de": "Jetzt steht der König im Freien, versperrt der eigenen Dame den Weg und darf nie mehr rochieren.",
+        "hr": "Sad kralj stoji na otvorenom, smeta vlastitoj dami i više nikad ne smije rokirati.",
+        "sr": "Сада краљ стоји на отвореном, затвара пут својој дами и никад више не може да рокира."
+       },
+       "reply": [
+        "O-O"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "8/3k1ppp/8/8/8/8/1r3PPP/R3K3 w Q - 0 1",
+     "text": {
+      "en": "Castling can even be an attack. Your king and your rook move together. Find the move that wins the black rook.",
+      "de": "Die Rochade kann sogar ein Angriff sein. König und Turm ziehen zusammen. Finde den Zug, der den schwarzen Turm gewinnt.",
+      "hr": "Rokada može biti čak i napad. Kralj i top kreću se zajedno. Nađi potez koji osvaja crnog topa.",
+      "sr": "Рокада може бити и напад. Краљ и топ се крећу заједно. Нађи потез који осваја црног топа."
+     },
+     "answer": [
+      "O-O-O+",
+      "Kc6",
+      "Kxb2"
+     ],
+     "hint": {
+      "en": "Which square does the king reach, and which piece stands beside it?",
+      "de": "Auf welches Feld kommt der König, und welche Figur steht daneben?",
+      "hr": "Na koje polje dolazi kralj i koja figura stoji do njega?",
+      "sr": "На које поље долази краљ, и која фигура стоји одмах до тог поља?"
+     },
+     "right": {
+      "en": "The rook gave check, the king attacked the rook on b2. Black could only answer one of the two.",
+      "de": "Der Turm gab Schach, der König griff den Turm auf b2 an. Schwarz konnte nur auf eins von beiden antworten.",
+      "hr": "Top je dao šah, a kralj je napao topa na b2. Crni je mogao odgovoriti samo na jedno od toga.",
+      "sr": "Топ је дао шах, а краљ је напао топа на b2. Црни није могао да одговори на обоје."
+     }
+    }
+   ]
+  },
+  {
+   "id": "promotion",
+   "title": {
+    "en": "Promotion",
+    "de": "Umwandlung",
+    "hr": "Promocija",
+    "sr": "Промоција"
+   },
+   "about": {
+    "en": "A pawn becomes a queen",
+    "de": "Ein Bauer wird zur Dame",
+    "hr": "Pješak postaje dama",
+    "sr": "Пешак постаје дама"
+   },
+   "steps": [
+    {
+     "type": "play",
+     "fen": "8/4P1k1/8/8/8/8/6K1/8 w - - 0 1",
+     "text": {
+      "en": "A pawn that reaches the last row must change at once into another piece. That is promotion. The new piece stands on the same square, and here it is a queen: {e8=Q}.",
+      "de": "Ein Bauer, der die letzte Reihe erreicht, muss sich sofort in eine andere Figur verwandeln. Das ist die Umwandlung. Die neue Figur steht auf demselben Feld, und hier ist es eine Dame: {e8=Q}.",
+      "hr": "Pješak koji stigne do zadnjeg reda mora se odmah pretvoriti u drugu figuru. To je promocija. Nova figura stoji na istom polju, a ovdje je to dama: {e8=Q}.",
+      "sr": "Пешак који стигне до последњег реда мора одмах да се претвори у другу фигуру. То је промоција. Нова фигура стоји на истом пољу, а овде је то дама: {e8=Q}."
+     },
+     "moves": [
+      "e8=Q"
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "8/4P1k1/8/8/8/8/6K1/8 w - - 0 1",
+     "text": {
+      "en": "What may a pawn turn into?",
+      "de": "In welche Figuren darf sich ein Bauer verwandeln?",
+      "hr": "U što se pješak smije pretvoriti?",
+      "sr": "У шта пешак сме да се претвори?"
+     },
+     "mark": "e8",
+     "answers": [
+      {
+       "words": {
+        "en": "Queen, rook, bishop or knight",
+        "de": "Dame, Turm, Läufer oder Springer",
+        "hr": "U damu, topa, lovca ili skakača",
+        "sr": "У даму, топа, ловца или скакача"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes, whichever you like. The queen is the strongest, so she is nearly always the choice.",
+        "de": "Ja, ganz wie du willst. Die Dame ist am stärksten, darum nimmt man fast immer sie.",
+        "hr": "Da, u što god želiš. Dama je najjača, pa se gotovo uvijek bira ona.",
+        "sr": "Да, у шта год хоћеш. Дама је најјача, па се скоро увек бира она."
+       }
+      },
+      {
+       "words": {
+        "en": "Only a queen",
+        "de": "Nur in eine Dame",
+        "hr": "Samo u damu",
+        "sr": "Само у даму"
+       },
+       "text": {
+        "en": "Nearly always it is a queen, but you may also choose a rook, a bishop or a knight. You will see why.",
+        "de": "Fast immer wird es eine Dame, aber du darfst auch einen Turm, einen Läufer oder einen Springer wählen. Du wirst sehen, warum.",
+        "hr": "Gotovo uvijek je to dama, ali smiješ odabrati i topa, lovca ili skakača. Vidjet ćeš i zašto.",
+        "sr": "Скоро увек је то дама, али можеш да изабереш и топа, ловца или скакача. Видећеш зашто."
+       }
+      },
+      {
+       "words": {
+        "en": "Any piece, even a king",
+        "de": "In jede Figur, sogar in einen König",
+        "hr": "U bilo što, čak i u kralja",
+        "sr": "У било шта, чак и у краља"
+       },
+       "text": {
+        "en": "Not a king: each side has exactly one. And it may not stay a pawn.",
+        "de": "Nicht in einen König: Jede Seite hat genau einen. Und ein Bauer darf er auch nicht bleiben.",
+        "hr": "U kralja ne: svaka strana ima točno jednog. A ne smije ni ostati pješak.",
+        "sr": "У краља не: свака страна има тачно једног. А не сме ни да остане пешак."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "8/P5k1/8/8/8/3Q4/6K1/8 w - - 0 1",
+     "text": {
+      "en": "White still has the queen on d3. May the pawn on a7 become a second one?",
+      "de": "Weiß hat noch die Dame auf d3. Darf der Bauer auf a7 zu einer zweiten werden?",
+      "hr": "Bijeli još ima damu na d3. Smije li pješak na a7 postati druga dama?",
+      "sr": "Бели још има даму на d3. Сме ли пешак са a7 да постане друга дама?"
+     },
+     "mark": "a8",
+     "answers": [
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "good": true,
+       "text": {
+        "en": "Yes. It does not matter what is still on the board. You could even have several queens.",
+        "de": "Ja. Es ist egal, was noch auf dem Brett steht. Du könntest sogar mehrere Damen haben.",
+        "hr": "Da. Nije važno što je još na ploči. Možeš imati čak i više dama.",
+        "sr": "Да. Није важно шта је још на табли. Можеш да имаш и више дама."
+       }
+      },
+      {
+       "words": {
+        "en": "No, one queen is the limit",
+        "de": "Nein, mehr als eine Dame geht nicht",
+        "hr": "Ne, dama smije biti samo jedna",
+        "sr": "Не, дозвољена је само једна"
+       },
+       "text": {
+        "en": "There is no such limit. The new piece need not have been captured before.",
+        "de": "So eine Grenze gibt es nicht. Die neue Figur muss vorher nicht geschlagen worden sein.",
+        "hr": "Takvog ograničenja nema. Nije važno je li takva figura prije toga uzeta.",
+        "sr": "Такве границе нема. Фигура коју бираш не мора пре тога да буде узета."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "6k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Your pawn is one step from the end. Go there, and look what the new piece does to the black king.",
+      "de": "Dein Bauer ist einen Schritt vor dem Ziel. Geh hin und schau, was die neue Figur mit dem schwarzen König macht.",
+      "hr": "Tvoj je pješak na korak do cilja. Idi onamo i pogledaj što nova figura radi crnom kralju.",
+      "sr": "Твој пешак је на корак од краја. Иди тамо и погледај шта нова фигура ради црном краљу."
+     },
+     "answer": [
+      "b8=Q#|b8=R#"
+     ],
+     "hint": {
+      "en": "The king is shut in behind his pawns.",
+      "de": "Der König ist hinter seinen Bauern eingesperrt.",
+      "hr": "Kralj je zatvoren iza svojih pješaka.",
+      "sr": "Краљ је затворен иза својих пешака."
+     },
+     "right": {
+      "en": "Promotion and checkmate in one move. A queen and a rook both do it here, because both attack along the last row.",
+      "de": "Umwandlung und Schachmatt in einem Zug. Hier geht es mit Dame und Turm, weil beide auf der letzten Reihe angreifen.",
+      "hr": "Promocija i mat u jednom potezu. Ovdje to mogu i dama i top, jer oboje napadaju po zadnjem redu.",
+      "sr": "Промоција и мат једним потезом. Овде то могу и дама и топ, јер обе фигуре нападају дуж последњег реда."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "r1b3k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+     "text": {
+      "en": "Straight ahead the rook on a8 guards b8. But a pawn may also promote by capturing.",
+      "de": "Das Feld b8 vor ihm bewacht der Turm auf a8. Aber ein Bauer kann sich auch beim Schlagen verwandeln.",
+      "hr": "Ravno naprijed je b8, a njega čuva top na a8. Ali pješak se može promovirati i uzimanjem.",
+      "sr": "Поље b8, право испред, чува топ са a8. Али пешак може да се промовише и кад узима."
+     },
+     "answer": [
+      "bxa8=Q"
+     ],
+     "hint": {
+      "en": "It can capture to either side. Which piece is worth more?",
+      "de": "Er kann nach beiden Seiten schlagen. Welche Figur ist mehr wert?",
+      "hr": "Može uzeti na obje strane. Koja figura vrijedi više?",
+      "sr": "Може да узме на обе стране. Која фигура вреди више?"
+     },
+     "right": {
+      "en": "A rook taken and a new queen on the board. That is how dangerous a pawn on row 7 can be.",
+      "de": "Ein Turm geschlagen und eine neue Dame auf dem Brett. So gefährlich kann ein Bauer auf Reihe 7 sein.",
+      "hr": "Top je uzet, a na ploči je nova dama. Eto koliko opasan može biti pješak na sedmom redu.",
+      "sr": "Топ је узет, а на табли је нова дама. Толико опасан може бити пешак на седмом реду."
+     },
+     "wrong": {
+      "b8=Q": {
+       "en": "The rook on a8 takes the new queen at once.",
+       "de": "Der Turm auf a8 schlägt die neue Dame sofort.",
+       "hr": "Top na a8 odmah uzima novu damu.",
+       "sr": "Топ са a8 одмах узима нову даму."
+      },
+      "bxc8=Q+": {
+       "en": "The rook on a8 takes the new queen, and you have only won a bishop for your pawn.",
+       "de": "Der Turm auf a8 schlägt die neue Dame, und du hast für deinen Bauern nur einen Läufer gewonnen.",
+       "hr": "Top na a8 uzima novu damu, pa za svog pješaka dobivaš samo lovca.",
+       "sr": "Топ са a8 узима нову даму, па је за пешака добијен само ловац."
+      }
+     }
+    },
+    {
+     "type": "find",
+     "fen": "8/2k1P1q1/8/8/8/8/6PP/6K1 w - - 0 1",
+     "text": {
+      "en": "Black has a queen too. A new queen would not win her. What could the pawn become instead?",
+      "de": "Schwarz hat auch eine Dame. Eine neue Dame würde sie nicht gewinnen. Was könnte der Bauer stattdessen werden?",
+      "hr": "I crni ima damu. Nova dama ne bi je osvojila. Što bi pješak mogao postati umjesto toga?",
+      "sr": "И црни има даму. Нова дама не би освојила црну. Шта би пешак могао да постане уместо тога?"
+     },
+     "answer": [
+      "e8=N+",
+      "Kd7",
+      "Nxg7"
+     ],
+     "hint": {
+      "en": "One piece attacks in a way that no queen can.",
+      "de": "Eine Figur greift so an, wie es keine Dame kann.",
+      "hr": "Jedna figura napada onako kako nijedna dama ne može.",
+      "sr": "Једна фигура напада онако како ниједна дама не може."
+     },
+     "right": {
+      "en": "The new knight attacked the king and the queen at once. To take less than a queen is called under-promotion.",
+      "de": "Der neue Springer griff König und Dame auf einmal an. Wenn man weniger als eine Dame wählt, heißt das Unterverwandlung.",
+      "hr": "Novi skakač napao je kralja i damu odjednom. Kad odabereš figuru slabiju od dame, to se zove slaba promocija.",
+      "sr": "Нови скакач је одједном напао краља и даму. Кад уместо даме изабереш нешто слабије, то је промоција у слабију фигуру."
+     },
+     "wrong": {
+      "e8=Q": {
+       "en": "You have a queen, but Black keeps one as well. There is a piece that attacks c7 and g7 at once.",
+       "de": "Du hast eine Dame, aber Schwarz behält seine auch. Es gibt eine Figur, die c7 und g7 auf einmal angreift.",
+       "hr": "Sada imaš damu, ali i crni zadržava svoju. Postoji figura koja odjednom napada c7 i g7.",
+       "sr": "Добијаш даму, али и црни задржава своју. Постоји фигура која одједном напада c7 и g7."
+      }
+     }
+    },
+    {
+     "type": "find",
+     "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1",
+     "text": {
+      "en": "Careful, stalemate. If the pawn becomes a queen, Black has no move at all. Find something better.",
+      "de": "Vorsicht, Patt. Wird der Bauer zur Dame, hat Schwarz gar keinen Zug mehr. Finde etwas Besseres.",
+      "hr": "Pazi na pat. Ako pješak postane dama, crni više nema nijedan potez. Nađi nešto bolje.",
+      "sr": "Пажљиво, пат. Ако пешак постане дама, црни нема ниједан потез. Нађи нешто боље."
+     },
+     "answer": [
+      "f8=R",
+      "Kh6",
+      "Rh8#"
+     ],
+     "hint": {
+      "en": "You need a strong piece that leaves the king one square.",
+      "de": "Du brauchst eine starke Figur, die dem König ein Feld lässt.",
+      "hr": "Treba ti jaka figura koja kralju ostavlja jedno polje.",
+      "sr": "Треба ти јака фигура која краљу оставља једно поље."
+     },
+     "right": {
+      "en": "The rook left h6 free, so the game went on, and then came checkmate. A queen would have covered h6 too.",
+      "de": "Der Turm ließ h6 frei, also ging die Partie weiter, und dann kam das Matt. Eine Dame hätte auch h6 bewacht.",
+      "hr": "Top je ostavio h6 slobodno, pa se igralo dalje, a onda je došao mat. Dama bi pokrila i h6.",
+      "sr": "Топ је оставио h6 слободно, па је партија ишла даље, а онда је дошао мат. Дама би покрила и h6."
+     },
+     "wrong": {
+      "f8=Q": {
+       "en": "The queen covers g8, h8 and h6, your king the rest. No check and no move: stalemate.",
+       "de": "Die Dame bewacht g8, h8 und h6, dein König den Rest. Kein Schach und kein Zug: Patt.",
+       "hr": "Dama čuva g8, h8 i h6, a tvoj kralj ostala polja. Nema šaha i nema poteza: pat.",
+       "sr": "Дама покрива g8, h8 и h6, а твој краљ остала поља. Нема шаха и нема потеза: пат."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-passant",
+   "title": {
+    "en": "En passant",
+    "de": "En passant",
+    "hr": "En passant",
+    "sr": "Ан пасан"
+   },
+   "about": {
+    "en": "The strangest pawn move",
+    "de": "Der seltsamste Bauernzug",
+    "hr": "Najneobičniji potez pješaka",
+    "sr": "Најчуднији потез пешака"
+   },
+   "steps": [
+    {
+     "type": "play",
+     "fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+     "text": {
+      "en": "Watch the black pawn. It takes two steps from d7 to d5 and lands right beside your pawn. On its way it crossed d6, where your pawn could have taken it.",
+      "de": "Achte auf den schwarzen Bauern. Er geht zwei Felder von d7 nach d5 und landet direkt neben deinem Bauern. Unterwegs kam er über d6, wo dein Bauer ihn hätte schlagen können.",
+      "hr": "Prati crnog pješaka. Ide dva polja, s d7 na d5, i staje točno pokraj tvog pješaka. Na putu je prešao d6, gdje bi ga tvoj pješak mogao uzeti.",
+      "sr": "Погледај црног пешака. Иде два поља, са d7 на d5, и стаје одмах поред твог пешака. Успут је прешао преко d6, где би твој пешак могао да га узме."
+     },
+     "mark": "d6",
+     "moves": [
+      "d5"
+     ]
+    },
+    {
+     "type": "play",
+     "text": {
+      "en": "For this there is a special rule. White may take the pawn as if it had gone only one step: {exd6}. It is called en passant, French for in passing.",
+      "de": "Dafür gibt es eine besondere Regel. Weiß darf den Bauern schlagen, als wäre er nur ein Feld gegangen: {exd6}. Das heißt en passant, das ist Französisch für „im Vorbeigehen“.",
+      "hr": "Za to postoji posebno pravilo. Bijeli smije uzeti pješaka kao da je prešao samo jedno polje: {exd6}. To se zove en passant, što na francuskom znači „u prolazu”.",
+      "sr": "За то постоји посебно правило. Бели сме да узме пешака као да је прешао само једно поље: {exd6}. То се зове ан пасан, што на француском значи „у пролазу“."
+     },
+     "moves": [
+      "exd6"
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "3k4/8/8/3pP3/8/8/4K3/8 w - - 0 1",
+     "text": {
+      "en": "Suppose White had moved the king instead, and then Black too. May White take en passant now?",
+      "de": "Stell dir vor, Weiß hätte stattdessen den König gezogen und danach Schwarz auch. Darf Weiß jetzt noch en passant schlagen?",
+      "hr": "Zamisli da je bijeli umjesto toga pomaknuo kralja, a onda je odigrao i crni. Smije li bijeli sada uzeti en passant?",
+      "sr": "Рецимо да је бели уместо тога померио краља, а онда и црни. Сме ли бели сада да узме ан пасан?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, it is too late",
+        "de": "Nein, es ist zu spät",
+        "hr": "Ne, prekasno je",
+        "sr": "Не, касно је"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. It is allowed only at once, in the very next move. After that the chance is gone.",
+        "de": "Richtig. Erlaubt ist es nur sofort, im allernächsten Zug. Danach ist die Gelegenheit vorbei.",
+        "hr": "Točno. Dopušteno je samo odmah, u prvom sljedećem potezu. Nakon toga prilika je propuštena.",
+        "sr": "Тачно. То је дозвољено само одмах, већ следећим потезом. После тога прилика је прошла."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "Only the move right after the two steps counts. White did something else first, so it is too late.",
+        "de": "Es geht nur im Zug direkt nach dem Doppelschritt. Weiß hat vorher etwas anderes gezogen, also ist es zu spät.",
+        "hr": "To smiješ samo u potezu odmah nakon koraka za dva polja. Bijeli je prvo odigrao nešto drugo, pa je prekasno.",
+        "sr": "Важи само потез одмах после корака од два поља. Бели је прво играо нешто друго, па је касно."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "4k3/8/8/3pP3/8/8/4K3/8 w - - 0 1",
+     "text": {
+      "en": "Now the black pawn stood on d6 and has just gone one step to d5. May White take it en passant?",
+      "de": "Jetzt stand der schwarze Bauer auf d6 und ist gerade ein Feld nach d5 gegangen. Darf Weiß ihn en passant schlagen?",
+      "hr": "Ovdje je crni pješak stajao na d6 i upravo prešao jedno polje, na d5. Smije li ga bijeli uzeti en passant?",
+      "sr": "Овај црни пешак је стајао на d6 и управо је прешао једно поље, на d5. Сме ли бели да га узме ан пасан?"
+     },
+     "arrows": [
+      "d6d5"
+     ],
+     "answers": [
+      {
+       "words": {
+        "en": "No",
+        "de": "Nein",
+        "hr": "Ne",
+        "sr": "Не"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The rule is only for a pawn that has just taken two steps from its starting square.",
+        "de": "Richtig. Die Regel gilt nur für einen Bauern, der gerade zwei Felder von seinem Startfeld gegangen ist.",
+        "hr": "Točno. Pravilo vrijedi samo za pješaka koji je upravo prešao dva polja s početnog mjesta.",
+        "sr": "Тачно. Правило важи само за пешака који је управо прешао два поља са свог почетног поља."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "It came with one step. En passant is only for a pawn that has just taken two steps at once.",
+        "de": "Er kam mit einem Schritt. En passant geht nur bei einem Bauern, der gerade zwei Felder auf einmal gegangen ist.",
+        "hr": "Došao je korakom za jedno polje. En passant vrijedi samo za pješaka koji je upravo prešao dva polja odjednom.",
+        "sr": "Прешао је само једно поље. Ан пасан важи само за пешака који је управо прешао два поља одједном."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "4k3/8/8/3pP3/4N3/8/8/4K3 w - d6 0 1",
+     "text": {
+      "en": "Black has just played d7 to d5. The knight on e4 can also reach d6. If it goes there, does the pawn on d5 disappear?",
+      "de": "Schwarz hat gerade von d7 nach d5 gezogen. Auch der Springer auf e4 kann nach d6. Wenn er dorthin geht, verschwindet dann der Bauer auf d5?",
+      "hr": "Crni je upravo igrao pješakom s d7 na d5. I skakač s e4 može na d6. Ako ode onamo, nestaje li pješak s d5?",
+      "sr": "Црни је управо играо пешака са d7 на d5. И скакач са e4 може на d6. Ако оде тамо, да ли пешак на d5 нестаје?"
+     },
+     "mark": "d6",
+     "answers": [
+      {
+       "words": {
+        "en": "No, only a pawn can do that",
+        "de": "Nein, das kann nur ein Bauer",
+        "hr": "Ne, to može samo pješak",
+        "sr": "Не, то може само пешак"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. En passant is for pawns only. Any other piece just lands on d6 and takes nothing.",
+        "de": "Richtig. En passant gibt es nur unter Bauern. Jede andere Figur landet einfach auf d6 und schlägt nichts.",
+        "hr": "Točno. En passant je samo za pješake. Svaka druga figura samo stane na d6 i ništa ne uzima.",
+        "sr": "Тачно. Ан пасан је само за пешаке. Свака друга фигура само стане на d6 и ништа не узима."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes",
+        "de": "Ja",
+        "hr": "Da",
+        "sr": "Да"
+       },
+       "text": {
+        "en": "For a knight d6 is simply an empty square. Only a pawn can take in passing.",
+        "de": "Für einen Springer ist d6 einfach ein leeres Feld. Nur ein Bauer kann im Vorbeigehen schlagen.",
+        "hr": "Za skakača je d6 obično prazno polje. U prolazu može uzeti samo pješak.",
+        "sr": "За скакача је d6 обично празно поље. Само пешак може да узме у пролазу."
+       }
+      }
+     ]
+    },
+    {
+     "type": "find",
+     "fen": "8/3k4/8/6Pp/8/8/2K5/8 w - h6 0 1",
+     "text": {
+      "en": "Black has just played h7 to h5 and hopes to run past you. What do you do?",
+      "de": "Schwarz hat gerade von h7 nach h5 gezogen und hofft, an dir vorbeizulaufen. Was machst du?",
+      "hr": "Crni je upravo igrao pješakom s h7 na h5 i nada se da će ti pobjeći. Što igraš?",
+      "sr": "Црни је управо играо пешака са h7 на h5 и нада се да ће проћи поред тебе. Шта радиш?"
+     },
+     "answer": [
+      "gxh6",
+      "Ke7",
+      "h7"
+     ],
+     "hint": {
+      "en": "Take it in passing. Behind it your own way is free.",
+      "de": "Schlage ihn im Vorbeigehen. Dahinter ist dein eigener Weg frei.",
+      "hr": "Uzmi ga u prolazu. Iza njega je tvoj put slobodan.",
+      "sr": "Узми га у пролазу. Иза њега је твој пут слободан."
+     },
+     "right": {
+      "en": "The black pawn is gone, and yours is one step from the end. The king comes too late.",
+      "de": "Der schwarze Bauer ist weg, und deiner ist einen Schritt vor dem Ziel. Der König kommt zu spät.",
+      "hr": "Crnog pješaka više nema, a tvoj je na korak do cilja. Kralj stiže prekasno.",
+      "sr": "Црног пешака више нема, а твој је на корак од краја. Краљ стиже прекасно."
+     },
+     "wrong": {
+      "g6": {
+       "en": "The black king catches this pawn, and Black's own pawn runs on. Look at h5 again.",
+       "de": "Der schwarze König fängt diesen Bauern, und der schwarze Bauer läuft weiter. Schau noch einmal auf h5.",
+       "hr": "Crni kralj stiže ovog pješaka, a crni pješak trči dalje. Pogledaj još jednom h5.",
+       "sr": "Црни краљ хвата овог пешака, а црни пешак трчи даље. Погледај још једном h5."
+      }
+     }
+    },
+    {
+     "type": "find",
+     "fen": "r4rk1/ppq1bppp/2n5/3pP3/5B2/5N2/PPPQ1PPP/3RR1K1 w - d6 0 1",
+     "text": {
+      "en": "Black has just played d7 to d5. Take in passing and see what your pawn attacks.",
+      "de": "Schwarz hat gerade von d7 nach d5 gezogen. Schlage im Vorbeigehen und schau, was dein Bauer angreift.",
+      "hr": "Crni je upravo igrao pješakom s d7 na d5. Uzmi u prolazu i pogledaj što tvoj pješak napada.",
+      "sr": "Црни је управо играо пешака са d7 на d5. Узми у пролазу и погледај шта твој пешак напада."
+     },
+     "answer": [
+      "exd6",
+      "Bxd6",
+      "Bxd6"
+     ],
+     "hint": {
+      "en": "The pawn lands on d6, between the bishop and the queen.",
+      "de": "Der Bauer landet auf d6, zwischen Läufer und Dame.",
+      "hr": "Pješak staje na d6, između lovca i dame.",
+      "sr": "Пешак стаје на d6, између ловца и даме."
+     },
+     "right": {
+      "en": "The pawn attacked the queen and the bishop together, and Black could not save both. You have won a bishop, and yours now attacks the queen and a rook.",
+      "de": "Der Bauer griff Dame und Läufer zugleich an, und Schwarz konnte nicht beide retten. Du hast einen Läufer gewonnen, und deiner greift jetzt die Dame und einen Turm an.",
+      "hr": "Pješak je odjednom napao damu i lovca, a crni nije mogao spasiti oboje. Osvajaš lovca, a tvoj lovac sada napada damu i topa.",
+      "sr": "Пешак је напао даму и ловца одједном, а црни није могао да спасе обоје. Ловац је освојен, а твој ловац сада напада даму и једног топа."
+     }
+    }
+   ]
+  },
+  {
+   "id": "draws",
+   "title": {
+    "en": "Draws",
+    "de": "Remis",
+    "hr": "Remi",
+    "sr": "Реми"
+   },
+   "about": {
+    "en": "When nobody wins",
+    "de": "Wenn niemand gewinnt",
+    "hr": "Kad nitko ne pobjeđuje",
+    "sr": "Кад нико не победи"
+   },
+   "steps": [
+    {
+     "type": "show",
+     "fen": "8/8/3k4/p1p1p1p1/P1P1P1P1/3K4/8/8 w - - 0 1",
+     "text": {
+      "en": "Not every game has a winner. You already know stalemate. The players can also agree on a draw: one offers it, the other accepts. And there are three more ways.",
+      "de": "Nicht jede Partie hat einen Sieger. Das Patt kennst du schon. Die Spieler können sich auch auf Remis einigen: Einer bietet es an, der andere nimmt an. Und es gibt noch drei weitere Wege zum Remis.",
+      "hr": "Nema svaka partija pobjednika. Pat već znaš. Igrači se mogu i dogovoriti za remi: jedan ga ponudi, a drugi prihvati. A postoje još tri načina.",
+      "sr": "Нема свака партија победника. Пат већ знаш. Играчи могу и да се договоре за реми: један понуди, други прихвати. А постоје још три начина."
+     }
+    },
+    {
+     "type": "ask",
+     "fen": "8/8/4k3/8/8/3KB3/8/8 w - - 0 1",
+     "text": {
+      "en": "The first: too few pieces. White has a bishop, Black only the king. Can White still give checkmate?",
+      "de": "Der erste: zu wenige Figuren. Weiß hat einen Läufer, Schwarz nur den König. Kann Weiß noch matt setzen?",
+      "hr": "Prvi: premalo figura. Bijeli ima lovca, a crni samo kralja. Može li bijeli još dati mat?",
+      "sr": "Први: премало фигура. Бели има ловца, црни само краља. Може ли бели још да матира?"
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "No, it is a draw",
+        "de": "Nein, es ist remis",
+        "hr": "Ne, to je remi",
+        "sr": "Не, ово је реми"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. King and bishop alone can never give checkmate, and neither can king and knight. The game ends at once.",
+        "de": "Richtig. König und Läufer allein können nie matt setzen, König und Springer auch nicht. Die Partie ist sofort zu Ende.",
+        "hr": "Točno. Kralj i lovac sami nikad ne mogu dati mat, a ne mogu ni kralj i skakač. Partija je odmah gotova.",
+        "sr": "Тачно. Краљ и ловац сами никад не могу да дају мат, а не могу ни краљ и скакач. Партија се одмах завршава."
+       }
+      },
+      {
+       "words": {
+        "en": "Yes, with patience",
+        "de": "Ja, mit Geduld",
+        "hr": "Da, uz strpljenje",
+        "sr": "Да, уз стрпљење"
+       },
+       "text": {
+        "en": "There is no position in which king and bishop alone give checkmate. The game is a draw.",
+        "de": "Es gibt keine Stellung, in der König und Läufer allein matt setzen. Die Partie ist remis.",
+        "hr": "Ne postoji pozicija u kojoj sami kralj i lovac daju mat. Partija je remi.",
+        "sr": "Не постоји позиција у којој краљ и ловац сами дају мат. Партија је реми."
+       }
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "fen": "8/8/4k3/8/8/3KP3/8/8 w - - 0 1",
+     "text": {
+      "en": "And here? White has only one pawn left.",
+      "de": "Und hier? Weiß hat nur noch einen Bauern.",
+      "hr": "A ovdje? Bijelom je ostao samo jedan pješak.",
+      "sr": "А овде? Белом је остао само један пешак."
+     },
+     "answers": [
+      {
+       "words": {
+        "en": "White can still win",
+        "de": "Weiß kann noch gewinnen",
+        "hr": "Bijeli još može pobijediti",
+        "sr": "Бели још може да победи"
+       },
+       "good": true,
+       "text": {
+        "en": "Right. The pawn can become a queen, and with a queen you can give checkmate. The game goes on.",
+        "de": "Richtig. Der Bauer kann zur Dame werden, und mit einer Dame kannst du matt setzen. Die Partie geht weiter.",
+        "hr": "Točno. Pješak može postati dama, a s damom se može dati mat. Partija se nastavlja.",
+        "sr": "Тачно. Пешак може да постане дама, а с дамом можеш да даш мат. Партија иде даље."
+       }
+      },
+      {
+       "words": {
+        "en": "It is a draw at once",
+        "de": "Es ist sofort remis",
+        "hr": "Odmah je remi",
+        "sr": "То је одмах реми"
+       },
+       "text": {
+        "en": "Not yet. The pawn may reach the last row and become a queen.",
+        "de": "Noch nicht. Der Bauer kann die letzte Reihe erreichen und zur Dame werden.",
+        "hr": "Ne još. Pješak može stići do zadnjeg reda i postati dama.",
+        "sr": "Још није. Пешак може да стигне до последњег реда и постане дама."
+       }
+      }
+     ]
+    },
+    {
+     "type": "play",
+     "fen": "8/8/3k4/p1p1p1p1/P1P1P1P1/3K4/8/8 w - - 0 1",
+     "text": {
+      "en": "The second: repetition. Nobody can get through here, so the kings walk to and fro. Now the same position stands on the board for the third time, and a player may claim a draw.",
+      "de": "Der zweite: die Wiederholung. Hier kommt niemand durch, also laufen die Könige hin und her. Jetzt steht dieselbe Stellung zum dritten Mal auf dem Brett, und ein Spieler darf Remis beanspruchen.",
+      "hr": "Drugi: ponavljanje. Ovdje se nitko ne može probiti, pa kraljevi šetaju amo-tamo. Sada je ista pozicija na ploči treći put i igrač smije zatražiti remi.",
+      "sr": "Други: понављање. Овде нико не може да се пробије, па краљеви шетају тамо-амо. Сада је иста позиција на табли трећи пут, и играч сме да затражи реми."
+     },
+     "moves": [
+      "Ke3",
+      "Ke6",
+      "Kd3",
+      "Kd6",
+      "Ke3",
+      "Ke6",
+      "Kd3",
+      "Kd6"
+     ]
+    },
+    {
+     "type": "show",
+     "fen": "8/8/4k3/8/8/3K4/6r1/2R5 w - - 0 1",
+     "text": {
+      "en": "The third: fifty moves. If both sides have made fifty moves without a capture and without a pawn move, a player may claim a draw. So nobody has to play on for ever.",
+      "de": "Der dritte: fünfzig Züge. Haben beide Seiten fünfzig Züge gemacht, ohne zu schlagen und ohne einen Bauern zu ziehen, darf ein Spieler Remis beanspruchen. So muss niemand ewig weiterspielen.",
+      "hr": "Treći: pedeset poteza. Ako obje strane odigraju pedeset poteza bez uzimanja i bez poteza pješakom, igrač smije zatražiti remi. Tako nitko ne mora igrati u nedogled.",
+      "sr": "Трећи: педесет потеза. Ако обе стране одиграју по педесет потеза без узимања и без потеза пешаком, играч сме да затражи реми. Тако нико не мора да игра довека."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "1r3rk1/5p1p/8/8/8/8/q5PP/2Q4K w - - 0 1",
+     "text": {
+      "en": "A draw can be a rescue. Black is two rooks ahead. But if you never stop giving check, the position repeats.",
+      "de": "Ein Remis kann die Rettung sein. Schwarz hat zwei Türme mehr. Aber wenn du immer weiter Schach gibst, wiederholt sich die Stellung.",
+      "hr": "Remi može biti i spas. Crni ima dva topa više. Ali ako stalno daješ šah, pozicija se ponavlja.",
+      "sr": "Реми може да буде спас. Црни има два топа више. Али ако стално дајеш шах, позиција се понавља."
+     },
+     "answer": [
+      "Qg5+",
+      "Kh8",
+      "Qf6+",
+      "Kg8",
+      "Qg5+"
+     ],
+     "hint": {
+      "en": "The black king has no pawn on g7. Where can the queen give check?",
+      "de": "Der schwarze König hat keinen Bauern auf g7. Wo kann die Dame Schach geben?",
+      "hr": "Crni kralj nema pješaka na g7. Gdje dama može dati šah?",
+      "sr": "Црни краљ нема пешака на g7. Одакле дама може да даје шах?"
+     },
+     "right": {
+      "en": "The king goes to and fro, and you give check for ever. That is called perpetual check: a draw instead of a loss.",
+      "de": "Der König geht hin und her, und du gibst immer weiter Schach. Das heißt Dauerschach: Remis statt Niederlage.",
+      "hr": "Kralj ide amo-tamo, a ti bez kraja daješ šah. To se zove vječni šah: remi umjesto poraza.",
+      "sr": "Краљ иде тамо-амо, а ти дајеш шах без краја. То се зове вечити шах: реми уместо пораза."
+     }
+    },
+    {
+     "type": "find",
+     "fen": "8/8/8/5kP1/8/5K2/3N4/8 w - - 0 1",
+     "text": {
+      "en": "And when you are ahead, avoid the draw. If Black takes your last pawn, you cannot win any more. Save it.",
+      "de": "Und wenn du besser stehst, vermeide das Remis. Schlägt Schwarz deinen letzten Bauern, kannst du nicht mehr gewinnen. Rette ihn.",
+      "hr": "A kad imaš prednost, izbjegavaj remi. Ako crni uzme tvog zadnjeg pješaka, više ne možeš pobijediti. Spasi ga.",
+      "sr": "А кад имаш предност, избегавај реми. Ако црни узме твог последњег пешака, више не можеш да победиш. Спаси га."
+     },
+     "answer": [
+      "Ne4"
+     ],
+     "hint": {
+      "en": "The pawn on g5 needs a protector that stands safely itself.",
+      "de": "Der Bauer auf g5 braucht einen Beschützer, der selbst sicher steht.",
+      "hr": "Pješaku na g5 treba branitelj koji i sam stoji sigurno.",
+      "sr": "Пешаку на g5 треба заштитник који и сам стоји сигурно."
+     },
+     "right": {
+      "en": "The knight guards the pawn, and your king guards the knight. As long as the pawn lives, it can become a queen.",
+      "de": "Der Springer deckt den Bauern, und dein König deckt den Springer. Solange der Bauer lebt, kann er zur Dame werden.",
+      "hr": "Skakač brani pješaka, a tvoj kralj brani skakača. Dok je pješak na ploči, može postati dama.",
+      "sr": "Скакач чува пешака, а твој краљ чува скакача. Док је пешак жив, може да постане дама."
+     },
+     "wrong": {
+      "g6": {
+       "en": "The black king takes the pawn, and king and knight alone cannot give checkmate: a draw.",
+       "de": "Der schwarze König schlägt den Bauern, und König und Springer allein können nicht matt setzen: remis.",
+       "hr": "Crni kralj uzima pješaka, a sami kralj i skakač ne mogu dati mat: remi.",
+       "sr": "Црни краљ узима пешака, а краљ и скакач сами не могу да дају мат: реми."
+      },
+      "Kg3": {
+       "en": "The black king simply takes the pawn on g5, and king and knight alone cannot give checkmate: a draw.",
+       "de": "Der schwarze König schlägt einfach den Bauern auf g5, und König und Springer allein können nicht matt setzen: remis.",
+       "hr": "Crni kralj jednostavno uzima pješaka na g5, a sami kralj i skakač ne mogu dati mat: remi.",
+       "sr": "Црни краљ једноставно узима пешака на g5, а краљ и скакач сами не могу да дају мат: реми."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

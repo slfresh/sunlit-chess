@@ -20,12 +20,16 @@ class Board3D extends StatefulWidget {
     required this.view,
     this.onSquareTapped,
     this.onMoveDragged,
+    this.onMoveRefused,
     this.onLanded,
   });
   final Board3DEngine engine;
   final BoardView view;
   final SquareTapped? onSquareTapped;
   final MoveDragged? onMoveDragged;
+
+  /// A piece was dropped on a square where it cannot go. Not called for its own square or beside the board.
+  final MoveDragged? onMoveRefused;
   final PieceLanded? onLanded;
   @override
   State<Board3D> createState() => _Board3DState();
@@ -77,8 +81,10 @@ class _Board3DState extends State<Board3D> {
     final e = widget.engine, from = _dragged;
     _dragged = null;
     if (from == null) return e.endOrbit();
-    final to = e.drop(cancelled ? null : _finger);
-    if (to != null) widget.onMoveDragged?.call(from, to);
+    final finger = cancelled ? null : _finger, under = finger == null ? null : e.groundAt(finger);
+    final to = e.drop(finger);
+    if (to != null) return widget.onMoveDragged?.call(from, to);
+    if (under != null && under != from) widget.onMoveRefused?.call(from, under);
   }
 
   @override
@@ -96,7 +102,9 @@ class _Board3DState extends State<Board3D> {
             onTapUp: (d) => _tapped(e.squareAt(d.localPosition)),
             onPanStart: (d) {
               _finger = d.localPosition;
-              _dragged = widget.onMoveDragged == null ? null : e.grab(d.localPosition);
+              _dragged = widget.onMoveDragged == null
+                  ? null
+                  : e.grab(d.localPosition, any: widget.onMoveRefused != null);
               if (_dragged == null) e.startOrbit();
             },
             onPanUpdate: (d) {

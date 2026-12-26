@@ -22,7 +22,7 @@ void main() {
 
     test('a mate missed', () {
       const backRank = '6k1/5ppp/8/8/8/8/8/K3R3 w - - 0 1';
-      expect(explain(backRank, 'Kb1', mate(1), cp(0), best: 'Re8#'), 'Re8 was checkmate.');
+      expect(explain(backRank, 'Kb1', mate(1), cp(0), best: 'Re8#'), 'Re8 would have been checkmate.');
       expect(
         explain(backRank, 'Kb1', mate(4), cp(0), best: 'Kb2 h6'),
         'White could have forced checkmate in 4 moves, starting with Kb2.',

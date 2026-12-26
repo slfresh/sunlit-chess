@@ -5,7 +5,7 @@ import 'package:online_client/online_client.dart';
 
 import '../online.dart';
 import '../services.dart';
-import '../words.dart';
+import '../text/texts.dart';
 import 'friend_screens.dart';
 import 'widgets.dart';
 
@@ -107,25 +107,23 @@ class _InviteScreenState extends State<InviteScreen> with AsksServer {
       if (_hasOther && (error == OnlineError.alreadyStarted || (_invite == null && _lost))) {
         return _page([
           Text(
-            error == OnlineError.alreadyStarted
-                ? 'A friend is already in your other game. Play that one first.'
-                : 'This invite is no longer there. But you have another friend game open.',
+            error == OnlineError.alreadyStarted ? texts.friendInOtherGame : texts.inviteGoneOtherGame,
             style: const TextStyle(fontSize: 18),
           ),
-        ], PanelButton(label: 'Go to my other game', strong: true, onPressed: _play));
+        ], PanelButton(label: texts.goToOtherGame, strong: true, onPressed: _play));
       }
       if (_invite case final invite?) return _shown(invite);
       if (problem == null) return _page(const [Center(child: CircularProgressIndicator())]);
       return _page(
         [
           if (account.keptSince(widget.code) != null)
-            const Text('You have already played this game.', style: TextStyle(fontSize: 18))
+            Text(texts.alreadyPlayed, style: const TextStyle(fontSize: 18))
           else
             problemText,
         ],
         !_lost
-            ? PanelButton(label: 'Try again', strong: true, busy: busy, onPressed: _lookUp)
-            : PanelButton(label: 'Back', strong: true, onPressed: () => Navigator.pop(context)),
+            ? PanelButton(label: texts.tryAgain, strong: true, busy: busy, onPressed: _lookUp)
+            : PanelButton(label: texts.back, strong: true, onPressed: () => Navigator.pop(context)),
       );
     },
   );
@@ -137,31 +135,28 @@ class _InviteScreenState extends State<InviteScreen> with AsksServer {
   };
 
   Widget _page(List<Widget> children, [Widget? bottom]) =>
-      TextPage(title: 'Your friend\'s invite', bottom: bottom, children: [const SizedBox(height: 24), ...children]);
+      TextPage(title: texts.friendsInvite, bottom: bottom, children: [const SizedBox(height: 24), ...children]);
 
   Widget _shown(InvitePreview invite) => _page([
     Center(child: Avatar(invite.from.avatar, size: 128)),
     const SizedBox(height: 20),
     Text(
-      '${invite.from.name} wants to play chess with you',
+      texts.wantsToPlay(invite.from.name),
       textAlign: TextAlign.center,
       style: const TextStyle(fontSize: 26, height: 1.2, fontWeight: FontWeight.w700),
     ),
     const SizedBox(height: 14),
     Text(
-      'You play ${colourName(invite.side)}\n${onlineTimeWords(invite.time)} each',
+      '${texts.youPlay(invite.side)}\n'
+      '${texts.clockEach(minutes: invite.time.initial.inMinutes, seconds: invite.time.increment.inSeconds)}',
       textAlign: TextAlign.center,
       style: const TextStyle(fontSize: 18),
     ),
     if (_hasOther && account.open?.link != null)
-      const Padding(
-        padding: EdgeInsets.only(top: 14),
-        child: Text(
-          'The invite you have sent yourself is then cancelled.',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 16),
-        ),
+      Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: Text(texts.ownInviteCancelled, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
       ),
     Center(child: problemText),
-  ], PanelButton(label: 'Play', strong: true, busy: busy, onPressed: _accept));
+  ], PanelButton(label: texts.play, strong: true, busy: busy, onPressed: _accept));
 }

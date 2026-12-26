@@ -127,8 +127,13 @@ class FakeBoard3D implements Board3DProvider {
   }
 
   @override
-  Widget build(BoardView view, {SquareTapped? onSquareTapped, MoveDragged? onMoveDragged, PieceLanded? onLanded}) =>
-      Image.asset('assets/scenes/window.jpg', package: 'game_app', key: key, fit: BoxFit.cover);
+  Widget build(
+    BoardView view, {
+    SquareTapped? onSquareTapped,
+    MoveDragged? onMoveDragged,
+    MoveDragged? onMoveRefused,
+    PieceLanded? onLanded,
+  }) => Image.asset('assets/scenes/window.jpg', package: 'game_app', key: key, fit: BoxFit.cover);
 }
 
 /// 1. e4 e5 2. Qh5 Nc6 3. Qxe5+ loses the queen for a pawn; 3. Bc4 was best and 3. Nf3 is also good.
