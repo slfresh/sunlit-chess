@@ -36,10 +36,11 @@ Request bodies are at most 1,024 bytes. Errors are `{"error": "<code>"}` with th
 | `POST /v1/games` | `{id, time: {initialMs, incrementMs}, side: "white"\|"black"\|"random"}` | 201 `{gameId, link, expiresAt}` |
 | `GET /v1/invites/<code>` | | 200 `{from: {name, avatar}, time, side, expiresAt}`; `side` is what the friend would play |
 | `POST /v1/invites/<code>/join` | | 200 `{gameId, side}` |
-| `DELETE /v1/games/<gameId>` | | 200 `{}`. Cancels a game that has not started |
+| `DELETE /v1/games/<gameId>` | | 200 `{}`. Cancels a game that has not started. With `?only=open` not when a friend has joined already |
 | `GET /v1/games/<gameId>/socket?ply=<n>` | | 101, the live game |
 
-Pages: `GET /i/<code>` (invite link), `GET /delete` and its form `POST /delete` (deletion code).
+Pages: `GET /i/<code>` (invite link; a phone with the app opens it there instead), `GET /invite.jpg` (its picture),
+`GET /.well-known/assetlinks.json` (tells Android that the app may open invite links), `GET /delete` and its form `POST /delete` (deletion code).
 
 - `initialMs` is 60,000 to 10,800,000 in whole seconds, `incrementMs` 0 to 60,000 in whole seconds. Every online game
   has a clock.
@@ -56,6 +57,7 @@ Pages: `GET /i/<code>` (invite link), `GET /delete` and its form `POST /delete` 
 | `own_invite` | 409 | You cannot join your own invite |
 | `invite_used` | 409 | Somebody else has joined already |
 | `already_started` | 409 | Cancel came too late; resign instead |
+| `game_over` | 409 | Nothing to cancel: the game has ended |
 | `too_large` | 413 | Body over the limit |
 | `rate_limited` | 429 | Wait a minute |
 | `unavailable` | 503 | Try again shortly |

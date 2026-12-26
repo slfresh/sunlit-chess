@@ -110,10 +110,12 @@ export class GameDO extends DurableObject<Env> {
     return seated ?? "invite_used";
   }
 
-  async cancel(playerId: string): Promise<HttpError | null> {
+  /** With `onlyOpen` a friend who has joined already is not thrown out. */
+  async cancel(playerId: string, onlyOpen = false): Promise<HttpError | null> {
     const match = this.current(Date.now());
     if (!match || sideOf(match, playerId) === null) return "not_found";
-    if (match.status !== "open" && match.status !== "starting") return "already_started";
+    if (match.status === "finished") return "game_over";
+    if (match.status !== "open" && (onlyOpen || match.status !== "starting")) return "already_started";
     await this.erase();
     return null;
   }

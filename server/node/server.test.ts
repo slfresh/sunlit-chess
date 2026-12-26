@@ -460,6 +460,37 @@ describe("from the network", () => {
     expect(link).toBe(`https://chess.example.com/i/${gameId}`);
   });
 
+  it("invite links open the app once the server knows it", async () => {
+    const cert = Array(32).fill("AB").join(":"), other = Array(32).fill("0F").join(":");
+    const server = await Own.start(join(folder(), "chess.db"), {
+      CHESS_ORIGIN: "https://chess.example.com",
+      CHESS_APP: "com.example.chess",
+      CHESS_APP_CERTS: `${cert},${other}`,
+    });
+    const links = await fetch(server.address + "/.well-known/assetlinks.json");
+    expect(links.headers.get("content-type")).toContain("application/json");
+    expect(await links.json()).toEqual([
+      {
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: { namespace: "android_app", package_name: "com.example.chess", sha256_cert_fingerprints: [cert, other] },
+      },
+    ]);
+    const page = async (from: Own, agent: string) =>
+      (await fetch(from.address + "/i/abcd2345", { headers: { "user-agent": agent } })).text();
+    const android = "Mozilla/5.0 (Linux; Android 16) Chrome/148", iPhone = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_2)";
+    const tested = await page(server, android);
+    expect(tested).toContain('href="intent://chess.example.com/i/ABCD2345#Intent;scheme=https;package=com.example.chess;end"');
+    expect(tested).not.toContain("play.google");
+    const elsewhere = await page(server, iPhone);
+    expect(elsewhere).not.toContain("intent:");
+    expect(elsewhere).toContain("for Android phones");
+    const open = await Own.start(join(folder(), "chess.db"), { CHESS_APP: "com.example.chess", CHESS_APP_IN_STORE: "yes" });
+    const inStore = await page(open, android);
+    expect(inStore).toContain('href="https://play.google.com/store/apps/details?id=com.example.chess"');
+    expect(inStore).toContain("S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2F");
+    await expect(Own.start(join(folder(), "chess.db"), { CHESS_APP_CERTS: "ab:cd" })).rejects.toThrow();
+  });
+
   it("answers pings, refuses floods and huge messages, and only the sender is cut off", async () => {
     const server = await Own.start(join(folder(), "chess.db"));
     const { white, black, gameId } = await game(server);

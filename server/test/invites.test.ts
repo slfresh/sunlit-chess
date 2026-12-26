@@ -122,9 +122,17 @@ describe("invites", () => {
     await waiting.until((s) => s.status === "playing");
     expect(await problem(creator.call("DELETE", `/v1/games/${code}`))).toEqual([409, "already_started"]);
 
+    await waiting.send("resign");
+    await waiting.until((s) => s.status === "finished");
+    expect(await problem(creator.call("DELETE", `/v1/games/${code}`))).toEqual([409, "game_over"]);
+
     const second = await creator.invite();
     await friend.join(second);
     const other = await creator.connect(second);
+    const gently = `/v1/games/${second}?only=open`;
+    expect(await problem(creator.call("DELETE", gently))).toEqual([409, "already_started"]);
+    const third = await creator.invite();
+    expect((await creator.call("DELETE", `/v1/games/${third}?only=open`)).status).toBe(200);
     expect((await friend.call("DELETE", `/v1/games/${second}`)).status).toBe(200);
     expect(await other.untilClosed()).toBe(4004);
   });
@@ -203,6 +211,22 @@ describe("the invite page", () => {
     expect(html).toContain(">ABCD2345<");
     expect(html).not.toMatch(/<script/i);
     expect(response.headers.get("content-security-policy")).toContain("default-src 'none'");
+  });
+
+  it("has a title and a picture for messengers", async () => {
+    const html = await (await http("/i/ABCD2345")).text();
+    expect(html).toContain('property="og:title" content="Your friend wants to play chess with you"');
+    expect(html).toContain('property="og:image" content="https://chess.test/invite.jpg"');
+    const picture = await http("/invite.jpg");
+    expect(picture.headers.get("content-type")).toBe("image/jpeg");
+    const bytes = new Uint8Array(await picture.arrayBuffer());
+    expect([...bytes.slice(0, 3), ...bytes.slice(-2)]).toEqual([0xff, 0xd8, 0xff, 0xff, 0xd9]);
+    expect(bytes.length).toBeLessThan(300_000); // WhatsApp shows no larger ones.
+  });
+
+  it("offers no app that the server does not know", async () => {
+    expect(await (await http("/i/ABCD2345")).text()).not.toMatch(/intent:|play\.google/);
+    expect((await http("/.well-known/assetlinks.json")).status).toBe(404);
   });
 
   it("does not repeat what is not a code", async () => {

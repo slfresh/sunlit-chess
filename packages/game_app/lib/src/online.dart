@@ -59,6 +59,9 @@ class OnlineAccount extends ChangeNotifier {
   String? get avatar => _avatar;
   FriendGame? get open => _open;
 
+  /// The friend game whose page is open. Only that [page] changes it: another one may still be sliding away.
+  ({Object page, String gameId, OnlineStatus? status})? shown;
+
   /// [load] is done, so a missing player really is missing.
   bool get ready => _ready;
 
@@ -188,6 +191,8 @@ class OnlineAccount extends ChangeNotifier {
     await enter(made.gameId, link: made.link);
   }
 
+  Future<InvitePreview> lookUp(String code) => _asMe((me) => api.lookUpInvite(me, code));
+
   Future<void> join(String code) async => enter(await _asMe((me) => api.joinInvite(me, code)));
 
   Future<void> enter(String gameId, {Uri? link}) async {
@@ -208,15 +213,30 @@ class OnlineAccount extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> cancelInvite() async {
+  Future<void> cancelInvite({bool onlyOpen = false}) async {
     final g = _open;
     if (g == null) return;
     try {
-      await api.cancelInvite(_me!, g.gameId);
+      await api.cancelInvite(_me!, g.gameId, onlyOpen: onlyOpen);
     } on OnlineException catch (e) {
       if (e.error != OnlineError.unauthorized) rethrow; // The invite went with the player.
     }
     await leave(g.gameId);
+  }
+
+  /// The end of the open game, when it ended while its page was closed. Null when the server does not answer in time.
+  Future<GameSnapshot?> lastLook() async {
+    final game = api.openGame(_me!, _open!.gameId);
+    bool over(OnlineGameState s) => s.game?.status == OnlineStatus.finished;
+    try {
+      if (over(game.state)) return game.state.game;
+      return (await game.states.firstWhere(over).timeout(const Duration(seconds: 5))).game;
+    } on Object catch (e) {
+      debugPrint('ONLINE no last look: ${e.runtimeType}');
+      return null;
+    } finally {
+      unawaited(game.close());
+    }
   }
 
   /// Somebody who asked for a rematch has gone: takes the offer back, or leaves the new game if it was just accepted.

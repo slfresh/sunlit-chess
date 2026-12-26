@@ -1,3 +1,5 @@
+import { INVITE_PICTURE } from "./picture";
+
 const STYLE = `
   :root { color-scheme: light dark; }
   body { font: 1.125rem/1.5 system-ui, sans-serif; max-width: 26rem; margin: 12vh auto; padding: 0 1.5rem; }
@@ -13,28 +15,107 @@ const STYLE = `
 const HEADERS = {
   "content-type": "text/html; charset=utf-8",
   "content-security-policy":
-    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+    "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
   "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff",
   "x-robots-tag": "noindex",
   "cache-control": "no-store",
 };
 
-const page = (title: string, body: string, status = 200) =>
+const page = (title: string, body: string, status = 200, { head = "", style = "", top = "" } = {}) =>
   new Response(
     `<!doctype html><html lang="en"><meta charset="utf-8">` +
       `<meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} - Sunlit Chess</title>` +
-      `<style>${STYLE}</style><body><h1>${title}</h1>${body}</body></html>`,
+      `${head}<style>${STYLE}${style}</style><body>${top}<h1>${title}</h1>${body}</body></html>`,
     { status, headers: HEADERS },
   );
 
-/** `code` has been read as an invite code, so it is only letters and digits. */
-export const invitePage = (code: string) =>
-  page(
-    "A friend invites you to a game of chess",
-    `<p>Open Sunlit Chess, choose Play a friend, and enter this code:</p>
-     <p class="code">${code}</p>
-     <p>It works once, within 24 hours of being made.</p>`,
+const INVITE_STYLE = `
+  :root { color-scheme: dark; }
+  body { margin: 0 auto; padding: 0 0 3rem; max-width: 34rem; background: #2a1a10; color: #fdf3df; }
+  .picture { display: block; width: 100%; height: auto; }
+  h1, p, details { margin-left: 1.5rem; margin-right: 1.5rem; }
+  h1 { margin-top: 1.75rem; font-size: 1.75rem; }
+  .button { display: block; margin: 1.5rem 1.5rem .75rem; padding: 1rem; border-radius: 1.1rem; text-align: center;
+    font-weight: 700; font-size: 1.2rem; text-decoration: none; background: #ffc65c; color: #2a1a10; }
+  .button.quiet { margin-top: .75rem; background: #3d281a; color: #fdf3df; }
+  .button:focus-visible { outline: 3px solid #fdf3df; outline-offset: 3px; }
+  details { margin-top: 2rem; }
+  summary { cursor: pointer; padding: .6rem 0; }
+  details p { margin-left: 0; margin-right: 0; }
+  .code { margin: 1rem 0; }
+`;
+
+interface Visitor {
+  /** The id of the Android app, if this server knows it. */
+  app?: string | undefined;
+  /** Everybody can get it from Google Play. */
+  inStore: boolean;
+  android: boolean;
+}
+
+/** What somebody can do on this page, by the kind of device. */
+function inviteButtons(code: string, host: string, { app, inStore, android }: Visitor): string {
+  if (!app) return "";
+  const store = `https://play.google.com/store/apps/details?id=${encodeURIComponent(app)}`;
+  const get = inStore
+    ? `<a class="button quiet" href="${escaped(store)}">Get the app on Google Play</a>
+       <p>New here? Install the app first, then tap your friend's link again.</p>`
+    : "<p>You need the app Sunlit Chess. It is still being tested, so ask your friend how to get it.</p>";
+  if (!android) return `<p><b>Sunlit Chess is for Android phones.</b> Open this link on an Android phone to play.</p>`;
+  // Android opens the app with this address even when it does not know yet that the link belongs to the app.
+  const fallback = inStore ? `S.browser_fallback_url=${encodeURIComponent(store)};` : "";
+  const open = `intent://${host}/i/${code}#Intent;scheme=https;package=${app};${fallback}end`;
+  return `<a class="button" href="${escaped(open)}">Open the game</a>${get}`;
+}
+
+/**
+ * A phone with the app opens it instead of this page. Everybody else, and a phone that does not know the link yet, lands here.
+ * `code` has been read as an invite code, so it is only letters and digits. `link` is the address of this page.
+ */
+export function invitePage(code: string, link: URL, visitor: Visitor): Response {
+  const buttons = inviteButtons(code, link.host, visitor);
+  const { width, height } = INVITE_PICTURE;
+  const title = "Your friend wants to play chess with you";
+  const about = "Tap to play in Sunlit Chess on Android. Free, no sign-up, no ads.";
+  const picture = `${link.origin}/invite.jpg`;
+  const head =
+    `<meta name="description" content="${about}"><meta name="theme-color" content="#2a1a10">` +
+    `<meta property="og:type" content="website"><meta property="og:site_name" content="Sunlit Chess">` +
+    `<meta property="og:title" content="${title}"><meta property="og:description" content="${about}">` +
+    `<meta property="og:url" content="${escaped(link.origin)}/i/${code}"><meta property="og:image" content="${escaped(picture)}">` +
+    `<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="${width}">` +
+    `<meta property="og:image:height" content="${height}"><meta property="og:image:alt" content="A chess board in the sun">` +
+    `<meta name="twitter:card" content="summary_large_image">`;
+  return page(
+    title,
+    `${buttons}
+     <details${visitor.app ? "" : " open"}><summary>The app does not open?</summary>
+       <p>Open Sunlit Chess, choose Play a friend, then I have a code, and type:</p>
+       <p class="code">${code}</p>
+     </details>
+     <p>The invite works for one friend, for 24 hours.</p>`,
+    200,
+    { head, style: INVITE_STYLE, top: `<img class="picture" src="/invite.jpg" width="${width}" height="${height}" alt="">` },
+  );
+}
+
+/** Shown by messengers beside the link, and on the page itself. */
+export const invitePicture = () =>
+  new Response(Uint8Array.from(atob(INVITE_PICTURE.base64), (sign) => sign.charCodeAt(0)), {
+    headers: { "content-type": "image/jpeg", "x-content-type-options": "nosniff", "cache-control": "public, max-age=86400" },
+  });
+
+/** Tells Android that invite links belong to the app, so that they open it without asking. */
+export const appLinks = (app: string, certs: string) =>
+  Response.json(
+    [
+      {
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: { namespace: "android_app", package_name: app, sha256_cert_fingerprints: certs.split(",") },
+      },
+    ],
+    { headers: { "cache-control": "public, max-age=3600" } },
   );
 
 export const noInvitePage = () =>

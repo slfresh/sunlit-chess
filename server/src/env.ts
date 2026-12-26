@@ -12,4 +12,9 @@ export interface Env {
   CONTACT?: string;
   /** The web address of the source code. */
   SOURCE?: string;
+  /** The Android app that opens invite links: its id, and the SHA-256 fingerprints of the keys that sign it, with commas. */
+  APP?: string;
+  APP_CERTS?: string;
+  /** "yes" once everybody can get the app from Google Play. */
+  APP_IN_STORE?: string;
 }

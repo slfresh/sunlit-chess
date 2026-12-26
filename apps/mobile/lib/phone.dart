@@ -4,7 +4,6 @@ import 'package:game_app/game_app.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 class AndroidPhone implements Phone {
-  const AndroidPhone();
   static const _channel = MethodChannel('chess/phone');
 
   @override
@@ -13,6 +12,19 @@ class AndroidPhone implements Phone {
   Future<bool> open(Uri page) async => await _channel.invokeMethod<bool>('open', '$page') ?? false;
   @override
   Future<void> keepAwake(bool on) => WakelockPlus.toggle(enable: on);
+  @override
+  Future<Uri?> takeLink() async => switch (await _channel.invokeMethod<String>('takeLink')) {
+    null => null,
+    final link => Uri.tryParse(link),
+  };
+  @override
+  set onLink(VoidCallback? listener) => _channel.setMethodCallHandler(
+    listener == null
+        ? null
+        : (call) async {
+            if (call.method == 'link') listener();
+          },
+  );
 }
 
 class PhoneSecrets implements SecretStore {

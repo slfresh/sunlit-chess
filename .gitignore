@@ -6,6 +6,7 @@ build/
 .DS_Store
 node_modules/
 .wrangler/
+.kotlin/
 .dev.vars
 .env*
 *.jks

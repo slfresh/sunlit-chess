@@ -61,6 +61,14 @@ String? readInviteCode(String text) {
   return RegExp(r'^[2-9A-HJKMNP-Z]{8}$').hasMatch(code) ? code : null;
 }
 
+/// The invite code in a link to the pages of [server], or null when the link is something else.
+String? inviteCodeOf(Uri link, Uri server) {
+  final ours = link.scheme == server.scheme && link.host == server.host && link.port == server.port;
+  return ours && link.pathSegments.length == 2 && link.pathSegments.first == 'i'
+      ? readInviteCode(link.pathSegments.last)
+      : null;
+}
+
 final _random = Random.secure();
 
 /// A new id for a request or a command.
@@ -124,9 +132,12 @@ class OnlineApi {
   Future<String> joinInvite(OnlineIdentity me, String code) async =>
       (await _send('POST', '/v1/invites/${_code(code)}/join', me: me))['gameId'] as String;
 
-  /// Takes back an invite, or leaves a game that has not started. Fine if it is gone already.
-  Future<void> cancelInvite(OnlineIdentity me, String gameId) =>
-      _unless(OnlineError.notFound, _send('DELETE', '/v1/games/${_code(gameId)}', me: me));
+  /// Takes back an invite, or leaves a game that has not started. Fine if it is gone already. With [onlyOpen] a friend who has
+  /// joined already is not thrown out: then it throws [OnlineError.alreadyStarted].
+  Future<void> cancelInvite(OnlineIdentity me, String gameId, {bool onlyOpen = false}) => _unless(
+    OnlineError.notFound,
+    _send('DELETE', '/v1/games/${_code(gameId)}${onlyOpen ? '?only=open' : ''}', me: me),
+  );
 
   /// Deletes everything the server has about this player. The identity is useless afterwards, so throw it away.
   Future<void> deleteMyData(OnlineIdentity me) => _unless(OnlineError.unauthorized, _send('DELETE', '/v1/me', me: me));

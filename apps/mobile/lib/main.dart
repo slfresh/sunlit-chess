@@ -31,7 +31,7 @@ Future<void> main() async {
     feedback: feedback,
     board3D: await PhoneBoard3D.prepare(store, settings),
     puzzles: await _puzzles(),
-    phone: const AndroidPhone(),
+    phone: AndroidPhone(),
     website: _server.isEmpty ? null : Uri.parse(_server),
     online: _server.isEmpty
         ? null

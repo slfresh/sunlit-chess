@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter/foundation.dart';
 import 'package:game_app/src/online.dart';
 import 'package:game_app/src/services.dart';
 import 'package:online_client/online_client.dart';
@@ -10,9 +11,28 @@ const me = OnlineIdentity(playerId: 'p', secret: 's', deletionCode: 'AAAA-BBBB-C
 class RecordedPhone implements Phone {
   final awake = <bool>[];
   final opened = <Uri>[];
+  final shared = <String>[];
   bool browser = true;
+  Uri? _link;
+  VoidCallback? _onLink;
+
+  /// Somebody taps [link] in another app.
+  void tapLink(String link) {
+    _link = Uri.parse(link);
+    _onLink?.call();
+  }
+
   @override
-  Future<void> share(String text) async {}
+  Future<Uri?> takeLink() async {
+    final link = _link;
+    _link = null;
+    return link;
+  }
+
+  @override
+  set onLink(VoidCallback? listener) => _onLink = listener;
+  @override
+  Future<void> share(String text) async => shared.add(text);
   @override
   Future<bool> open(Uri page) async {
     opened.add(page);
@@ -143,13 +163,16 @@ class FakeApi implements OnlineApi {
   final calls = <String>[];
   OnlineError? wrong;
 
+  /// What the server says to single calls.
+  final answers = <String, OnlineError>{};
+
   /// The server has forgotten the player until a new one is made.
   bool forgotten = false;
   Completer<void>? cancelling;
 
   Future<T> _do<T>(String call, T value) async {
     calls.add(call);
-    if (wrong case final e?) throw OnlineException(e);
+    if (answers[call] ?? wrong case final e?) throw OnlineException(e);
     if (call == 'guest') forgotten = false;
     if (forgotten) throw const OnlineException(OnlineError.unauthorized);
     return value;
@@ -165,11 +188,21 @@ class FakeApi implements OnlineApi {
     CreatedInvite(gameId: 'K7M2QX4P', link: Uri.parse('https://example.test/i/K7M2QX4P'), expiresAt: DateTime(2027)),
   );
   @override
+  Future<InvitePreview> lookUpInvite(OnlineIdentity me, String code) => _do(
+    'look $code',
+    InvitePreview(
+      from: const OnlinePlayer(name: 'Swift Knight', avatar: 'fox'),
+      time: const OnlineTime(initial: Duration(minutes: 10), increment: Duration(seconds: 5)),
+      side: Side.white,
+      expiresAt: DateTime(2027),
+    ),
+  );
+  @override
   Future<String> joinInvite(OnlineIdentity me, String code) => _do('join $code', code);
   @override
-  Future<void> cancelInvite(OnlineIdentity me, String gameId) async {
+  Future<void> cancelInvite(OnlineIdentity me, String gameId, {bool onlyOpen = false}) async {
     await cancelling?.future;
-    return _do('cancel $gameId', null);
+    return _do('cancel $gameId${onlyOpen ? ' open' : ''}', null);
   }
 
   @override

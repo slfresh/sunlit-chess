@@ -3,7 +3,7 @@
 A free chess app for Android with a real 3D board and a flat 2D board.
 
 - Play against the computer, from beginner to very strong. Works without internet.
-- Play a friend over the internet, with an invite link or a code.
+- Play a friend over the internet, with an invite link that opens the app.
 - Solve puzzles, and look at your games again with a review.
 - No ads, no tracking, nothing to buy.
 

@@ -28,6 +28,7 @@ export type HttpError =
   | "own_invite"
   | "invite_used"
   | "already_started"
+  | "game_over"
   | "too_large"
   | "rate_limited"
   | "unavailable";

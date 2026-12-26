@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart' hide Evaluation;
 import 'package:game_app/game_app.dart';
 import 'package:game_app/src/ui/friend_screens.dart';
 import 'package:game_app/src/ui/home.dart';
+import 'package:game_app/src/ui/invite_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:online_client/online_client.dart';
 
@@ -272,13 +273,16 @@ void main() {
       await settle(t);
       expect(secrets.values, hasLength(1));
       await shot(t, 'online_invite');
-      await t.tap(find.text('Make an invite'));
+      await t.tap(find.text('Send an invite link'));
       await settle(t);
-      expect(find.text('K7M2 QX4P'), findsOneWidget);
+      expect(phone.shared, ['Play chess with me in Sunlit Chess. Tap the link to start:\nhttps://example.test/i/K7M2QX4P']);
+      expect(find.textContaining('K7M2\u00a0QX4P'), findsOneWidget);
+      await t.tap(find.text('Send the link'));
+      expect(phone.shared, hasLength(2));
       await shot(t, 'online_waiting');
       game.show(snap('', status: OnlineStatus.starting));
       await settle(t);
-      expect(find.textContaining('as soon as Swift Knight'), findsOneWidget);
+      expect(find.textContaining('Swift Knight is not in the app right now'), findsOneWidget);
       game.show(snap('e2e4 e7e5'));
       await settle(t);
       expect(find.text('White, your move'), findsOneWidget);
@@ -309,6 +313,9 @@ void main() {
       api.games['K7M2QX4P'] = FakeOnlineGame(snap('', you: Side.black));
       await show(t, FriendScreen(services: services));
       await settle(t);
+      expect(find.byType(TextField), findsNothing, reason: 'the link is the way; a code is only the way out');
+      await t.tap(find.text('I have a code'));
+      await settle(t);
       Future<void> join(String code) async {
         await t.enterText(find.byType(TextField), code);
         await t.ensureVisible(find.text('Join'));
@@ -337,12 +344,274 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
+    /// The whole app, as a link finds it.
+    Future<void> start(WidgetTester t, {String? link, bool known = true}) async {
+      if (known) {
+        await services.online!.load();
+        await services.online!.saveProfile('Wandering Knight', 'fox');
+        api.calls.clear();
+      }
+      if (link != null) phone.tapLink(link);
+      t.view
+        ..physicalSize = const Size(720, 1640)
+        ..devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(ChessApp(services: services));
+      await settle(t);
+    }
+
+    const link = 'https://chess.example/i/K7M2QX4P';
+
+    testWidgets('a link opens the app, shows who invites, and one tap plays', (t) async {
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap(''));
+      await start(t, link: link);
+      expect(find.text('Swift Knight wants to play chess with you'), findsOneWidget);
+      expect(find.text('You play White\n10 min + 5 sec each'), findsOneWidget);
+      expect(api.calls, ['look K7M2QX4P'], reason: 'looking does not join');
+      await shot(t, 'invite_shown');
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(api.calls, ['look K7M2QX4P', 'join K7M2QX4P', 'open K7M2QX4P']);
+      expect(find.text('White, your move'), findsOneWidget);
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text('White, your move').hitTestable(), findsOneWidget, reason: 'this game is open already');
+      phone.tapLink('https://chess.example/i/ABCDEFGH');
+      await settle(t);
+      await settle(t);
+      expect(find.text('White, your move').hitTestable(), findsOneWidget, reason: 'its clock runs');
+      expect(find.text('Finish this game first, then tap the link again.'), findsOneWidget);
+      await t.pump(const Duration(seconds: 5));
+      await settle(t);
+      await t.tap(find.byType(BackButton));
+      await settle(t);
+      expect(find.text('Play a friend').hitTestable(), findsOneWidget);
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text('White, your move').hitTestable(), findsOneWidget, reason: 'the link leads back to the game');
+      expect(api.calls.where((c) => c.startsWith('join')), hasLength(1));
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a new player who was invited picks a picture and is asked nothing else', (t) async {
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap('', you: Side.black));
+      await start(t, link: link, known: false);
+      expect(find.textContaining('A friend invites you to a game.'), findsOneWidget);
+      expect(find.textContaining('kept on our server in Germany').hitTestable(), findsOneWidget);
+      expect(api.calls, isEmpty);
+      await shot(t, 'invite_new_player');
+      await t.tap(find.text('Continue'));
+      await settle(t);
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(api.calls, ['guest', 'look K7M2QX4P', 'join K7M2QX4P', 'open K7M2QX4P']);
+      expect(find.text('Black, waiting for Quiet Rook'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('an invite that cannot be played says why and has a way on', (t) async {
+      await start(t);
+      api.wrong = OnlineError.offline;
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text(OnlineError.offline.message), findsOneWidget);
+      api.wrong = null;
+      await t.tap(find.text('Try again'));
+      await settle(t);
+      api.wrong = OnlineError.inviteUsed;
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(find.text(OnlineError.inviteUsed.message), findsOneWidget);
+      expect(services.online!.open, isNull);
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text(OnlineError.inviteUsed.message), findsOneWidget);
+      await shot(t, 'invite_used');
+      await t.tap(find.text('Back'));
+      await settle(t);
+      expect(find.text('Play a friend').hitTestable(), findsOneWidget);
+      api
+        ..wrong = null
+        ..forgotten = true;
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.textContaining('no longer exists'), findsOneWidget);
+      await t.tap(find.text('Continue'));
+      await settle(t);
+      expect(find.text('Play'), findsOneWidget, reason: 'the invite was not forgotten');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('links that are not invites change nothing', (t) async {
+      await start(t);
+      for (final other in [
+        'https://evil.example/i/K7M2QX4P',
+        'http://chess.example/i/K7M2QX4P',
+        'https://chess.example/i/K7M2',
+        'https://chess.example/delete',
+        'mailto:somebody',
+      ]) {
+        phone.tapLink(other);
+        await settle(t);
+        expect(find.byType(InviteScreen), findsNothing, reason: other);
+        expect(find.textContaining('not complete'), other.endsWith('/K7M2') ? findsOneWidget : findsNothing);
+        await t.pump(const Duration(seconds: 5));
+        await settle(t);
+      }
+      expect(api.calls, isEmpty);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('an own invite gives way to a friend\'s, a friend who waits in it does not', (t) async {
+      api.games['AAAAAAAA'] = FakeOnlineGame(snap('', gameId: 'AAAAAAAA', status: OnlineStatus.starting));
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap(''));
+      await start(t);
+      await services.online!.enter('AAAAAAAA', link: Uri.parse('https://chess.example/i/AAAAAAAA'));
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text('The invite you have sent yourself is then cancelled.'), findsOneWidget);
+      api.answers['cancel AAAAAAAA open'] = OnlineError.alreadyStarted;
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(services.online!.open?.gameId, 'AAAAAAAA');
+      expect(api.calls, isNot(contains('join K7M2QX4P')));
+      await shot(t, 'invite_other');
+      await t.tap(find.text('Go to my other game'));
+      await settle(t);
+      expect(find.text('Almost ready'), findsOneWidget);
+      api
+        ..answers.clear()
+        ..calls.clear();
+      phone.tapLink(link);
+      await settle(t);
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(api.calls, ['look K7M2QX4P', 'look K7M2QX4P', 'cancel AAAAAAAA open', 'join K7M2QX4P', 'open K7M2QX4P']);
+      expect(services.online!.open?.gameId, 'K7M2QX4P');
+      expect(find.text('White, your move'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('two friends who send each other links do not lose both games', (t) async {
+      // The friend has taken back K7M2QX4P and sits in AAAAAAAA, the game of this phone.
+      api.games['AAAAAAAA'] = FakeOnlineGame(snap('', gameId: 'AAAAAAAA', status: OnlineStatus.starting));
+      await start(t);
+      await services.online!.enter('AAAAAAAA', link: Uri.parse('https://chess.example/i/AAAAAAAA'));
+      phone.tapLink(link);
+      await settle(t);
+      api.answers['look K7M2QX4P'] = OnlineError.notFound;
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(api.calls.where((c) => c.startsWith('cancel')), isEmpty);
+      expect(find.textContaining('But you have another friend game open'), findsOneWidget);
+      phone.tapLink(link);
+      await settle(t);
+      await t.tap(find.text('Go to my other game'));
+      await settle(t);
+      expect(find.text('Almost ready'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a game that ended unseen is kept and does not block the next invite', (t) async {
+      api.games['AAAAAAAA'] = FakeOnlineGame(snap('e2e4 e7e5', gameId: 'AAAAAAAA', result: won));
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap(''));
+      api.answers['cancel AAAAAAAA open'] = OnlineError.gameOver;
+      await start(t);
+      await services.online!.enter('AAAAAAAA');
+      phone.tapLink(link);
+      await settle(t);
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(find.text('White, your move'), findsOneWidget);
+      expect(await services.library.finished(), hasLength(1));
+      expect(services.online!.open?.gameId, 'K7M2QX4P');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a link tapped while a finished game is on screen opens the next one', (t) async {
+      final game = api.games['AAAAAAAA'] = FakeOnlineGame(snap('e2e4 e7e5', gameId: 'AAAAAAAA'));
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap(''));
+      await start(t);
+      await services.online!.enter('AAAAAAAA');
+      await t.tap(find.text('Play a friend'));
+      await settle(t);
+      await t.tap(find.text('Continue'));
+      await settle(t);
+      // The friend has resigned, but this phone hears of it only after coming back with the link.
+      phone.tapLink(link);
+      await t.pump(const Duration(milliseconds: 300));
+      game.show(snap('e2e4 e7e5', gameId: 'AAAAAAAA', result: won));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 50));
+      await t.pump(const Duration(milliseconds: 250));
+      await t.tap(find.text('Play'));
+      await settle(t);
+      expect(find.text('White, your move'), findsOneWidget);
+      expect(api.calls.where((c) => c.startsWith('cancel')), isEmpty);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a player whose answer got lost comes in with the same link', (t) async {
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap(''));
+      api.answers['look K7M2QX4P'] = OnlineError.inviteUsed;
+      await start(t, link: link);
+      expect(find.text('White, your move'), findsOneWidget);
+      api.answers['join ABCDEFGH'] = OnlineError.inviteUsed;
+      api.answers['look ABCDEFGH'] = OnlineError.inviteUsed;
+      await t.tap(find.byType(BackButton));
+      await settle(t);
+      await services.online!.leave();
+      phone.tapLink('https://chess.example/i/ABCDEFGH');
+      await settle(t);
+      expect(find.text(OnlineError.inviteUsed.message), findsOneWidget, reason: 'somebody else has it');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a game opened again at once stays protected', (t) async {
+      final game = FakeOnlineGame(snap('e2e4 e7e5'));
+      await open(t, game);
+      await t.tap(find.byType(BackButton));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 150));
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap('e2e4 e7e5'));
+      await t.tap(find.text('Continue'));
+      await settle(t);
+      expect(services.online!.shown?.status, OnlineStatus.playing);
+      await t.tap(find.byType(BackButton));
+      await settle(t);
+      expect(services.online!.shown, isNull);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('the app list opens once for a new invite and not again on coming back', (t) async {
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap('', status: OnlineStatus.open));
+      await start(t);
+      await t.tap(find.text('Play a friend'));
+      await settle(t);
+      await t.tap(find.text('Send an invite link'));
+      await settle(t);
+      expect(phone.shared, hasLength(1));
+      await life(t, away);
+      api.games['K7M2QX4P'] = FakeOnlineGame(snap('', status: OnlineStatus.open));
+      await life(t, back);
+      expect(find.text('Waiting for your friend'), findsOneWidget);
+      phone.tapLink(link);
+      await settle(t);
+      expect(find.text('Waiting for your friend').hitTestable(), findsOneWidget, reason: 'trying the own link');
+      await t.tap(find.byType(BackButton));
+      await settle(t);
+      await t.tap(find.text('Continue'));
+      await settle(t);
+      expect(phone.shared, hasLength(1));
+      await t.pumpWidget(const SizedBox());
+    });
+
     testWidgets('an unknown player starts afresh, and deleting asks first', (t) async {
       secrets.values['online_identity'] = '{"playerId":"p","secret":"s","deletionCode":"AAAA-BBBB"}';
       final game = api.games['K7M2QX4P'] = FakeOnlineGame();
       await show(t, FriendScreen(services: services));
       await settle(t);
-      await t.tap(find.text('Make an invite'));
+      await t.tap(find.text('Send an invite link'));
       await settle(t);
       game.fail(OnlineError.unauthorized);
       await settle(t);
@@ -459,8 +728,10 @@ void main() {
           ..calls.clear()
           ..forgotten = true;
         if (way == 'invite') {
-          await t.tap(find.text('Make an invite'));
+          await t.tap(find.text('Send an invite link'));
         } else if (way == 'join') {
+          await t.tap(find.text('I have a code'));
+          await settle(t);
           await t.enterText(find.byType(TextField), 'K7M2QX4P');
           await t.ensureVisible(find.text('Join'));
           await t.tap(find.text('Join'));
@@ -486,7 +757,7 @@ void main() {
           await t.ensureVisible(find.text('Join'));
           await t.tap(find.text('Join'));
         } else {
-          await t.tap(find.text('Make an invite'));
+          await t.tap(find.text('Send an invite link'));
         }
         await settle(t);
         expect(account.open?.gameId, 'K7M2QX4P');
@@ -752,7 +1023,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       expect(find.text(OnlineError.notFound.message), findsNothing);
       await settle(t);
-      expect(find.text('Make an invite'), findsOneWidget);
+      expect(find.text('Send an invite link'), findsOneWidget);
 
       final account = services.online!, second = api.cancelling = Completer<void>();
       await account.enter('AAAAAAAA');
@@ -827,6 +1098,7 @@ void main() {
         for (final page in [
           FriendScreen(services: services),
           ProfileScreen(services: services, editing: true),
+          InviteScreen(services: services, code: 'ABCDEFGH'),
           FriendGameScreen(services: services),
         ]) {
           await show(t, page, size: size, text: text);

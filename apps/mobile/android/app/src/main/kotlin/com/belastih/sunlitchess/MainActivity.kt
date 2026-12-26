@@ -13,6 +13,10 @@ class MainActivity : FlutterActivity() {
     companion object {
         private var engine: FlutterEngine? = null
         private var handlesBack = false
+        private var channel: MethodChannel? = null
+
+        /** The link that opened the app, until the app has asked for it. */
+        private var link: String? = null
     }
 
     /**
@@ -38,6 +42,8 @@ class MainActivity : FlutterActivity() {
         val back = handlesBack // super may change it
         super.onCreate(savedInstanceState)
         setFrameworkHandlesBack(back)
+        // A window that Android makes again still has its old link, and so has the list of recent apps.
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) takeLink(intent)
         // The board draws 60 pictures a second. On a 90 Hz screen that looks uneven; 60 and 120 Hz are fine.
         val now = windowManager.defaultDisplay.mode
         if (Math.round(now.refreshRate) % 60 == 0) return
@@ -46,10 +52,24 @@ class MainActivity : FlutterActivity() {
             ?.let { window.attributes = window.attributes.apply { preferredDisplayModeId = it.modeId } }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takeLink(intent)
+    }
+
+    /** Flutter asks for the link when it is told, and once when it starts. So none is lost and none counts twice. */
+    private fun takeLink(intent: Intent) {
+        if (intent.action != Intent.ACTION_VIEW) return
+        link = intent.dataString ?: return
+        channel?.invokeMethod("link", null)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "chess/phone").setMethodCallHandler { call, result ->
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "chess/phone")
+        channel?.setMethodCallHandler { call, result ->
             when (call.method) {
+                "takeLink" -> result.success(link.also { link = null })
                 "share" -> {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.arguments as String)
                     startActivity(Intent.createChooser(send, null))

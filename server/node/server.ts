@@ -39,6 +39,11 @@ export interface ServerOptions {
   contact?: string;
   /** Where the source code is. */
   source?: string;
+  /** The Android app that opens invite links, and the fingerprints of its keys. */
+  app?: string;
+  appCerts?: string;
+  /** "yes" once everybody can get the app from Google Play. */
+  appInStore?: string;
   /** For tests: no limits per address. */
   unlimited?: boolean;
   onBroken: (error: unknown) => void;
@@ -74,7 +79,15 @@ export async function serve(options: ServerOptions): Promise<RunningServer> {
   const host = new Host({
     file: options.file,
     objects: { GAMES: GameDO, PLAYERS: PlayerDO },
-    env: { ...Object.fromEntries(limits), OWNER: options.owner, CONTACT: options.contact, SOURCE: options.source },
+    env: {
+      ...Object.fromEntries(limits),
+      OWNER: options.owner,
+      CONTACT: options.contact,
+      SOURCE: options.source,
+      APP: options.app,
+      APP_CERTS: options.appCerts,
+      APP_IN_STORE: options.appInStore,
+    },
     onBroken: options.onBroken,
   });
   await giveTimeBack(host);
@@ -99,7 +112,8 @@ export async function serve(options: ServerOptions): Promise<RunningServer> {
     if (!url.startsWith("/")) return null;
     try {
       const kept = new Headers({ "cf-connecting-ip": callerOf(incoming.socket.remoteAddress, headers["x-forwarded-for"], options.proxies) });
-      for (const name of ["authorization", "content-type", "upgrade"] as const) {
+      // The kind of phone decides which buttons the invite page has. It is not kept.
+      for (const name of ["authorization", "content-type", "upgrade", "user-agent"] as const) {
         const value = headers[name];
         if (value) kept.set(name, value);
       }

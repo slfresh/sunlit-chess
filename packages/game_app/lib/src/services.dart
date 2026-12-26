@@ -1,6 +1,7 @@
 import 'package:board_api/board_api.dart';
 import 'package:chess_engine/chess_engine.dart';
 import 'package:flutter/widgets.dart';
+import 'package:online_client/online_client.dart';
 
 import 'feedback.dart';
 import 'game_controller.dart';
@@ -42,6 +43,12 @@ abstract interface class Phone {
 
   /// Keeps the screen on while somebody is waiting for a move.
   Future<void> keepAwake(bool on);
+
+  /// The link that opened the app, once. Null when there is none.
+  Future<Uri?> takeLink();
+
+  /// Called when a link has come while the app was running; [takeLink] has it.
+  set onLink(VoidCallback? listener);
 }
 
 class NoPhone implements Phone {
@@ -52,6 +59,10 @@ class NoPhone implements Phone {
   Future<bool> open(Uri page) async => false;
   @override
   Future<void> keepAwake(bool on) async {}
+  @override
+  Future<Uri?> takeLink() async => null;
+  @override
+  set onLink(VoidCallback? listener) {}
 }
 
 class AppServices {
@@ -88,6 +99,14 @@ class AppServices {
   /// Our game server's address. It has the pages /privacy, /source and /delete. Null without a server.
   final Uri? website;
   final _watched = <Object>{};
+
+  /// Puts a finished friend game under past games, once: deleted stays deleted.
+  Future<void> keepFriendGame(GameSnapshot g, DateTime started) async {
+    final saved = savedFriendGame(g, started);
+    if (saved == null || g.moves.isEmpty || online!.keptSince(g.gameId) != null) return;
+    await library.keep(saved);
+    await online!.markKept(g.gameId, started);
+  }
 
   /// Keeps the screen on while at least one page wants it. Pages overlap while one slides over the other.
   void keepAwake(Object page, bool on) {

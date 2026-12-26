@@ -80,6 +80,27 @@ sudo chmod 600 /etc/chess/owner.env && sudo systemctl restart chess-server
 
 The policy promises that safety copies are gone after 14 days. Do not keep snapshots of the machine for longer.
 
+## Invite links that open the app
+
+An invite link opens the app at once when the server says which app may do that. Add two lines to `/etc/chess/owner.env`, then
+restart:
+
+```
+CHESS_APP=com.example.chess
+CHESS_APP_CERTS=AB:CD:...,12:34:...
+```
+
+Do this **before** the app is installed: Android asks once, at the installation. Check first that
+`https://chess.example.com/.well-known/assetlinks.json` shows your app. On a phone that has the app already, install or update it
+again, or allow the address in Android's settings (Apps, the app, Open by default).
+
+When everybody can get the app from Google Play, add `CHESS_APP_IN_STORE=yes`. Until then the page says that the app is still
+being tested.
+
+The second line has the SHA-256 fingerprints of all keys that sign the app, with commas and without spaces. For an app from
+Google Play that is Google's key (Play Console, App signing). The app itself names the server in
+`apps/mobile/android/app/src/main/AndroidManifest.xml`. Without these lines the link shows a page with the code.
+
 ## Go back to a copy
 
 Everything after the copy is lost, and players who have deleted their data since are back. Put in the wanted date:

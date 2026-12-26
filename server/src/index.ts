@@ -8,7 +8,17 @@ import {
   showDeletionCode,
 } from "./codes";
 import type { Env } from "./env";
-import { deleteFailedPage, deletePage, deletedPage, invitePage, noInvitePage, privacyPage, sourcePage } from "./pages";
+import {
+  appLinks,
+  deleteFailedPage,
+  deletePage,
+  deletedPage,
+  invitePage,
+  invitePicture,
+  noInvitePage,
+  privacyPage,
+  sourcePage,
+} from "./pages";
 import { MAX_BODY_BYTES, readDeletion, readNewGame, readProfile } from "./protocol";
 import type { HttpError } from "./protocol";
 
@@ -22,6 +32,7 @@ const STATUS: Record<HttpError, number> = {
   own_invite: 409,
   invite_used: 409,
   already_started: 409,
+  game_over: 409,
   too_large: 413,
   rate_limited: 429,
   unavailable: 503,
@@ -100,7 +111,8 @@ async function api(request: Request, env: Env, pathname: string): Promise<Respon
     case "DELETE games/:code": {
       await limit(request, env.LIMIT_GAMES);
       const playerId = await checkSignedIn(request, env);
-      return done(await env.GAMES.getByName(inviteCode(code)).cancel(playerId));
+      const onlyOpen = new URL(request.url).searchParams.get("only") === "open";
+      return done(await env.GAMES.getByName(inviteCode(code)).cancel(playerId, onlyOpen));
     }
     case "GET games/:code/socket": {
       await limit(request, env.LIMIT_GAMES);
@@ -135,8 +147,11 @@ async function pages(request: Request, env: Env, pathname: string): Promise<Resp
   if (pathname === "/source" && env.SOURCE) return sourcePage(env.SOURCE);
   if (pathname.startsWith("/i/")) {
     const code = readInviteCode(pathname.slice(3));
-    return code ? invitePage(code) : noInvitePage();
+    const android = /android/i.test(request.headers.get("user-agent") ?? "");
+    return code ? invitePage(code, new URL(request.url), { app: env.APP, inStore: env.APP_IN_STORE === "yes", android }) : noInvitePage();
   }
+  if (pathname === "/invite.jpg") return invitePicture();
+  if (pathname === "/.well-known/assetlinks.json" && env.APP && env.APP_CERTS) return appLinks(env.APP, env.APP_CERTS);
   throw new Refusal("not_found");
 }
 

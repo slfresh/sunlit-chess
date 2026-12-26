@@ -28,7 +28,10 @@ void main() {
       pause: Duration.zero,
     );
     addTearDown(c.dispose);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // Until it is ready, however busy the computer is.
+    for (var i = 0; i < 500 && (c.state == PuzzleState.loading || c.state == PuzzleState.opponentMoves); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
     return c;
   }
 
