@@ -1,0 +1,14 @@
+name: board_api
+description: What every board (2D or 3D) shows and reports.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.4
+dependencies:
+  flutter:
+    sdk: flutter
+  dartchess: 0.15.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

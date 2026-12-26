@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The same list as data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="file" path="chess/games/" />
+    <include domain="file" path="chess/reviews/" />
+    <include domain="file" path="chess/current.json" />
+    <include domain="file" path="chess/puzzles.json" />
+</full-backup-content>

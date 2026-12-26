@@ -1,0 +1,21 @@
+name: chess_engine
+description: Computer opponents and analysis, all on the phone.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.4
+dependencies:
+  flutter:
+    sdk: flutter
+  dartchess: 0.15.1
+  multistockfish: 0.7.1
+  lc0: 0.1.0
+  path_provider: ^2.1.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  assets:
+    - assets/maia1500.pb.gz
+    - assets/NOTICE.md

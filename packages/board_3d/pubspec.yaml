@@ -1,0 +1,23 @@
+name: board_3d
+description: The real 3D board, drawn with Filament through thermion.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.4
+dependencies:
+  flutter:
+    sdk: flutter
+  board_api:
+    path: ../board_api
+  dartchess: 0.15.1
+  # Exact: src/engine.dart uses two files that are not part of thermion's public API.
+  thermion_flutter: 0.8.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  assets:
+    - assets/window/
+    - assets/porcelain/
+    - assets/quarry/

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Games, reviews and puzzle progress move to a new phone. The online player does not: its key never leaves this phone. Settings
+     do not either: they hold how fast this phone draws. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="chess/games/" />
+        <include domain="file" path="chess/reviews/" />
+        <include domain="file" path="chess/current.json" />
+        <include domain="file" path="chess/puzzles.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="chess/games/" />
+        <include domain="file" path="chess/reviews/" />
+        <include domain="file" path="chess/current.json" />
+        <include domain="file" path="chess/puzzles.json" />
+    </device-transfer>
+</data-extraction-rules>

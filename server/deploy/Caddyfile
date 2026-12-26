@@ -1,0 +1,7 @@
+chess.example.com {
+	reverse_proxy 127.0.0.1:8787
+	# Without this, Caddy notes the address of everybody who calls while the game server restarts.
+	handle_errors {
+		respond "{http.error.status_code}" {http.error.status_code}
+	}
+}

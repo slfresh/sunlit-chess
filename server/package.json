@@ -1,0 +1,26 @@
+{
+  "name": "chess-server",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit -p . && tsc --noEmit -p test && tsc --noEmit -p node",
+    "test": "vitest run",
+    "test:own": "vitest run -c vitest.node.config.ts",
+    "pack": "node tools/pack.mjs",
+    "local": "node tools/local.mjs"
+  },
+  "dependencies": {
+    "chessops": "0.15.2",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@types/node": "26.6.12",
+    "@types/ws": "8.5.10",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

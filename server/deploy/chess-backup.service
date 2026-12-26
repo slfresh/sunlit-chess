@@ -1,0 +1,18 @@
+[Unit]
+Description=Daily copy of the chess game server's database
+
+[Service]
+Type=oneshot
+Environment=CHESS_DB=/var/lib/chess/chess.db
+ExecStart=/opt/chess/node/bin/node --no-warnings /opt/chess/current/chess-server.mjs backup /var/lib/chess/backup
+DynamicUser=yes
+User=chess-server
+StateDirectory=chess
+StateDirectoryMode=0700
+UMask=0077
+Nice=10
+PrivateNetwork=yes
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes

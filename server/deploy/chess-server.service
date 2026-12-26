@@ -1,0 +1,55 @@
+[Unit]
+Description=Chess game server
+Documentation=file:/opt/chess/current/README.md
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=/etc/chess/server.env
+# Written by hand, never by install.sh: CHESS_OWNER and CHESS_CONTACT for the privacy policy, CHESS_SOURCE for /source.
+EnvironmentFile=-/etc/chess/owner.env
+Environment=CHESS_DB=/var/lib/chess/chess.db NODE_ENV=production
+ExecStart=/opt/chess/node/bin/node --no-warnings /opt/chess/current/chess-server.mjs
+Restart=always
+RestartSec=1
+TimeoutStopSec=10
+
+# A user that exists only while it runs, and owns nothing but its own folder.
+DynamicUser=yes
+User=chess-server
+StateDirectory=chess
+StateDirectoryMode=0700
+UMask=0077
+
+# It can reach nothing but the web server on this machine.
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+MemoryMax=512M
+TasksMax=64
+LimitNOFILE=20000
+
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

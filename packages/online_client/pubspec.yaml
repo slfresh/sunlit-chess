@@ -1,0 +1,12 @@
+name: online_client
+description: Friend games over the internet. Speaks docs/PROTOCOL.md with the server.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.4
+dependencies:
+  dartchess: 0.15.1
+  web_socket_channel: 3.0.3
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.29.0

@@ -1,0 +1,3 @@
+tags:
+  server: # Needs Node and server/node_modules. Leave out with --exclude-tags server.
+    timeout: 60s

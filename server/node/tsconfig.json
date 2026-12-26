@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "@cloudflare/workers-types"],
+    "paths": { "#worker": ["../src/index.ts"] },
+    "allowJs": false
+  },
+  "include": ["."]
+}
